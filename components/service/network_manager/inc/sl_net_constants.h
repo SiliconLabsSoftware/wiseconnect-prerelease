@@ -32,6 +32,9 @@
 #include <stdint.h>
 #include <limits.h>
 #include "sl_wifi_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /// Network Interface Type mask
 #define NETWORK_INTERFACE_TYPE_MASK 0xFFFF
@@ -363,3 +366,7 @@ typedef enum {
 #define SL_NET_NETWORK_MANAGER_THREAD_PRIORITY osPriorityNormal
 #endif
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

@@ -31,6 +31,9 @@
 #include "sl_mqtt_client_types.h"
 #include "sl_status.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @addtogroup SERVICE_MQTT_FUNCTIONS 
@@ -427,3 +430,7 @@ sl_status_t sl_mqtt_client_set_tcp_tls_advanced_configuration(sl_mqtt_client_t *
                                                               const sl_mqtt_client_tcp_tls_advanced_options_t *options);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

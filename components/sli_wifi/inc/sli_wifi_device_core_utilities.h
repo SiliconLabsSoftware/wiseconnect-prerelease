@@ -34,7 +34,13 @@
 #include "sl_additional_status.h"
 #ifndef __ZEPHYR__
 #include "sli_cmsis_os2_ext_task_register.h"
+#endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef __ZEPHYR__
 /// External variable representing the index of the thread local array at which the firmware status will be stored.
 extern sli_task_register_id_t sli_fw_status_storage_index;
 #endif
@@ -61,3 +67,7 @@ static inline sl_status_t sli_wifi_get_saved_firmware_status(void)
 #endif
   return status;
 }
+
+#ifdef __cplusplus
+}
+#endif

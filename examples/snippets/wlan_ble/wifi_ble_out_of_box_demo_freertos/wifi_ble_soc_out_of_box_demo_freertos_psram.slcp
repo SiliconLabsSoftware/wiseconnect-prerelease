@@ -90,9 +90,6 @@ requires:
 - name: sl_si91x_asynchronous_socket
 - name: basic_network_config_manager
 - name: mqtt
-- name: iostream_retarget_stdio
-  condition:
-  - device_has_devinfo
 - name: iostream_recommended_stream
   condition:
   - device_has_devinfo

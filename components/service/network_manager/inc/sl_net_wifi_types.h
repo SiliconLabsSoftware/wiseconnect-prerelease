@@ -32,6 +32,9 @@
 #include "sl_net_ip_types.h"
 #include "sl_wifi_device.h" // The device specific Wi-Fi structures and definitions
 #include "sl_wifi_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_NET_TYPES
  * @{ */
@@ -93,3 +96,7 @@ typedef struct {
     data; ///< Data of type [sl_wifi_eap_credential_t](../wiseconnect-api-reference-guide-wi-fi/sl-wifi-eap-credential-t)
 } sl_net_wifi_eap_credential_entry_t;
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

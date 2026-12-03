@@ -33,6 +33,9 @@
 #include "sl_status.h"
 #include "sl_net_constants.h"
 #include "sl_net_dns_utility.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** 
  * \addtogroup NET_INTERFACE_FUNCTIONS Network Interface
@@ -112,3 +115,7 @@ sl_status_t sl_net_dns_resolve_hostname(const char *host_name,
 sl_status_t sl_net_set_dns_server(sl_net_interface_t interface, const sl_net_dns_address_t *address);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

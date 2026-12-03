@@ -33,6 +33,9 @@
 #include "sl_status.h"
 #include "sl_slist.h"
 #include "sli_buffer_manager.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Represents a node in a queue.
@@ -122,4 +125,7 @@ typedef bool (*sli_queue_manager_node_match_handler_t)(const sli_queue_t *handle
  */
 typedef void (*sli_queue_manager_flush_handler_t)(const sli_queue_t *handle, void *data, const void *context);
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_QUEUE_MANAGER_TYPES_H

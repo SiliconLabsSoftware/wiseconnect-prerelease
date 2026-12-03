@@ -40,6 +40,9 @@
 #elif defined(SLI_SIWX3XX)
 #include "sl_log_helper_siwx3xx.h"
 #endif
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** @brief
  *    Macro for marking deprecated functions
@@ -343,6 +346,10 @@ typedef void (*sli_event_handler_t)(void);
  */
 #ifndef SL_SI91X_ENABLE_TPUT_CLASSIFICATION
 #define SL_SI91X_ENABLE_TPUT_CLASSIFICATION 0
+#endif
+
+#ifdef __cplusplus
+}
 #endif
 
 #if SL_SI91X_ENABLE_TPUT_CLASSIFICATION

@@ -34,6 +34,9 @@
 #include "sl_wifi_host_interface.h"
 #include "sl_ip_types.h"
 #include "sl_net_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  *  @addtogroup SERVICE_MDNS 
@@ -293,4 +296,7 @@ sl_status_t sl_mdns_service_discovery_stop(const sl_mdns_t *mdns, const sl_net_i
 
 /** @} */
 
+#ifdef __cplusplus
+}
+#endif
 #endif //SL_MDNS_INCLUDED_H

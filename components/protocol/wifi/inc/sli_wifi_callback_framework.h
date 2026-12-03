@@ -30,6 +30,9 @@
 #pragma once
 
 #include "sl_wifi_device.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Forward declaration for legacy Wi-Fi event callback function pointer type of @ref sl_wifi_callback_function_t.
@@ -112,3 +115,7 @@ sl_status_t sli_wifi_set_callback(sl_wifi_event_group_t group,
                                   sl_wifi_callback_function_t function,
                                   sl_wifi_callback_function_v2_t function_v2,
                                   void *optional_arg);
+
+#ifdef __cplusplus
+}
+#endif

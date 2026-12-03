@@ -233,9 +233,7 @@ static sl_status_t sli_si91x_ccm_side_band(sl_si91x_ccm_config_t *config, uint8_
   if (config->ad_length > 0) {
     request->ad = (uint8_t *)config->ad;
   }
-  if (config->msg_length > 0) {
-    request->msg = (uint8_t *)config->msg;
-  }
+  request->msg   = (uint8_t *)config->msg;
   request->nonce = (uint8_t *)config->nonce;
   request->tag   = config->tag;
 
@@ -277,10 +275,8 @@ sl_status_t sl_si91x_ccm(sl_si91x_ccm_config_t *config, uint8_t *output)
   uint16_t total_length = 0;
 #endif
 
-  if (config->msg == NULL) {
-    status = SL_STATUS_NULL_POINTER;
-    return status;
-  }
+  /* PSA passes a NULL message buffer when the length is 0. That is a valid
+   * AD-only CCM operation, so reject NULL only when there is payload. */
 
   if (((config->msg == NULL) && (config->msg_length != 0)) || ((config->ad == NULL) && (config->ad_length != 0))
       || (config->nonce == NULL) || (config->tag == NULL) || ((output == NULL) && (config->msg_length != 0))

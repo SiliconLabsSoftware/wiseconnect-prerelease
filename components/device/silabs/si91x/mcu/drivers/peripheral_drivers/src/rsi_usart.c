@@ -40,7 +40,7 @@
 #ifndef SL_SI91X_USART_DMA
 #include "rsi_rom_udma_wrapper.h"
 #endif
-#if defined(USART_MODULE) || defined(UART_MODULE)
+#if defined(USART_MODULE) || defined(UART_MODULE) || defined(ULP_UART_MODULE)
 #include "sl_si91x_usart.h"
 #endif
 #ifdef SL_SI91X_USART_DMA

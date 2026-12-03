@@ -39,6 +39,9 @@
 #include "sli_wifi_constants.h"
 #include "sli_wifi_power_profile.h"
 #include "cmsis_os2.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 sl_status_t sli_wifi_configure_timeout(sl_wifi_interface_t interface,
                                        sl_wifi_timeout_type_t timeout_type,
@@ -328,4 +331,8 @@ sl_status_t sli_wifi_set_aggregation_config(sl_wifi_interface_t interface, const
 
 void sli_wifi_set_active_application_profile_config_group(sli_wifi_application_profile_config_group_t config_group);
 sli_wifi_application_profile_config_group_t sli_wifi_get_active_application_profile_config_group(void);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

@@ -32,6 +32,9 @@
 
 #include "sli_routing_utility.h"
 #include "sli_command_engine.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // Packet queue identifiers
 #define SLI_COMMON_Q    0
@@ -817,4 +820,7 @@ extern osEventFlagsId_t sli_wifi_event_engine_event_id;
 
 typedef enum { SLI_SI91X_CLIENT = 0, SLI_SI91X_AP = 1, SLI_SI91X_MAX_INTERFACES } sli_si91x_interfaces_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_CONSTANTS_H

@@ -32,6 +32,9 @@
 #include "sl_wifi_device.h" // To access the device specific structs
 #include "sli_wifi_callback_framework.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup WIFI_CALLBACK_FRAMEWORK Callback Framework
   * \ingroup SL_WIFI
@@ -1288,3 +1291,7 @@ static inline sl_status_t sl_wifi_set_scan_callback_ext(sl_wifi_scan_callback_ex
                                (sl_wifi_callback_function_v2_t)function,
                                optional_arg);
 }
+
+#ifdef __cplusplus
+}
+#endif

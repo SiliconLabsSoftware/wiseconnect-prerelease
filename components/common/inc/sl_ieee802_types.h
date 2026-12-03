@@ -31,6 +31,9 @@
 
 #include <stdint.h>
 #include "sl_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_NET_TYPES */
 /** @{ */
@@ -52,3 +55,7 @@ typedef sl_eui48_address_t sl_mac_address_t;
 typedef sl_eui48_address_t sl_ethernet_address_t;
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

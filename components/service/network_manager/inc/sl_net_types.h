@@ -37,6 +37,9 @@
 #include "sl_utility.h"
 #include "sl_wifi_types.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_NET_TYPES Types
  * @{ */
@@ -156,3 +159,7 @@ typedef struct {
 } sl_net_interface_info_t;
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

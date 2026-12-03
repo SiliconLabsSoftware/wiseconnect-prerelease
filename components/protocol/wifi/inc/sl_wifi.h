@@ -36,6 +36,10 @@
 #include <stdbool.h>
 #include "sli_wifi.h"
 #include "sl_power_profile.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /// Default Wi-Fi scan configuration
 extern const sl_wifi_scan_configuration_t default_wifi_scan_configuration;
 
@@ -3156,3 +3160,7 @@ sl_status_t sl_wifi_transmit_test_start_11be(const sl_wifi_transmitter_test_base
  *   User should configure a minimum delay (approx. 10 milliseconds) before and after @ref sl_wifi_transmit_test_start API to observe a stable output at requested dBm level.
  ******************************************************************************/
 sl_status_t sl_wifi_transmit_test_stop_v2(void);
+
+#ifdef __cplusplus
+}
+#endif

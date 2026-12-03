@@ -32,6 +32,9 @@
 
 #include <stdint.h>
 #include "sl_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_WIFI_CONSTANTS Constants
    * @{ */
@@ -930,4 +933,7 @@ typedef enum __attribute__((packed)) {
   SL_WIFI_DC_VAL_IQ_INVALID = 0xFFFF, ///< Invalid DC Value IQ
 } sl_wifi_dc_val_iq_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif // _SL_WIFI_CONSTANTS_H_

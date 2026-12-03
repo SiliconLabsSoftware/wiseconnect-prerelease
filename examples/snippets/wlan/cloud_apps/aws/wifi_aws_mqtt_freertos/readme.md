@@ -17,6 +17,10 @@ Demonstrates how to connect an AWS IoT thing to AWS IoT Core over MQTT using Wi-
     - [Hardware Requirements](#hardware-requirements)
     - [Software Requirements](#software-requirements)
     - [Setup Diagram](#setup-diagram)
+  - [RTC Synchronization for TLS Certificate Validation](#rtc-synchronization-for-tls-certificate-validation)
+    - [Standard Image](#standard-image)
+    - [Lite Image](#lite-image)
+    - [Validation Guidance](#validation-guidance)
   - [Getting Started](#getting-started)
   - [Setup from Empty Project](#setup-from-empty-project)
   - [Application Build Environment](#application-build-environment)
@@ -83,7 +87,7 @@ The AWS IoT Device SDK allows applications to securely connect to the AWS IoT pl
 
 ## Prerequisites/Setup Requirements
 
-> **NOTE:** With `ENABLE_SNTP` set to `1` (default), the application uses SNTP to set the module RTC before TLS. Certificate validation requires access to the NTP server `0.pool.ntp.org` after Wi-Fi connect and before the device can connect to AWS IoT Core over MQTT. Setting `ENABLE_SNTP` to `0` also disables `SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST`; without another way to set a correct absolute RTC year, TLS certificate validation with AWS IoT Core is likely to fail (for example, status `0xD2`). On failure paths, DNS/SNTP retries can block for up to roughly `MAX_DNS_RETRY_COUNT` DNS attempts plus `SNTP_RETRY_COUNT` × `SNTP_BLOCK_TIMEOUT_MS` (defaults: 5 DNS attempts and 5 × 30 s SNTP waits).
+> **NOTE:** TLS certificate validation requires a correct module RTC date/time before AWS/TLS connections. Behavior differs by connectivity firmware image — see [RTC Synchronization for TLS Certificate Validation](#rtc-synchronization-for-tls-certificate-validation). Do not assume SNTP is available on Lite Image.
 
 ### Hardware Requirements
 
@@ -147,6 +151,62 @@ The AWS IoT Device SDK allows applications to securely connect to the AWS IoT pl
 
 ![Figure: AWS MQTT Subscribe-Publish Example Setup Diagram for SoC Mode](resources/readme/setup_soc_ncp.png)
 
+## RTC Synchronization for TLS Certificate Validation
+
+TLS certificate validation checks certificate not-before / not-after dates against the module Real-Time Clock (RTC). If the RTC time is incorrect, the TLS handshake may fail (for example, status `0xD2` for an expired server certificate). The application must ensure the RTC is synchronized with a valid current date/time **before** initiating AWS/TLS connections.
+
+SNTP support and the recommended way to set RTC depend on whether the device runs **Standard Image** or **Lite Image** connectivity firmware. The flows below are intentionally different — do not imply or enable SNTP on Lite Image.
+
+The example `.slcp` files already include **SNTP Client** (`sntp`) and define `SLI_SI91X_INTERNAL_SNTP_CLIENT`. Runtime use is gated by `ENABLE_SNTP` in `app.c` (default `0` = manual RTC). Set `ENABLE_SNTP` to `1` on Standard Image to use SNTP before AWS/TLS.
+
+### Standard Image
+
+SNTP is supported on Standard Image and is the recommended method for obtaining valid time before AWS/TLS. The SNTP Client component and `SLI_SI91X_INTERNAL_SNTP_CLIENT` are already present in the example `.slcp`. To use SNTP:
+
+1. Set `ENABLE_SNTP` to `1` in `app.c`. SNTP synchronization code is wrapped under this compile-time define (`#if ENABLE_SNTP`).
+
+When enabled, the application resolves `0.pool.ntp.org`, fetches date/time via SNTP, and sets the module RTC with `sl_si91x_set_rtc_timer()` before TLS. It also enables `SL_SI91X_TCP_IP_FEAT_SNTP_CLIENT`. `SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST` is always enabled so the host can set module RTC.
+
+> **NOTE:** On failure paths, DNS/SNTP retries can block for up to roughly `MAX_DNS_RETRY_COUNT` DNS attempts plus `SNTP_RETRY_COUNT` × `SNTP_BLOCK_TIMEOUT_MS` (defaults: 5 DNS attempts and 5 × 30 s SNTP waits). The device must be able to reach the NTP server after Wi-Fi connect and before AWS MQTT/TLS.
+
+### Lite Image
+
+SNTP is **not** supported in Lite Image (intentionally unavailable due to memory constraints). Attempting to use SNTP on Lite Image results in:
+
+> The requested feature is not supported.
+
+The example defaults to the Lite-compatible path:
+
+1. Keep `ENABLE_SNTP` at `0` in `app.c` (default) so SNTP feature bits and SNTP APIs are not compiled or requested. Leaving the SNTP Client component / `SLI_SI91X_INTERNAL_SNTP_CLIENT` in the `.slcp` is fine while `ENABLE_SNTP` stays `0`.
+2. Update the `MANUAL_RTC_*` macros in `app.c` with a valid current date/time before initiating AWS/TLS connections. The application calls `sl_si91x_set_rtc_timer()` with these values before TLS.
+
+The application is responsible for providing the current year, month, date, hour, minute, and second. Time may be obtained from:
+
+- Host MCU
+- An external source (for example, a GNSS or cellular module)
+- User/application configuration (`MANUAL_RTC_*` macros)
+
+Example configuration in `app.c` (`#else` of `ENABLE_SNTP`):
+
+```c
+#define MANUAL_RTC_SEC  0
+#define MANUAL_RTC_MIN  0
+#define MANUAL_RTC_HOUR 12
+#define MANUAL_RTC_MDAY 30
+#define MANUAL_RTC_MON  10   /* Months since January [0-11] */
+#define MANUAL_RTC_YEAR 2026 /* Absolute calendar year */
+#define MANUAL_RTC_WDAY 1
+```
+
+`SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST` is enabled in the Wi-Fi boot configuration so `sl_si91x_set_rtc_timer()` can set the module RTC before certificates are loaded / AWS MQTT starts.
+
+> **NOTE:** SNTP support is intentionally unavailable in Lite Image due to memory constraints. Applications using Lite Image must ensure that a valid RTC time is configured prior to performing TLS certificate validation. TLS certificate validation may fail if RTC is not configured correctly.
+
+### Validation Guidance
+
+- **Standard Image:** Set `ENABLE_SNTP` to `1` (SNTP Client / `SLI_SI91X_INTERNAL_SNTP_CLIENT` are already in the example `.slcp`) and verify RTC synchronization completes successfully before the AWS/TLS connection.
+- **Lite Image:** Keep `ENABLE_SNTP` at `0`. Set `MANUAL_RTC_*` to a valid date/time before AWS/TLS. Do not enable or expect SNTP on Lite Image.
+
 ## Getting Started
 
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
@@ -189,7 +249,7 @@ Use this section when building the application from a minimal/empty template so 
 - **Basic Network Configuration Manager** (`basic_network_config_manager`)
 - **SiWx91x Asynchronous Socket** (`sl_si91x_asynchronous_socket`)
 - **AWS IoT Device SDK** (`aws_sdk`)
-- **SNTP Client** (`sntp`)
+- **SNTP Client** (`sntp`) — present in the example `.slcp`; set `ENABLE_SNTP` to `1` in `app.c` to use it on Standard Image
 
 ### Power / wakeup
 
@@ -223,13 +283,18 @@ In the `.slcp` **Configuration** view (and Board Control / wakeup components whe
 
 ### Preprocessor defines
 
-In the `.slcp` **Defines**, add:
+The example `.slcp` already defines:
 
 - `SLI_SI91X_INTERNAL_SNTP_CLIENT`
 
+Runtime SNTP use still requires `ENABLE_SNTP` `1` in `app.c`. On Lite Image keep `ENABLE_SNTP` at `0`; see [Lite Image](#lite-image).
+
 ### Feature-specific notes
 
-- Install **AWS IoT Device SDK**, **SNTP Client**, **SiWx91x Asynchronous Socket**, Power Manager / wakeup components, and **WRAP**.
+- Install **AWS IoT Device SDK**, **SiWx91x Asynchronous Socket**, Power Manager / wakeup components, and **WRAP**.
+- **SNTP Client** (`sntp`) and `SLI_SI91X_INTERNAL_SNTP_CLIENT` remain in the example `.slcp`:
+  - **Standard Image:** Set `ENABLE_SNTP` to `1` to sync RTC via SNTP before TLS.
+  - **Lite Image / default:** Keep `ENABLE_SNTP` at `0` and update `MANUAL_RTC_*` before TLS (see [Lite Image](#lite-image)).
 - Provision AWS endpoint, certificates, and thing credentials as described in Application Build Environment.
 
 > **Tip**: Prefer creating the sample from Example Projects when you only need to run the demo. Use this empty-project path when integrating the feature into your own application.
@@ -253,14 +318,23 @@ The application can be configured to suit your requirements and development envi
  #define PUBLISH_PERIODICITY       30000             //! Publish periodicity in milliseconds.
  #define ENABLE_NWP_POWER_SAVE         1             //! Set this macro to 1 for enabling NWP power save.
  #define WRAP_PRIVATE_KEY              0             //! Enable this to wrap the private key.
- #define ENABLE_SNTP                   1             //! Sync module RTC from SNTP before TLS certificate validation.
+ #define ENABLE_SNTP                   0             //! Default: manual RTC. Set to 1 to use SNTP already present in .slcp (Standard Image).
+ /* When ENABLE_SNTP is 0, update these before AWS/TLS (Lite Image / no SNTP): */
+ #define MANUAL_RTC_SEC                0
+ #define MANUAL_RTC_MIN                0
+ #define MANUAL_RTC_HOUR               12
+ #define MANUAL_RTC_MDAY               30
+ #define MANUAL_RTC_MON                10            //! Months since January [0-11]
+ #define MANUAL_RTC_YEAR               2026          //! Absolute calendar year
+ #define MANUAL_RTC_WDAY               1
  ```
 
 - `SUBSCRIBE_TO_TOPIC` refers to the topic to which the device subscribes.
 - `PUBLISH_ON_TOPIC` refers to the topic to which the device publishes.
 - When `WRAP_PRIVATE_KEY` is enabled, the `aws_client_private_key` provided by the user will be wrapped using `sl_si91x_wrap()`. This `wrapped_private_key` will be loaded into the flash and used for the AWS connection.
-- When `ENABLE_SNTP` is enabled, the application resolves `0.pool.ntp.org`, fetches date/time via SNTP, and sets the module RTC with `sl_si91x_set_rtc_timer()` before TLS.
-- Keep `ENABLE_SNTP` enabled unless the application sets module RTC another way before TLS. Disabling it removes both SNTP sync and `SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST`, which typically causes AWS TLS certificate validation failures.
+- `ENABLE_SNTP` is the compile-time gate for SNTP-based RTC sync. See [RTC Synchronization for TLS Certificate Validation](#rtc-synchronization-for-tls-certificate-validation):
+  - **Default / Lite Image (`ENABLE_SNTP` = `0`):** Application sets RTC via `configure_module_rtc_manually()` using `MANUAL_RTC_*` macros. Update those macros to the current date/time before AWS/TLS.
+  - **Standard Image with SNTP (`ENABLE_SNTP` = `1`):** SNTP Client / `SLI_SI91X_INTERNAL_SNTP_CLIENT` are already in the example `.slcp`; set `ENABLE_SNTP` to `1` so SNTP synchronizes RTC before AWS/TLS.
 
 > Note: To use the `sl_si91x_wrap()` function, security must be enabled on the device. Follow the detailed instructions in **Section 5.4 and Section 5.5 - Enable Security Configurations in NWP and M4 Firmware Images** of the [UG574 SiWx917 SoC Manufacturing Utility User Guide](https://www.silabs.com/documents/public/user-guides/ug574-siwx917-soc-manufacturing-utility-user-guide.pdf).
 
@@ -494,7 +568,9 @@ Create a thing in the AWS IoT registry to represent your IoT device.
 If you encounter issues while running the AWS IoT MQTT Client example, check the following:
 
 - Verify that `DEFAULT_WIFI_CLIENT_PROFILE_SSID` and `DEFAULT_WIFI_CLIENT_CREDENTIAL` in `sl_net_default_values.h` match your access point settings and that the AP has internet access.
-- Confirm that the device can reach the NTP server `0.pool.ntp.org`. Module RTC sync via SNTP is required before TLS certificate validation with AWS IoT Core.
+- Confirm that module RTC is valid before TLS:
+  - **Standard Image with SNTP:** After setting `ENABLE_SNTP` to `1`, confirm the device can reach `0.pool.ntp.org` and that SNTP RTC sync succeeds before AWS/TLS.
+  - **Lite Image / default (`ENABLE_SNTP` = `0`):** SNTP is not supported (`The requested feature is not supported.`). Update `MANUAL_RTC_*` to a valid date/time before AWS/TLS. See [Lite Image](#lite-image).
 - Confirm that `AWS_IOT_MQTT_HOST` matches the **Device data endpoint** on the **Settings** page in the AWS IoT console.
 - Ensure that `AWS_IOT_MQTT_CLIENT_ID` and `AWS_IOT_MY_THING_NAME` match the Thing name registered in AWS IoT Core.
 - Replace the default certificates in the WiseConnect SDK with the device certificate and private key you downloaded when you created the AWS Thing. The default certificates are for reference only.

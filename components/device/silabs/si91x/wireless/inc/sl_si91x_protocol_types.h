@@ -39,6 +39,9 @@
 #include "sl_common.h"
 #include "cmsis_os2.h"
 #include "sli_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 //! @cond Doxygen_Suppress
 // below defines and structure for CFG_GET: Getting user store configuration.
@@ -1474,3 +1477,7 @@ typedef struct sli_net_mdns_result_s {
   uint8_t data[];      ///< Flexible array member holding TXT and address data
 } sli_net_mdns_response_t;
 //! @endcond
+
+#ifdef __cplusplus
+}
+#endif

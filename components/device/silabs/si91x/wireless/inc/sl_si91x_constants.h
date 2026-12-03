@@ -34,6 +34,9 @@
 #include "sli_wifi_constants.h"
 #include "sl_constants.h"
 #include "sli_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SI91X_LOAD_IMAGE_TYPES
   * @{ */
@@ -360,3 +363,7 @@ typedef sli_wifi_response_commands_t sli_wlan_cmd_response_t;
 typedef enum { SL_SI91X_SOCKET_REMOTE_TERMINATED_EVENT, SL_SI91X_SOCKET_EVENT_COUNT } sl_si91x_socket_event_t;
 
 //! @endcond
+
+#ifdef __cplusplus
+}
+#endif

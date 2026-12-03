@@ -34,6 +34,10 @@
 #include "sli_routing_utility_types.h"
 #include "sli_code_classification.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Routes a packet encapsulated in a queue node through the routing table.
  *
@@ -69,4 +73,7 @@ sl_status_t sli_routing_utility_route_packet(sli_routing_table_t *routing_table,
                                              uint16_t packet_size,
                                              void *context);
 
+#ifdef __cplusplus
+}
+#endif
 #endif

@@ -34,6 +34,9 @@
 #include "sl_ieee802_types.h"
 #include "sli_constants.h"
 #include "sl_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /// Access point disconnect response structure
 #pragma pack(1)
@@ -192,4 +195,7 @@ typedef struct {
   uint8_t beacon_miss_ignore_limit;
 } sli_wifi_power_save_request_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_TYPES_H

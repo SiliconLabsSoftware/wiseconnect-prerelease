@@ -20,6 +20,9 @@
 #include "sl_wifi_types.h"
 #include "sl_wifi_device.h"
 #include "lwip/netif.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_NET_TYPES
  * @{ */
@@ -83,3 +86,7 @@ sl_status_t sli_start_async_ip_config(sl_net_interface_t interface, sl_net_profi
  * or dual-stack bypass path is active.
  */
 void sli_si91x_lwip_notify_wifi_disconnect(void);
+
+#ifdef __cplusplus
+}
+#endif

@@ -33,6 +33,9 @@
 #include <stdint.h>
 
 #include "sl_status.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /***************************************************************************/ /**
  * @brief
@@ -97,3 +100,7 @@ sl_status_t sl_si91x_command_to_write_common_flash(uint32_t write_address,
  *   for details.
  ******************************************************************************/
 sl_status_t sl_si91x_command_to_read_common_flash(uint32_t read_address, size_t length, uint8_t *output_buffer);
+
+#ifdef __cplusplus
+}
+#endif

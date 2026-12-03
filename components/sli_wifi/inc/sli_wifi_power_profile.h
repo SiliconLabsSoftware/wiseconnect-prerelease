@@ -35,6 +35,9 @@
 #include "sl_types.h"
 #include "sli_power_profile.h"
 #include "sli_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 sl_status_t sli_wifi_set_performance_profile(const sl_wifi_performance_profile_t *profile);
 
@@ -42,4 +45,7 @@ sl_status_t sli_wifi_get_performance_profile(sl_wifi_performance_profile_t *prof
 
 sl_status_t sli_wifi_get_performance_profile_v2(sl_wifi_performance_profile_v2_t *profile);
 
+#ifdef __cplusplus
+}
+#endif
 #endif

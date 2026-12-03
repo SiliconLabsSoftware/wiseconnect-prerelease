@@ -36,6 +36,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "sl_wifi_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_WIFI_TYPES
   * @{ */
@@ -64,3 +67,7 @@ typedef struct {
 } sl_wifi_buffer_configuration_t;
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

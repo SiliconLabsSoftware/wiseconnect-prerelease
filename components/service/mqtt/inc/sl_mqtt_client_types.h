@@ -36,6 +36,9 @@
 #include "sl_ip_types.h"
 #include "sl_wifi_device.h"
 #include "sl_si91x_socket_utility.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /******************************************************
  *               Configurable Macros
@@ -472,3 +475,7 @@ typedef struct {
 } sl_mqtt_client_t;
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

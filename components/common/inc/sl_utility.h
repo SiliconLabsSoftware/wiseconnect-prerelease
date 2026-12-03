@@ -53,6 +53,10 @@
 #endif
 #endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
   uint8_t common_log_level;
   uint8_t cm_pm_log_level;
@@ -251,3 +255,7 @@ bool sl_si91x_is_device_initialized(void);
  * @param[in] max_payload_length - maximum number of payload bytes to print
  ******************************************************************************/
 void print_80211_packet(const uint8_t *packet, uint32_t packet_length, uint16_t max_payload_length);
+
+#ifdef __cplusplus
+}
+#endif

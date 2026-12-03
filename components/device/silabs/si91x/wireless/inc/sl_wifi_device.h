@@ -38,6 +38,9 @@
 #include "sl_bit.h"
 #include <stdint.h>
 #include <stddef.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 //! @cond Doxygen_Suppress
 #ifndef BIT
@@ -3012,8 +3015,17 @@ static const sl_wifi_device_configuration_t sl_wifi_default_transceiver_configur
   .nwp_fw_image_number = SL_SI91X_NWP_FW_IMAGE_NUMBER_0
 };
 
+#ifdef __cplusplus
+}
+#endif
+
 /// The typedefs in the below header depends on the structs defination in this .h
 #include "sl_si91x_types.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** @} */
 
 /** \addtogroup SL_SI91X_TYPES
@@ -3048,3 +3060,7 @@ typedef struct {
  * @param firmware_version The firmware version to print
  */
 void print_firmware_version(const sl_wifi_firmware_version_t *firmware_version);
+
+#ifdef __cplusplus
+}
+#endif

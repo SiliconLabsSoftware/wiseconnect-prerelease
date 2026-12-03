@@ -37,6 +37,9 @@
 #include "sl_wifi_types.h"
 #include "sli_queue_manager.h"
 #include "cmsis_os2.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 //**************************** Macros for FEATURE frame Method request END *********************************/
 
@@ -987,4 +990,7 @@ typedef struct {
   sli_siwx3xx_static_radio_priority_t station_data_transfer_priority;
 } sli_siwx3xx_dmp_configuration_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_WIFI_TYPES_H

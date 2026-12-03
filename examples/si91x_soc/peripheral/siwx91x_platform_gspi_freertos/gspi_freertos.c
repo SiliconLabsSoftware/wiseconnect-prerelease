@@ -16,10 +16,13 @@
  *
  ******************************************************************************/
 /* GSPI driver and project config */
+#include <stdbool.h>
 #include "sl_si91x_gspi.h"
 #include "sl_si91x_gspi_common_config.h"
 #include "gspi_freertos.h"
 #include "rsi_debug.h"
+#include "sl_si91x_driver_gpio.h"
+#include "sl_gpio_board.h"
 /* FreeRTOS / CMSIS-RTOS2 */
 #include "cmsis_os2.h"
 #include "rsi_rom_clks.h"
@@ -39,8 +42,11 @@
 #define GSPI_BITRATE                 10000000  // Bitrate for setting the clock division factor
 #define GSPI_BIT_WIDTH               8         // Default Bit width
 #define GSPI_MAX_BIT_WIDTH           16        // Maximum Bit width
-#define SYNC_TIME                    5000      // Delay (ms) to sync master and slave
-#define RECEIVE_SYNC_TIME            500       // Delay (ms) to settle the slave after send
+#define GSPI_SYNC_POLL_DELAY_MS      10        // Polling delay for button-based sync
+#define GSPI_SYNC_SETTLE_DELAY_MS    10        // Settling delay after button release
+#define GSPI_SECONDARY_ARM_DELAY_MS  50        // Wait for the SSI secondary to load its FIFO
+#define PRIMARY_SECONDARY_SYNC_PIN   RTE_UULP_GPIO_2_PIN
+#define RECEIVE_SYNC_TIME            500 // Delay (ms) to settle the slave after send
 /*******************************************************************************
  *************************** LOCAL VARIABLES   *******************************
  ******************************************************************************/
@@ -69,6 +75,7 @@ static void gspi_event_callback_handler(uint32_t event);
 static boolean_t begin_transmission = true;
 static void gspi_task(void *argument);
 static sl_status_t gspi_init_function(void);
+static sl_status_t gspi_sync_wait(bool first_sync);
 /* Signalled from callback when GSPI transfer completes */
 static osSemaphoreId_t gspi_transfer_sem;
 static const osThreadAttr_t gspi_thread_attributes = {
@@ -152,7 +159,7 @@ static void gspi_event_callback_handler(uint32_t event)
   }
 }
 /*******************************************************************************
- * @brief  One-time GSPI init: driver init, config, callback, sync delay.
+ * @brief  One-time GSPI init: driver init, config, callback, button sync.
  *         Sets current_mode from header macros (SL_USE_TRANSFER/SEND/RECEIVE).
  * @return SL_STATUS_OK on success, error code on failure
  ******************************************************************************/
@@ -219,8 +226,13 @@ static sl_status_t gspi_init_function(void)
     gspi_division_factor = sizeof(uint16_t);
   }
 
-  /* Allow slave to be ready before first transfer */
-  osDelay(SYNC_TIME);
+  /* Wait for BTN0 before the first transfer so the secondary is ready */
+  status = gspi_sync_wait(true);
+  if (status != SL_STATUS_OK) {
+    SL_PRINT_STRING_ERROR("GSPI synchronization failed, Error Code : %lu\r\n", status);
+    return status;
+  }
+  SL_PRINT_STRING_ERROR("GSPI synchronized successfully with secondary\r\n");
 
   /* Set initial state from gspi_freertos.h macros */
   if (SL_USE_TRANSFER) {
@@ -265,6 +277,8 @@ static void gspi_task(void *argument)
       /* Full-duplex transfer: TX and RX in one operation */
       case SL_GSPI_TRANSFER_DATA:
         if (begin_transmission == true) {
+          /* Secondary arms its transfer only after this same button release. */
+          osDelay(GSPI_SECONDARY_ARM_DELAY_MS);
           sl_si91x_gspi_set_slave_number(GSPI_SLAVE_0);
           status = sl_si91x_gspi_transfer_data(gspi_driver_handle,
                                                gspi_data_out,
@@ -286,8 +300,14 @@ static void gspi_task(void *argument)
         if (gspi_app_compare_data() != SL_STATUS_OK) {
           SL_PRINT_STRING_ERROR("GSPI data comparison failed\r\n");
         }
-        /* Next phase from header config */
+        /* Next phase from header config. Another BTN0 press aligns the send phase. */
         if (SL_USE_SEND) {
+          status = gspi_sync_wait(false);
+          if (status != SL_STATUS_OK) {
+            SL_PRINT_STRING_ERROR("GSPI synchronization failed, Error Code : %lu\r\n", status);
+            current_mode = SL_GSPI_TRANSMISSION_COMPLETED;
+            break;
+          }
           current_mode       = SL_GSPI_SEND_DATA;
           begin_transmission = true;
           break;
@@ -303,6 +323,8 @@ static void gspi_task(void *argument)
       /* Send-only (no RX data) */
       case SL_GSPI_SEND_DATA:
         if (begin_transmission) {
+          /* Secondary arms receive only after the same button release. */
+          osDelay(GSPI_SECONDARY_ARM_DELAY_MS);
           sl_si91x_gspi_set_slave_number(GSPI_SLAVE_0);
           status =
             sl_si91x_gspi_send_data(gspi_driver_handle, gspi_data_out, sizeof(gspi_data_out) / gspi_division_factor);
@@ -358,4 +380,60 @@ static void gspi_task(void *argument)
         break;
     }
   }
+}
+
+/*******************************************************************************
+ * @brief  Wait for BTN0 (UULP_VBAT_GPIO_2, WPK F12) to be pressed and released.
+ *         On the first call the pin is configured as an input. Later calls only poll.
+ * @param  first_sync  true to configure the sync pin before waiting
+ * @return SL_STATUS_OK on success, GPIO status code on configuration failure
+ ******************************************************************************/
+static sl_status_t gspi_sync_wait(bool first_sync)
+{
+  uint8_t pin_value  = 0;
+  sl_status_t status = SL_STATUS_OK;
+
+  if (first_sync) {
+    status = sl_si91x_gpio_driver_enable_clock((sl_si91x_gpio_select_clock_t)ULPCLK_GPIO);
+    if (status != SL_STATUS_OK) {
+      return status;
+    }
+
+    status = sl_si91x_gpio_driver_select_uulp_npss_receiver(PRIMARY_SECONDARY_SYNC_PIN, GPIO_RECEIVER_EN);
+    if (status != SL_STATUS_OK) {
+      return status;
+    }
+
+    status = sl_si91x_gpio_driver_set_uulp_npss_pin_mux(PRIMARY_SECONDARY_SYNC_PIN, NPSS_GPIO_PIN_MUX_MODE0);
+    if (status != SL_STATUS_OK) {
+      return status;
+    }
+
+    status =
+      sl_si91x_gpio_driver_set_uulp_npss_direction(PRIMARY_SECONDARY_SYNC_PIN, (sl_si91x_gpio_direction_t)GPIO_INPUT);
+    if (status != SL_STATUS_OK) {
+      return status;
+    }
+  }
+
+  SL_PRINT_STRING_ERROR("Waiting for button 0 press to sync with secondary.\r\n");
+
+  for (;;) {
+    pin_value = sl_si91x_gpio_driver_get_uulp_npss_pin(PRIMARY_SECONDARY_SYNC_PIN);
+
+    if (pin_value == 0U) {
+      SL_PRINT_STRING_ERROR("Button press detected, synchronization completed\r\n");
+      osDelay(GSPI_SYNC_POLL_DELAY_MS);
+      break;
+    }
+    osDelay(GSPI_SYNC_POLL_DELAY_MS);
+  }
+
+  while (pin_value == 0U) {
+    pin_value = sl_si91x_gpio_driver_get_uulp_npss_pin(PRIMARY_SECONDARY_SYNC_PIN);
+    osDelay(GSPI_SYNC_POLL_DELAY_MS);
+  }
+
+  osDelay(GSPI_SYNC_SETTLE_DELAY_MS);
+  return status;
 }

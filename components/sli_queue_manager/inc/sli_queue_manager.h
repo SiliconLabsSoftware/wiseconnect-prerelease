@@ -31,6 +31,9 @@
 #define SLI_QUEUE_MANAGER_H
 
 #include "sli_queue_manager_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Initializes a queue manager with the specified queue node pool.
@@ -207,4 +210,7 @@ sl_status_t sli_queue_manager_deinit(sli_queue_t *handle,
                                      sli_queue_manager_flush_handler_t flush_handler,
                                      const void *context);
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_QUEUE_MANAGER_H

@@ -33,6 +33,9 @@
 #include "sl_types.h"
 #include "sl_wifi_device.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /* NUMBER_OF_BSD_SOCKETS must be < 32 (sizeof(unsigned) * 8) */
 #ifdef __ZEPHYR__
@@ -166,3 +169,7 @@ typedef sl_wifi_system_packet_t SL_DEPRECATED_API_WISECONNECT_4_0 sl_si91x_packe
 /// NWP Buffer allocation command parameters
 /// The summation of all three ratios should max 10 and the ratio should be in decimal value.
 typedef sl_wifi_system_dynamic_pool_t SL_DEPRECATED_API_WISECONNECT_4_0 sl_si91x_dynamic_pool;
+
+#ifdef __cplusplus
+}
+#endif

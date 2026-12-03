@@ -633,6 +633,9 @@ sl_status_t sl_net_set_application_profile_config(sl_net_application_profile_con
         SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_AVERAGE_CURRENT_WINDOW_MS;
       opportunistic_sleep.current_limit_ma   = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_CURRENT_LIMIT_MA;
       opportunistic_sleep.scan_off_time_ms   = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_SCAN_OFF_TIME_MS;
+      opportunistic_sleep.nwp_off_current_ma = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_NWP_OFF_CURRENT_MA;
+      opportunistic_sleep.hp_rx_current_ma   = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_HP_RX_CURRENT_MA;
+      opportunistic_sleep.tx_current_ma      = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_TX_CURRENT_MA;
       retry.max_tx_retransmissions           = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_MAX_TX_RETRANSMISSIONS;
       aggregation.vap_id                     = SL_WIFI_CLIENT_VAP_ID;
       aggregation.aggregation_tx_enable      = SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE_AGGREGATION_TX_ENABLE;
@@ -645,11 +648,14 @@ sl_status_t sl_net_set_application_profile_config(sl_net_application_profile_con
       opportunistic_sleep.limit_rates = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_LIMIT_RATES;
       opportunistic_sleep.average_current_window_ms =
         SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_AVERAGE_CURRENT_WINDOW_MS;
-      opportunistic_sleep.current_limit_ma = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_CURRENT_LIMIT_MA;
-      opportunistic_sleep.scan_off_time_ms = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_SCAN_OFF_TIME_MS;
-      retry.max_tx_retransmissions         = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_MAX_TX_RETRANSMISSIONS;
-      aggregation.vap_id                   = SL_WIFI_CLIENT_VAP_ID;
-      aggregation.aggregation_tx_enable    = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_AGGREGATION_TX_ENABLE;
+      opportunistic_sleep.current_limit_ma   = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_CURRENT_LIMIT_MA;
+      opportunistic_sleep.scan_off_time_ms   = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_SCAN_OFF_TIME_MS;
+      opportunistic_sleep.nwp_off_current_ma = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_NWP_OFF_CURRENT_MA;
+      opportunistic_sleep.hp_rx_current_ma   = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_HP_RX_CURRENT_MA;
+      opportunistic_sleep.tx_current_ma      = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_TX_CURRENT_MA;
+      retry.max_tx_retransmissions           = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_MAX_TX_RETRANSMISSIONS;
+      aggregation.vap_id                     = SL_WIFI_CLIENT_VAP_ID;
+      aggregation.aggregation_tx_enable      = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_AGGREGATION_TX_ENABLE;
       aggregation.aggregation_rx_buffer_size =
         SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_AGGREGATION_RX_BUFFER_SIZE;
       active_scan_timeout_ms  = SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFORMANCE_ACTIVE_SCAN_TIMEOUT_MS;

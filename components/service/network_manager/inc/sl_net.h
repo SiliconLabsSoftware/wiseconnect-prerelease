@@ -35,6 +35,9 @@
 #if defined(SLI_SI917) || defined(SLI_SI91X_MCU_INTERFACE)
 #include "sl_si91x_ec_identity.h"
 #endif
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** 
  * \addtogroup NET_INTERFACE_FUNCTIONS Network Interface
@@ -880,3 +883,7 @@ sl_status_t sl_net_wifi_ap_up(sl_net_interface_t interface, sl_net_profile_id_t 
  * @return sl_status_t Status of the operation.
  */
 sl_status_t sl_net_wifi_ap_down(sl_net_interface_t interface);
+
+#ifdef __cplusplus
+}
+#endif

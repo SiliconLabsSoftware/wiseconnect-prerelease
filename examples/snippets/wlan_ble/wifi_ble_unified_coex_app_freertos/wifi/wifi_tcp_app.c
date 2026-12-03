@@ -472,7 +472,7 @@ void send_data_to_tcp_server(void)
   server_address.sin_family         = AF_INET;
   server_address.sin_port           = SERVER_PORT;
   sl_status_t status                = 0;
-  uint32_t max_retry_timeout        = 16;
+  uint8_t max_retry_timeout         = 16;
   uint8_t max_tcp_retry             = RSI_MAX_TCP_RETRIES;
   sl_net_inet_addr(SERVER_IP, &server_address.sin_addr.s_addr);
 

@@ -35,6 +35,7 @@
 #include "sl_wifi_device.h"
 #include "sl_wifi.h"
 #include "sl_si91x_driver.h"
+#include "sl_constants.h"
 
 #ifdef SLI_SI91X_MCU_INTERFACE
 #include "sl_si91x_power_manager.h"
@@ -52,6 +53,19 @@
  ******************************************************/
 static void application_start(void *argument);
 static void enable_standby(void);
+
+#if (defined(SLI_SI91X_MCU_INTERFACE) || defined(SLI_SI91X_NCP_INTERFACE))
+/*
+ * FreeRTOS idle hook: drains the logger ring buffer via sl_log_flush().
+ * Required for SL_LOG_CONFIG_MODE_HOST with IOStream Compact / proprietary
+ * UART backends. Console and Formatted backends do not depend on this path.
+ * Requires configUSE_IDLE_HOOK=1 in FreeRTOSConfig.
+ */
+void vApplicationIdleHook(void)
+{
+  sl_log_flush();
+}
+#endif
 
 #ifndef SLI_SI91X_MCU_INTERFACE
 static void enable_high_performance(void);
@@ -150,8 +164,12 @@ static void application_start(void *argument)
   SL_DEBUG_LOG_V2(INFO, "NWP is in power save mode\r\n");
 
 #ifdef SLI_SI91X_MCU_INTERFACE
-  taskENTER_CRITICAL();
+  // Host-mode compact logs stay in the ring until flush. This path runs
+  // without yielding to idle, then enters PS0 without RAM retention, so flush
+  // before the critical section or the application strings never reach UART.
   SL_DEBUG_LOG_V2(INFO, "M4 in Deep Sleep");
+  (void)sl_log_flush();
+  taskENTER_CRITICAL();
   status = sl_si91x_power_manager_add_ps_requirement(SL_SI91X_POWER_MANAGER_PS0);
   if (status != SL_STATUS_OK) {
     // If status is not OK, return with the error code.

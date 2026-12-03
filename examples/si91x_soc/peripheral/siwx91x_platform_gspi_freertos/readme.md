@@ -57,6 +57,7 @@ This application demonstrates the GSPI for data transfer in full-duplex as well 
 - All the necessary parameters are configured using [sl_si91x_gspi_set_configuration](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/gspi#sl-si91x-gspi-set-configuration) API, which expects a structure with required parameters [sl_gspi_control_config_t](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/sl-gspi-control-config-t).
 - After configuration, a callback register API is called to register the callback at the time of events [sl_si91x_gspi_register_event_callback](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/gspi#sl-si91x-gspi-register-event-callback).
 - Current frame length and clock division factor are printed on the console, [sl_si91x_gspi_get_clock_division_factor](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/gspi#sl-si91x-gspi-get-clock-division-factor) [sl_si91x_gspi_get_frame_length](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/gspi#sl-si91x-gspi-get-frame-length).
+- Before the first transfer or send, the example waits for **BTN0** (`UULP_VBAT_GPIO_2`) press and release (`gspi_sync_wait()`). This replaces a fixed master/slave delay (`SYNC_TIME` / `wait_for_sync`). After the button is released, the transfer and send phases wait **50 ms** (`GSPI_SECONDARY_ARM_DELAY_MS`) so an SSI secondary can load its FIFO.
 - State machine code is implemented for transfer, send, and receive. The current mode is determined by `gspi_mode_enum_t`, which is declared in the example file.
 - The `gspi_task` uses a `while` loop only to advance the state machine across one or more phases (transfer, then optional send/receive) depending on which macros are enabled; it is not a repeating demo. When all enabled phases complete, the task sets `SL_GSPI_TRANSMISSION_COMPLETED` and calls `osThreadExit()`.
 - According to the macro enabled, the example code executes the transfer.
@@ -68,6 +69,7 @@ This application demonstrates the GSPI for data transfer in full-duplex as well 
   - It waits on a semaphore till the transfer is completed; when the transfer complete event is generated, the callback releases the semaphore and the task compares the sent and received data.
   - The result is printed on the console.
   - Now the current_mode enum is updated as per the macros enabled (that is, either SL_USE_SEND or SL_USE_RECEIVE).
+  - If **SL_USE_SEND** is also enabled, the task waits for another BTN0 press before starting the send phase.
   - If no other macros are enabled, the current_mode is updated as SL_TRANSMISSION_COMPLETED.
 
 - If the **SL_USE_RECEIVE** macro is enabled, it only receives the data from the slave, the SPI slave must be connected, and it cannot be tested in loopback mode.
@@ -78,6 +80,7 @@ This application demonstrates the GSPI for data transfer in full-duplex as well 
   - If no other macros are enabled, the current_mode is updated as SL_TRANSMISSION_COMPLETED.
 
 - If **SL_USE_SEND** macro is enabled, it only sends the data to slave, SPI slave must be connected, and it cannot be tested in loopback mode.
+  - After the button sync (first phase, or a second BTN0 press after transfer), the task waits 50 ms (`GSPI_SECONDARY_ARM_DELAY_MS`) before starting the send so the SSI secondary can arm receive.
   - The current_mode enum is set to SL_SEND_DATA and calls the [sl_si91x_gspi_send_data](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-si91x-peripherals/gspi#sl-si91x-gspi-send-data) API which expects data_out (data buffer that needs to be sent) and number of bytes to send.
   - It waits on a semaphore till the send is completed (that is, the transfer complete event is generated and the callback releases the semaphore).
   - Now the current_mode enum is updated as TRANSMISSION_COMPLETED.
@@ -167,13 +170,31 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
   #define GSPI_MAX_BIT_WIDTH           16        // Maximum bit width
   ```
 
-- `SYNC_TIME`: Defines the delay (in milliseconds) used to synchronize master and slave before starting the transfer. By default, it is set to 5000.
+- `GSPI_SYNC_POLL_DELAY_MS`: Polling interval (in milliseconds) while waiting for BTN0 press and release. By default, it is set to 10.
 
   ```c
-  #define SYNC_TIME                    5000      // Delay (ms) to sync master and slave
+  #define GSPI_SYNC_POLL_DELAY_MS      10        // Polling delay for button-based sync
   ```
 
-- `RECEIVE_SYNC_TIME`: Defines the delay (in milliseconds) used to settle the slave after a send operation completes. By default, it is set to 500.
+- `GSPI_SYNC_SETTLE_DELAY_MS`: Delay (in milliseconds) after BTN0 is released before returning from `gspi_sync_wait()`. By default, it is set to 10.
+
+  ```c
+  #define GSPI_SYNC_SETTLE_DELAY_MS    10        // Settling delay after button release
+  ```
+
+- `GSPI_SECONDARY_ARM_DELAY_MS`: Delay (in milliseconds) after button sync, before a GSPI transfer or send starts, so the SSI secondary can load its FIFO. By default, it is set to 50.
+
+  ```c
+  #define GSPI_SECONDARY_ARM_DELAY_MS  50        // Wait for the SSI secondary to load its FIFO
+  ```
+
+- `PRIMARY_SECONDARY_SYNC_PIN`: UULP GPIO used as the BTN0 sync input (`RTE_UULP_GPIO_2_PIN` / WPK **F12**).
+
+  ```c
+  #define PRIMARY_SECONDARY_SYNC_PIN   RTE_UULP_GPIO_2_PIN
+  ```
+
+- `RECEIVE_SYNC_TIME`: Defines the delay (in milliseconds) used to settle the slave after a send operation completes, before a receive phase starts. By default, it is set to 500.
 
   ```c
   #define RECEIVE_SYNC_TIME            500       // Delay (ms) to settle the slave after send
@@ -219,6 +240,8 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 | GPIO_27 [P29] |   GPIO_27 [MOSI] |RTE_GSPI_MASTER_MOSI_PIN |
 | GPIO_26 [P27] |   GPIO_26 [MISO] |RTE_GSPI_MASTER_MISO_PIN |
 
+`UULP_VBAT_GPIO_2` which is **BTN0** on WPK is connected to **F12**. This example uses that signal to synchronize the GSPI master with an SSI secondary. When using two boards, connect **F12** on the GSPI board to **F12** on the secondary board, plus a common GND.
+
 ### Pin Description
 
 ![Figure: Pin Configuration for GSPI1](resources/readme/image505d.png)
@@ -228,7 +251,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
 1. Compile and run the application.
-2. Connect GPIO_26 to GPIO_27 for loopback connection.
+2. Connect GPIO_26 to GPIO_27 for loopback connection. For a GSPI master and SSI secondary setup, wire the SPI pins as required and connect **F12** (BTN0 / `UULP_VBAT_GPIO_2`) between boards.
 3. Enable the macro in `gspi_freertos.h` file as per requirement.
 
     - #define SL_USE_TRANSFER ENABLE
@@ -236,9 +259,11 @@ Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wise
     - #define SL_USE_SEND DISABLE
     - By default transfer is enabled
 
-4. When the application runs, it sends and receives data in loopback if USE_TRANSFER is enabled.
-5. If USE_RECEIVE or USE_SEND is enabled, SPI slave will receive and send data respectively.
-6. After successful program execution, the prints in serial console looks as shown below.
+4. When the console prints `Waiting for button 0 press to sync with secondary.`, press **BTN0**. After release, the example waits 50 ms and then starts the first GSPI transfer or send.
+5. If **SL_USE_SEND** is enabled after transfer, press **BTN0** again when prompted before the send phase.
+6. When the application runs, it sends and receives data in loopback if `SL_USE_TRANSFER` is enabled.
+7. If `SL_USE_RECEIVE` or `SL_USE_SEND` is enabled, an SPI slave must be connected; those phases cannot be tested in loopback.
+8. After successful program execution, the prints in serial console looks as shown below.
 
    ![Figure: output](resources/readme/output_gspi.png)
 

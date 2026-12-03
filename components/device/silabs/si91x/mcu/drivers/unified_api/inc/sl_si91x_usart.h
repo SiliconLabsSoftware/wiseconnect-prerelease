@@ -55,6 +55,9 @@ extern "C" {
 #if defined(UART_MODULE)
 #include "sl_si91x_uart_common_config.h"
 #endif
+#if defined(ULP_UART_MODULE)
+#include "sl_si91x_ulp_uart_common_config.h"
+#endif
 
 /***************************************************************************/ /**
 * @addtogroup USART USART

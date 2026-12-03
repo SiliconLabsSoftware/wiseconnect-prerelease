@@ -32,6 +32,10 @@
 #ifndef __SLI_BUFFER_MANAGER_CONFIG_H__
 #define __SLI_BUFFER_MANAGER_CONFIG_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Dedicated memory pool identifiers for the SiWx3xx buffer manager.
  *
@@ -49,4 +53,7 @@ typedef enum {
   SLI_BUFFER_MANAGER_MAX_POOL         ///< Count of dedicated pools; not a valid allocation target.
 } sli_buffer_manager_pool_types_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif

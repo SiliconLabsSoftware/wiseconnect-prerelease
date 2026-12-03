@@ -34,6 +34,9 @@
 #include "sl_net_types.h"
 #include "sli_net_types.h"
 #include "sl_net_wifi_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Register an event handler for network events.
@@ -347,4 +350,8 @@ sl_status_t sli_net_get_net_credential_type(sl_wifi_credential_type_t type, sl_n
  *         - SL_STATUS_NOT_SUPPORTED: Unsupported interface type.
  */
 sl_status_t sli_net_validate_sl_net_profile(const sl_net_profile_t *profile, sl_net_interface_t interface);
+
+#ifdef __cplusplus
+}
+#endif
 #endif /* SLI_NET_COMMON_UTILITY_H */

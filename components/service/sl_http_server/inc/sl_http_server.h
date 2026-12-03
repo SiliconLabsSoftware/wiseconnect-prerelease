@@ -38,6 +38,9 @@
 #include "sl_net_constants.h"
 #include "sl_si91x_socket_types.h"
 #include "sl_http_server_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /******************************************************
  *               Function Declarations
@@ -281,4 +284,7 @@ sl_status_t sl_http_server_write_data(sl_http_server_t *handle, uint8_t *data, u
 sl_status_t sl_http_server_bind_interface(sl_net_interface_t interface);
 /** @} */
 
+#ifdef __cplusplus
+}
+#endif
 #endif //SL_HTTP_SERVER_H

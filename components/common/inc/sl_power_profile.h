@@ -32,6 +32,9 @@
 
 #include "sl_types.h"
 #include "sl_status.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup WIFI_POWER_API Power and Performance
   * \ingroup SL_WIFI_FUNCTIONS
@@ -65,4 +68,7 @@
 sl_status_t sl_wifi_set_performance_profile_v2(const sl_wifi_performance_profile_v2_t *profile);
 /** @} */
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SL_POWER_PROFILE_H

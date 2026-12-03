@@ -39,8 +39,6 @@
 #include "sl_net_wifi_types.h"
 #include "sl_utility.h"
 #include "sl_si91x_driver.h"
-#include "sl_sntp.h"
-#include "sl_net_dns.h"
 
 #include "sl_board_configuration.h"
 #include "errno.h"
@@ -83,11 +81,16 @@
 #define ENABLE_NWP_POWER_SAVE 1
 #define LOW                   0
 #define WRAP_PRIVATE_KEY      0 //! Enable this to wrap the private key.
-//! When enabled, sync module RTC from SNTP (with SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST)
-//! before TLS. Required for AWS MQTT certificate validation.
-#define ENABLE_SNTP 1
+//! Compile-time gate for SNTP-based RTC sync before AWS/TLS.
+//! Default is 0 (manual RTC). The example .slcp already includes SNTP Client and
+//! SLI_SI91X_INTERNAL_SNTP_CLIENT. For Standard Image SNTP: set ENABLE_SNTP to 1.
+//! For Lite Image, keep ENABLE_SNTP at 0.
+#define ENABLE_SNTP 0
 
 #if ENABLE_SNTP
+#include "sl_sntp.h"
+#include "sl_net_dns.h"
+
 #define NTP_SERVER_IP            "0.pool.ntp.org"
 #define DNS_TIMEOUT              10
 #define DNS_API_RETRY_COUNT      1
@@ -116,6 +119,33 @@
 #define SNTP_LEAP_YEAR_DIV4      4
 #define SNTP_LEAP_YEAR_DIV100    100
 #define SNTP_LEAP_YEAR_DIV400    400
+#else
+//! Manual RTC values used when ENABLE_SNTP is 0 (Lite Image / no SNTP).
+//! Set these to the current date/time before AWS/TLS. Incorrect values can cause
+//! TLS certificate validation failures (for example status 0xD2). Time may come
+//! from the host MCU, an external source, or application configuration.
+#define MANUAL_RTC_SEC  0    //! Seconds [0-59]
+#define MANUAL_RTC_MIN  0    //! Minutes [0-59]
+#define MANUAL_RTC_HOUR 12   //! Hours [0-23]
+#define MANUAL_RTC_MDAY 30   //! Day of month [1-31]
+#define MANUAL_RTC_MON  10   //! Months since January [0-11] (10 = November)
+#define MANUAL_RTC_YEAR 2026 //! Absolute calendar year (not years-since-1900/1990)
+#define MANUAL_RTC_WDAY 1    //! Weekday [1-7]; unused for TLS validation
+
+#define MANUAL_RTC_MONTH_COUNT      12
+#define MANUAL_RTC_MAX_HOUR         23
+#define MANUAL_RTC_MAX_MINUTE       59
+#define MANUAL_RTC_MAX_SECOND       59
+#define MANUAL_RTC_MIN_DAY          1
+#define MANUAL_RTC_MIN_YEAR         1990
+#define MANUAL_RTC_MAX_YEAR         2099
+#define MANUAL_RTC_FEBRUARY_INDEX   1
+#define MANUAL_RTC_LEAP_FEB_DAYS    29
+#define MANUAL_RTC_MIN_WEEKDAY      1
+#define MANUAL_RTC_MAX_WEEKDAY      7
+#define MANUAL_RTC_LEAP_YEAR_DIV4   4
+#define MANUAL_RTC_LEAP_YEAR_DIV100 100
+#define MANUAL_RTC_LEAP_YEAR_DIV400 400
 #endif
 
 #if ENABLE_NWP_POWER_SAVE
@@ -141,6 +171,8 @@ sl_status_t load_certificates_in_flash(void);
 sl_status_t start_aws_mqtt(void);
 #if ENABLE_SNTP
 static sl_status_t sync_module_rtc_from_sntp(void);
+#else
+static sl_status_t configure_module_rtc_manually(void);
 #endif
 void subscribe_handler(struct _Client *pClient,
                        char *pTopicName,
@@ -233,6 +265,7 @@ static const sl_wifi_device_configuration_t client_init_configuration = {
                       ),
 #endif
 
+                   /* ENABLE_SNTP adds SL_SI91X_TCP_IP_FEAT_SNTP_CLIENT (Standard Image only). */
                    .tcp_ip_feature_bit_map =
                      (SL_SI91X_TCP_IP_FEAT_DHCPV4_CLIENT | SL_SI91X_TCP_IP_FEAT_DNS_CLIENT | SL_SI91X_TCP_IP_FEAT_SSL
 #if ENABLE_SNTP
@@ -242,11 +275,9 @@ static const sl_wifi_device_configuration_t client_init_configuration = {
                       | SL_SI91X_TCP_IP_FEAT_DHCPV6_CLIENT | SL_SI91X_TCP_IP_FEAT_IPV6
 #endif
                       | SL_SI91X_TCP_IP_FEAT_ICMP | SL_SI91X_TCP_IP_FEAT_EXTENSION_VALID),
-                   .custom_feature_bit_map = (SL_WIFI_SYSTEM_CUSTOM_FEAT_EXTENSION_VALID
-#if ENABLE_SNTP
-                                              | SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST
-#endif
-                                              ),
+                   /* Required for sl_si91x_set_rtc_timer() (SNTP or manual) before TLS cert checks. */
+                   .custom_feature_bit_map =
+                     (SL_WIFI_SYSTEM_CUSTOM_FEAT_EXTENSION_VALID | SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST),
                    .ext_custom_feature_bit_map =
                      (SL_SI91X_EXT_FEAT_XTAL_CLK | SL_SI91X_EXT_FEAT_UART_SEL_FOR_DEBUG_PRINTS
                       | SL_SI91X_EXT_FEAT_FRONT_END_SWITCH_PINS_ULP_GPIO_4_5_0 | SL_WIFI_SYSTEM_EXT_FEAT_LOW_POWER_MODE
@@ -431,11 +462,22 @@ static void application_start(void *argument)
 #endif
 
 #if ENABLE_SNTP
-  /* Sync module RTC from SNTP before TLS. Incorrect year causes TLS handshake
-   * failure 0xD2 (expired server certificate). Paired with SL_SI91X_CUSTOM_FEAT_RTC_FROM_HOST. */
+  // Standard Image flow:
+  // SNTP synchronizes RTC automatically before TLS operations.
+  /* Incorrect RTC year causes TLS handshake failure 0xD2 (expired server certificate). */
   status = sync_module_rtc_from_sntp();
   if (status != SL_STATUS_OK) {
     SL_DEBUG_LOG_V2(ERROR, "Failed to sync RTC from SNTP: 0x%lx\r\n", status);
+    return;
+  }
+#else
+  // Lite Image flow:
+  // SNTP is not supported.
+  // Configure RTC manually with valid current date/time
+  // before initiating AWS/TLS connections.
+  status = configure_module_rtc_manually();
+  if (status != SL_STATUS_OK) {
+    SL_DEBUG_LOG_V2(ERROR, "Failed to configure RTC manually: 0x%lx\r\n", status);
     return;
   }
 #endif
@@ -676,6 +718,58 @@ static sl_status_t sync_module_rtc_from_sntp(void)
   SL_DEBUG_LOG_V2(INFO, "RTC time set successfully (year=%lu)\r\n", (unsigned long)rtc_time.tm_year);
 
   /* RTC is set for TLS; do not fail the example if SNTP stop still reported an error. */
+  return SL_STATUS_OK;
+}
+#else
+static sl_status_t configure_module_rtc_manually(void)
+{
+  sl_status_t status                                         = SL_STATUS_FAIL;
+  sl_si91x_module_rtc_time_t rtc_time                        = { 0 };
+  static const uint8_t days_in_month[MANUAL_RTC_MONTH_COUNT] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+  uint8_t max_day                                            = 0;
+
+  if ((MANUAL_RTC_MON >= MANUAL_RTC_MONTH_COUNT) || (MANUAL_RTC_HOUR > MANUAL_RTC_MAX_HOUR)
+      || (MANUAL_RTC_MIN > MANUAL_RTC_MAX_MINUTE) || (MANUAL_RTC_SEC > MANUAL_RTC_MAX_SECOND)
+      || (MANUAL_RTC_YEAR < MANUAL_RTC_MIN_YEAR) || (MANUAL_RTC_YEAR > MANUAL_RTC_MAX_YEAR)
+      || (MANUAL_RTC_WDAY < MANUAL_RTC_MIN_WEEKDAY) || (MANUAL_RTC_WDAY > MANUAL_RTC_MAX_WEEKDAY)) {
+    SL_DEBUG_LOG_V2(ERROR, "MANUAL_RTC_* values are out of range\r\n");
+    return SL_STATUS_INVALID_PARAMETER;
+  }
+
+  max_day = days_in_month[MANUAL_RTC_MON];
+  if ((MANUAL_RTC_MON == MANUAL_RTC_FEBRUARY_INDEX) && ((MANUAL_RTC_YEAR % MANUAL_RTC_LEAP_YEAR_DIV4) == 0)
+      && (((MANUAL_RTC_YEAR % MANUAL_RTC_LEAP_YEAR_DIV100) != 0)
+          || ((MANUAL_RTC_YEAR % MANUAL_RTC_LEAP_YEAR_DIV400) == 0))) {
+    max_day = MANUAL_RTC_LEAP_FEB_DAYS;
+  }
+
+  if ((MANUAL_RTC_MDAY < MANUAL_RTC_MIN_DAY) || (MANUAL_RTC_MDAY > max_day)) {
+    SL_DEBUG_LOG_V2(ERROR, "MANUAL_RTC_MDAY is out of range for the configured month/year\r\n");
+    return SL_STATUS_INVALID_PARAMETER;
+  }
+
+  rtc_time.tm_sec  = MANUAL_RTC_SEC;
+  rtc_time.tm_min  = MANUAL_RTC_MIN;
+  rtc_time.tm_hour = MANUAL_RTC_HOUR;
+  rtc_time.tm_mday = MANUAL_RTC_MDAY;
+  rtc_time.tm_mon  = MANUAL_RTC_MON;
+  rtc_time.tm_year = MANUAL_RTC_YEAR;
+  rtc_time.tm_wday = MANUAL_RTC_WDAY;
+
+  status = sl_si91x_set_rtc_timer(&rtc_time);
+  if (status != SL_STATUS_OK) {
+    SL_DEBUG_LOG_V2(ERROR, "Failed to set RTC time: 0x%lx\r\n", status);
+    return status;
+  }
+
+  SL_DEBUG_LOG_V2(INFO,
+                  "RTC time set manually (year=%lu mon=%lu day=%lu %02lu:%02lu:%02lu)\r\n",
+                  (unsigned long)rtc_time.tm_year,
+                  (unsigned long)rtc_time.tm_mon,
+                  (unsigned long)rtc_time.tm_mday,
+                  (unsigned long)rtc_time.tm_hour,
+                  (unsigned long)rtc_time.tm_min,
+                  (unsigned long)rtc_time.tm_sec);
   return SL_STATUS_OK;
 }
 #endif

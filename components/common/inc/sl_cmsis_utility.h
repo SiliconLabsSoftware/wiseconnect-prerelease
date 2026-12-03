@@ -8,6 +8,9 @@
 
 #include "cmsis_os2.h"
 #include "sl_status.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /* Converts a time in milliseconds to a time in ticks.
  */
@@ -79,3 +82,7 @@ static inline sl_status_t sli_convert_cmsis_os_status(osStatus_t status)
       return SL_STATUS_FAIL;
   }
 }
+
+#ifdef __cplusplus
+}
+#endif

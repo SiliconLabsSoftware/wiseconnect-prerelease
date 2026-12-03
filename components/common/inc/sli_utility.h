@@ -40,7 +40,13 @@
 #ifndef __ZEPHYR__
 #include "sli_cmsis_os2_ext_task_register.h"
 #include "cmsis_os2.h"
+#endif
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef __ZEPHYR__
 // For all the threads this is the index of the thread local array at which the firmware status will be stored.
 extern sli_task_register_id_t sli_fw_status_storage_index;
 #endif
@@ -318,4 +324,7 @@ void sli_wifi_set_card_ready_required(bool card_ready_required);
 /* Function used to get whether card ready is required or not */
 bool sli_wifi_get_card_ready_required();
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_UTILITY_H

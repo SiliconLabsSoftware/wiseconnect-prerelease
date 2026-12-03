@@ -441,7 +441,7 @@ sl_status_t start_aws_mqtt(void)
   mqtt_connect_params.isCleanSession         = true;
   mqtt_connect_params.MQTTVersion            = MQTT_3_1_1;
   mqtt_connect_params.pClientID              = client_id;
-  mqtt_connect_params.clientIDLen            = (uint16_t)strlen(AWS_IOT_MQTT_CLIENT_ID);
+  mqtt_connect_params.clientIDLen            = (uint16_t)strlen(client_id);
   mqtt_connect_params.isWillMsgPresent       = false;
   mqtt_connect_params.pUsername              = MQTT_USERNAME;
   mqtt_connect_params.usernameLen            = strlen(MQTT_USERNAME);

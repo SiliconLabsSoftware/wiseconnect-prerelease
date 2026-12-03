@@ -23,12 +23,13 @@ source:
 include:
   - path: "inc"
     file_list:
-    - path: "sl_si91x_sysrtc.h"
+      - path: "sl_si91x_sysrtc.h"
 provides:
   - name: sl_sysrtc
 requires:
   - name: udma_linker_config
   - name: rsilib_sysrtc
+  - name: sl_gpio
   - name: log_none
 conflicts:
   - name: sleeptimer_si91x

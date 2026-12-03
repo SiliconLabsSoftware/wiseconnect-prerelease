@@ -31,6 +31,9 @@
 #define SL_WIFI_CREDENTIALS_H
 
 #include "sl_wifi_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** 
  * \addtogroup WIFI_CREDENTIAL_FUNCTIONS Wi-Fi Credential
@@ -124,4 +127,7 @@ sl_status_t sl_wifi_delete_credential(sl_wifi_credential_id_t id);
 
 /** @} */
 
+#ifdef __cplusplus
+}
+#endif
 #endif //SL_WIFI_CREDENTIALS_H

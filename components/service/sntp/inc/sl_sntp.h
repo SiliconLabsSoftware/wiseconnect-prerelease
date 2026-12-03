@@ -32,6 +32,9 @@
 #include "sl_common.h"
 #include <stdint.h>
 #include <stdbool.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /******************************************************
  *                      Macros
@@ -369,3 +372,7 @@ sl_status_t sl_sntp_client_get_server_info(sl_sntp_server_info_t *data, uint32_t
  */
 sl_status_t sl_sntp_client_stop(uint32_t timeout);
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

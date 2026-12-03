@@ -20,6 +20,7 @@ Demonstrates how to enable Wi-Fi deep-sleep power save using Wi-Fi.
     - [Instructions for Keil IDE and STM32F411RE MCU (NCP Mode)](#instructions-for-keil-ide-and-stm32f411re-mcu-ncp-mode)
   - [Application Build Environment](#application-build-environment)
     - [Optional NWP Logging](#optional-nwp-logging)
+    - [Logging with IOStream Compact in Host Mode (SoC Mode)](#logging-with-iostream-compact-in-host-mode-soc-mode)
   - [Test the Application](#test-the-application)
     - [Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes-1)
     - [Instructions for Keil IDE and STM32F411RE MCU](#instructions-for-keil-ide-and-stm32f411re-mcu)
@@ -198,6 +199,17 @@ In the `.slcp` **Configuration** view (and Board Control / wakeup components whe
 NWP logging is disabled by default in this example to preserve accurate power-save measurements.
 
 To enable NWP logging for debugging, set `ENABLE_NWP_LOGGING` to `1` in `app.c`. Enabling NWP logging may impact power-save current.
+
+### Logging with IOStream Compact in Host Mode (SoC Mode)
+
+When the SoC project uses the `si91x_log_iostream_compact` component with `SL_LOG_CONFIG_MODE` set to `SL_LOG_CONFIG_MODE_HOST`, application log records stay in a ring buffer and are sent on UART only when `sl_log_flush()` runs. Without a flush, Host-mode compact captures miss the cycle strings such as `Wi-Fi client interface init success`, `NWP is in power save mode`, and `M4 in Deep Sleep`, while Console and Formatted backends continue to print normally.
+
+`app.c` drains the ring in two places:
+
+- `vApplicationIdleHook()` calls `sl_log_flush()` while the application task is idle. This requires `configUSE_IDLE_HOOK` to be `1`, which the SDK `FreeRTOSConfig.h` sets when tickless idle is used.
+- After printing `M4 in Deep Sleep`, the application calls `sl_log_flush()` before entering deep sleep without RAM retention under `taskENTER_CRITICAL()`, so the last records of each cycle are not lost when idle does not run before PS0.
+
+Decode the compact UART stream on the host with `log_compact_decoder.py` using `--max-args` that matches `SL_LOG_CONFIG_ARG`.
 
 
 **Soc Mode**:

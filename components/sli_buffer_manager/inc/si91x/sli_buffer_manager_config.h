@@ -31,6 +31,10 @@
 #ifndef __SLI_BUFFER_MANAGER_CONFIG_H__
 #define __SLI_BUFFER_MANAGER_CONFIG_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @brief Dedicated memory pool identifiers for the Si91x buffer manager.
  *
@@ -74,4 +78,7 @@ typedef enum {
 #define SLI_BUFFER_MANAGER_COMMON_POOL_BLOCK_COUNT 4
 #endif
 
+#ifdef __cplusplus
+}
+#endif
 #endif

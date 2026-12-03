@@ -102,15 +102,15 @@ extern "C" {
 // Negative Input Channel Selection
 #ifdef SL_SDC_CH3_N_PIN
 #define SL_SDC_CHANNEL_3_NEG_INPUT_CHNL_SEL \
-  ((SL_SDC_CH1_N_PIN == 1)    ? 0           \
+  ((SL_SDC_CH3_N_PIN == 1)    ? 0           \
    : (SL_SDC_CH3_N_PIN == 3)  ? 1           \
    : (SL_SDC_CH3_N_PIN == 5)  ? 2           \
    : (SL_SDC_CH3_N_PIN == 11) ? 3           \
    : (SL_SDC_CH3_N_PIN == 9)  ? 4           \
    : (SL_SDC_CH3_N_PIN == 7)  ? 5           \
-   : (SL_SDC_CH4_N_PIN == 26) ? 6           \
-   : (SL_SDC_CH4_N_PIN == 28) ? 7           \
-   : (SL_SDC_CH4_N_PIN == 30) ? 8           \
+   : (SL_SDC_CH3_N_PIN == 26) ? 6           \
+   : (SL_SDC_CH3_N_PIN == 28) ? 7           \
+   : (SL_SDC_CH3_N_PIN == 30) ? 8           \
                               : -1)
 #else
 #define SL_SDC_CHANNEL_3_NEG_INPUT_CHNL_SEL 2

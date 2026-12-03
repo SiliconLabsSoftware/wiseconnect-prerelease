@@ -38,6 +38,9 @@
 #include "sli_wifi_constants.h"
 #include "sli_utility.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 #ifndef SLI_WIFI_HEADER_SIZE
 #define SLI_WIFI_HEADER_SIZE 16
@@ -271,4 +274,7 @@ static inline sl_status_t sli_si91x_crypto_send_command(const void *header,
                                             response_buffer);
 }
 
+#ifdef __cplusplus
+}
+#endif
 #endif

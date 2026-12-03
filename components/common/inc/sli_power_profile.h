@@ -32,6 +32,9 @@
 
 #include "sl_types.h"
 #include "sli_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /* Function used to set the bluetooth performance profile */
 void sli_save_bt_current_performance_profile(const sl_bt_performance_profile_t *profile);
@@ -68,4 +71,7 @@ sl_status_t sli_wifi_send_power_save_request(const sl_wifi_performance_profile_v
 
 sl_status_t sli_wifi_set_performance_profile_v2(const sl_wifi_performance_profile_v2_t *profile);
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_POWER_PROFILE_H

@@ -32,6 +32,9 @@
 
 #include "sl_status.h"
 #include "sl_net_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /***************************************************************************/ /**
  * @brief
@@ -135,4 +138,7 @@ sl_status_t sli_net_get_credential(sl_net_credential_id_t id,
 ******************************************************************************/
 sl_status_t sli_net_delete_credential(sl_net_credential_id_t id, sl_net_credential_type_t type);
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_NET_CREDENTIALS_H

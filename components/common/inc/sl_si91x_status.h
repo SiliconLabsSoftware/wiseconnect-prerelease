@@ -28,6 +28,10 @@
  *
  ******************************************************************************/
 #pragma once
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef enum {
   RSI_ERROR_NONE                             = 0,
   RSI_ERROR_TIMEOUT                          = -1,
@@ -88,3 +92,7 @@ typedef enum {
   RSI_ERROR_TRNG_DUPLICATE_ENTROPY           = -56,
   RSI_ERROR_BLE_ACTIVITY_PENDING             = -57
 } si91x_status_t;
+
+#ifdef __cplusplus
+}
+#endif

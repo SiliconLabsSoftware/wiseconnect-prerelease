@@ -37,6 +37,9 @@
 #include "sl_slist.h"
 #include <stdint.h>
 #include "sl_types.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @name Wi-Fi layout and size constants
@@ -601,22 +604,27 @@ typedef struct {
      * - BIT[1] of OKC is used to enable or disable CA certification for PEAP connection:
      *   – 0 – CA certificate is not required
      *   – 1 – CA certificate is required
-	   * - BIT[2-12] of OKC argument are used for cipher list selection for EAP connection. All possible ciphers are listed further:
-	   *       | BIT position| Cipher selected       |
-	   *       |-------------|-----------------------|
-	   *       | 2           | DHE-RSA-AES256-SHA256 |
-	   *       | 3           | DHE-RSA-AES128-SHA256 |
-	   *       | 4           | DHE-RSA-AES256-SHA    |
-	   *       | 5           | DHE-RSA-AES128-SHA    |
-	   *       | 6           | AES256-SHA256         |
-	   *       | 7           | AES128-SHA256         |
-	   *       | 8           | AES256-SHA            |
-	   *       | 9           | AES128-SHA            |
-	   *       | 10          | RC4-SHA               |
-	   *       | 11          | DES-CBC3-SHA          |
-	   *       | 12          | RC4-MD5               |
-	   * - BIT[13-31] of OKC argument is reserved.
-	   * @note If a user sets BIT[1] and does not provide the CA certificate for PEAP connection, an error is thrown. If a user provides an invalid CA certificate, an error is also thrown. A user can set either one or multiple bits from BIT[2-12] to provide the cipher list. If a user does not provide any values in OKC BIT[2-12], all ciphers are selected by default.
+	   * - BIT[2-12] and BIT[15-17] of OKC argument are used for cipher list selection for EAP connection. All possible ciphers are listed further:
+	   *       | BIT position| Cipher selected              |
+	   *       |-------------|------------------------------|
+	   *       | 2           | DHE-RSA-AES256-SHA256        |
+	   *       | 3           | DHE-RSA-AES128-SHA256        |
+	   *       | 4           | DHE-RSA-AES256-SHA           |
+	   *       | 5           | DHE-RSA-AES128-SHA           |
+	   *       | 6           | AES256-SHA256                |
+	   *       | 7           | AES128-SHA256                |
+	   *       | 8           | AES256-SHA                   |
+	   *       | 9           | AES128-SHA                   |
+	   *       | 10          | RC4-SHA                      |
+	   *       | 11          | DES-CBC3-SHA                 |
+	   *       | 12          | RC4-MD5                      |
+	   *       | 13          | Reserved                     |
+	   *       | 14          | Reserved                     |
+	   *       | 15          | ECDHE-ECDSA-AES128-SHA       |
+	   *       | 16          | ECDHE-ECDSA-AES256-SHA       |
+	   *       | 17          | ECDHE-ECDSA-AES128-SHA256    |
+	   * - BIT[18-31] of OKC argument is reserved.
+	   * @note If a user sets BIT[1] and does not provide the CA certificate for PEAP connection, an error is thrown. If a user provides an invalid CA certificate, an error is also thrown. A user can set either one or multiple bits from BIT[2-12] and/or BIT[15-17] to provide the cipher list. If a user does not provide any values in OKC BIT[2-12], legacy ciphers are selected by default. ECDHE-ECDSA suites (BIT[15-17]) are selected only when at least one of those bits is set; if `okc_enable` / `eap_flags` is 0, only legacy ciphers are selected.
 	   */
   uint32_t eap_flags; ///< EAP Flags of type @ref sl_wifi_eap_client_flag_t
 } sl_wifi_eap_credential_t;
@@ -1197,7 +1205,7 @@ typedef struct __attribute__((packed)) {
   sl_wifi_config_er_su_t
     config_er_su; ///< Extended Range Single User. 0 - NO ER_SU support, 1 - Use ER_SU rates along with Non_ER_SU rates, 2 - Use ER_SU rates only
   sl_wifi_beamformee_support_t beamformee_support; ///< Flag indicating Beamformee support.
-    /// *        0: Enabled, 1: Disable SU (Single User), 2 : Disable MU (Multi User).
+  /// *        0: Enabled, 1: Disable SU (Single User), 2 : Disable MU (Multi User).
 } sl_wifi_11ax_config_params_t;
 
 //! @cond Doxygen_Suppress
@@ -1933,3 +1941,7 @@ typedef struct __attribute__((packed)) {
   uint8_t eht_sig_mcs;     ///< MCS for EHT SIG symbols
   uint8_t disregard;       ///< Disregard field
 } sl_wifi_11be_per_params_t;
+
+#ifdef __cplusplus
+}
+#endif

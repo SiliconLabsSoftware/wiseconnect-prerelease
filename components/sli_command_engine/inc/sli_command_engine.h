@@ -38,6 +38,9 @@
 #include "sli_queue_manager.h"
 #include "sli_buffer_manager.h"
 #include "sli_routing_utility.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**`
   * @brief Defines the maximum length for the WLAN command engine thread name.
@@ -483,4 +486,7 @@ sl_status_t sli_command_engine_get_rx_queue_info_from_packet_type(
   uint16_t packet_type,
   sli_command_engine_packet_type_configuration_t *packet_info);
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_COMMAND_ENGINE_H

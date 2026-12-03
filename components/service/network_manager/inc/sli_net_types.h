@@ -30,6 +30,9 @@
 #pragma once
 #include "sl_net_constants.h"
 #include "sli_net_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Network Manager Message structure.
@@ -126,3 +129,7 @@ typedef struct {
   sli_net_state_t state;       ///< Current synchronous client state (DISCONNECTED, CONNECTING, CONNECTED).
   sl_net_profile_id_t profile; ///< Profile identifier used for the synchronous client operation.
 } sli_net_sync_client_if_state_t;
+
+#ifdef __cplusplus
+}
+#endif

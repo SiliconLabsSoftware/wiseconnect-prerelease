@@ -30,6 +30,9 @@
 #pragma once
 
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /** \addtogroup SL_NET_TYPES
  * @{
@@ -48,11 +51,18 @@ typedef enum {
 
 /** Opportunistic-sleep advanced-config payload (union member after 32-bit sub_cmd_id). */
 typedef struct {
-  uint8_t opportunistic_sleep_enable; ///< Enable opportunistic sleep
-  uint8_t limit_rates;                ///< Limit transmit rates for power savings
-  uint16_t average_current_window_ms; ///< Rolling average current measurement window (ms)
-  uint16_t current_limit_ma;          ///< Average current limit (mA) over the window
-  uint16_t scan_off_time_ms;          ///< Scan radio off time between scan channels (ms)
+  uint8_t
+    opportunistic_sleep_enable; ///< Enables (1) or disables (0) opportunistic radio sleep so average current stays under current_limit_ma within average_current_window_ms
+  uint8_t limit_rates;          ///< When enabled (1), uses lower Wi-Fi TX packet rates, up to MCS4
+  uint16_t average_current_window_ms; ///< Time window (in ms) used to keep average current under the current limit
+  uint16_t current_limit_ma;          ///< Maximum average current (in mA) allowed in that window
+  uint16_t scan_off_time_ms; ///< How long (in ms) the radio stays off between scan channels so the device can sleep
+  uint16_t
+    nwp_off_current_ma; ///< Typical current (in mA) while the network processor is in sleep (default 10 mA). Valid range is 10–20 mA; values below 10 are clamped to 10, and values above 20 are clamped to 20
+  uint16_t
+    hp_rx_current_ma; ///< Typical current (in mA) while receiving (default 60 mA). Valid range is 50–60 mA; values below 50 are clamped to 50, and values above 60 are clamped to 60
+  uint16_t
+    tx_current_ma; ///< Typical current (in mA) while transmitting (default 220 mA). Valid range is 220–280 mA; values below 220 are clamped to 220, and values above 280 are clamped to 280
 } sl_application_profile_opportunistic_sleep_config_t;
 
 /** Retry advanced-config payload. */
@@ -81,3 +91,7 @@ typedef struct {
 } sl_application_profile_preset_t;
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

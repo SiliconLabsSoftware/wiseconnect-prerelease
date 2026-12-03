@@ -29,6 +29,10 @@
  ******************************************************************************/
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /// Enumerate IP configuration modes
 typedef enum {
   SLI_NET_STATIC_IP = 0, ///< Static
@@ -70,4 +74,8 @@ typedef enum { SLI_NET_MSG_PRIO_NORMAL = 0u, SLI_NET_MSG_PRIO_HIGH = 1u } sli_ne
 /// @note Can be overridden by defining this macro before including the header.
 #ifndef SLI_NETWORK_MANAGER_QUEUE_DEPTH
 #define SLI_NETWORK_MANAGER_QUEUE_DEPTH 10
+#endif
+
+#ifdef __cplusplus
+}
 #endif

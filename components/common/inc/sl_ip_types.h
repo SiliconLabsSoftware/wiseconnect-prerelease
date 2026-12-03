@@ -30,6 +30,9 @@
 #pragma once
 #include <stdint.h>
 #include "sl_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @addtogroup SL_NET_CONSTANTS
@@ -117,3 +120,7 @@ typedef uint8_t sl_ip_address_handle_t;
   {                                                \
     .ip.v4.bytes = { a, b, c, d }, .type = SL_IPV4 \
   }
+
+#ifdef __cplusplus
+}
+#endif

@@ -28,6 +28,10 @@
  ******************************************************************************/
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // To do: Need to reserve the space in sl_status.h. Ranging from 0x10000 to 0x1FFFF.
 #define SL_STATUS_SI91X_SUBSPACE ((sl_status_t)0x00010000)
 
@@ -147,16 +151,13 @@
 #define SL_STATUS_WIFI_IPV6_OK \
   ((sl_status_t)0x0B69) ///< IPv6 configured successfully but IPv4 configuration failed (dual-stack partial success).
 
-// Si91X EC identity (EAP-TLS) host-side errors
-#define SL_STATUS_EC_UNSUPPORTED_CURVE ((sl_status_t)0x0B6A) ///< Requested EC curve is not supported in this release.
+// Si91X EC identity (EAP-TLS) status codes.
+#define SL_STATUS_EC_UNSUPPORTED_CURVE \
+  ((sl_status_t)0x0B6A) ///< Requested EC curve is not supported on this platform/release.
 #define SL_STATUS_EC_UNSUPPORTED_SIG_ALG \
-  ((sl_status_t)0x0B6B) ///< Requested EC signature algorithm is not supported in this release.
-/// NWP SLI_KEY_NOT_PRESENT (278) mapped as 0x10000 + 278.
-#define SL_STATUS_EC_KEY_NOT_FOUND ((sl_status_t)0x10116) ///< No on-device EC key is present.
-/// NWP SLI_KEY_ALREADY_EXISTS (277) mapped as 0x10000 + 277.
-#define SL_STATUS_EC_IDENTITY_IN_USE ((sl_status_t)0x10115) ///< The requested EC identity slot is already provisioned.
-#define SL_STATUS_EC_KEY_ALREADY_EXISTS \
-  SL_STATUS_EC_IDENTITY_IN_USE ///< Alias: EC key already exists; delete then regenerate with sl_net_generate_and_set_credential.
+  ((sl_status_t)0x0B6B) ///< Requested EC signature algorithm is not supported on this platform/release.
+// 0x0B6C reserved (unused host code).
+// 0x0B6D reserved (unused host code).
 #define SL_STATUS_EC_IDENTITY_LIMIT ((sl_status_t)0x0B6E) ///< Maximum number of EC identities has been reached.
 #define SL_STATUS_EC_INVALID_STATE  ((sl_status_t)0x0B6F) ///< EC identity is not in a state that allows this operation.
 
@@ -423,6 +424,12 @@
   ((sl_status_t)0x10111) ///< Vendor IE management frame bitmap contains invalid or unsupported frame types.
 #define SL_STATUS_SI91X_VENDOR_IE_NO_SLOTS_AVAILABLE \
   ((sl_status_t)0x10112) ///< No firmware memory slots available for adding new vendor IE.
+/// NWP SLI_KEY_ALREADY_EXISTS (277) mapped as 0x10000 + 277.
+#define SL_STATUS_EC_IDENTITY_IN_USE ((sl_status_t)0x10115) ///< The requested EC identity slot is already provisioned.
+#define SL_STATUS_EC_KEY_ALREADY_EXISTS \
+  SL_STATUS_EC_IDENTITY_IN_USE ///< Alias: EC key already exists; delete then regenerate with sl_net_generate_and_set_credential.
+/// NWP SLI_KEY_NOT_PRESENT (278) mapped as 0x10000 + 278.
+#define SL_STATUS_EC_KEY_NOT_FOUND ((sl_status_t)0x10116) ///< No on-device EC key is present.
 #define SL_STATUS_SI91X_NO_DATA_RECEIVED_OR_RECEIVE_TIMEOUT \
   ((sl_status_t)0x1BB01) ///< No data received or receive timeout.
 #define SL_STATUS_SI91X_INSUFFICIENT_DATA_FOR_TIME_CONVERSION \
@@ -862,3 +869,7 @@
   (0x4D17) ///< SAPI command not allowed when Stack Bypass feature is enabled.
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif

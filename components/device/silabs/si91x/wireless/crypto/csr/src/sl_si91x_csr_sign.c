@@ -76,6 +76,11 @@ static sl_status_t sli_si91x_csr_sign_pending(sl_si91x_ec_key_id_t key_id,
     return status;
   }
 
+  if (buffer == NULL) {
+    free(request);
+    return SL_STATUS_FAIL;
+  }
+
   packet = (const sl_wifi_system_packet_t *)sli_wifi_host_get_buffer_data(buffer, 0, NULL);
   if ((packet == NULL) || (packet->length == 0) || (packet->length > *signature_len)) {
     free(request);

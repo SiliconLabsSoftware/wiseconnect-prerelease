@@ -33,6 +33,9 @@
 
 #include "sli_buffer_manager_types.h"
 #include "sl_status.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * @brief Initialize the buffer manager.
@@ -67,4 +70,8 @@ sl_status_t sli_buffer_manager_allocate_buffer(const sli_buffer_manager_pool_typ
  * @param buffer Pointer to the buffer which needs to be freed.
  */
 sl_status_t sli_buffer_manager_free_buffer(sli_buffer_t buffer);
+
+#ifdef __cplusplus
+}
+#endif
 #endif

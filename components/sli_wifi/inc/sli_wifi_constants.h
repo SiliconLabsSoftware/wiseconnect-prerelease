@@ -31,6 +31,9 @@
 #define SLI_WIFI_CONSTANTS_H
 
 #include "sli_constants.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /// Timeout value for Wi-Fi join command
 #define SLI_WIFI_CONNECT_TIMEOUT 120000 // in ms, i.e., 120s
@@ -445,4 +448,7 @@ typedef enum { SLI_WIFI_NO_ENCRYPTION, SLI_WIFI_TKIP_ENCRYPTION, SLI_WIFI_CCMP_E
 #define SLI_WIFI_RSP_SET_ADVANCED_CONFIG_WAIT_TIME \
   ((SLI_WIFI_MANAGEMENT_COMMANDS_BASE_VALUE * SL_WIFI_MANAGEMENT_COMMANDS_TIMEOUT_SF) + (SLI_DEFAULT_TIMEOUT))
 
+#ifdef __cplusplus
+}
+#endif
 #endif // SLI_WIFI_CONSTANTS_H

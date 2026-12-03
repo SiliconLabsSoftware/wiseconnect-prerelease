@@ -34,6 +34,9 @@
 #include "sli_mem_pool.h"
 #include "sli_buffer_manager_config.h"
 #include "stdint.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 typedef enum {
   SLI_BUFFER_MANAGER_ALLOCATION_TYPE_HYBRID =
@@ -63,4 +66,8 @@ typedef struct {
   sli_buffer_manager_pool_info_t *pool_info[SLI_BUFFER_MANAGER_MAX_POOL]; ///< Array of Pool Info.
   sli_buffer_manager_pool_info_t common_pool_info;                        ///< Common Pool Info.
 } sli_buffer_manager_configuration_t;
+
+#ifdef __cplusplus
+}
+#endif
 #endif

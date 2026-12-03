@@ -35,6 +35,9 @@
 #include "sli_constants.h"
 #include "sl_ieee802_types.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 // driver TX/RX packet structure
 /// Wi-Fi packet structure
@@ -387,4 +390,8 @@ typedef struct {
   uint32_t tv_sec;  ///< Time in Seconds
   uint32_t tv_usec; ///< Time in microseconds
 } sl_si91x_time_value;
+
+#ifdef __cplusplus
+}
+#endif
 #endif // SL_TYPES_H

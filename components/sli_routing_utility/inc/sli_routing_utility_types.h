@@ -34,6 +34,9 @@
 #include "sli_queue_manager.h"
 #include "cmsis_os2.h"
 #include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 typedef void (*sli_routing_utility_packet_status_handler_t)(uint16_t packet_type, sl_status_t status, void *context);
 
@@ -56,4 +59,7 @@ typedef struct {
   uint16_t routing_table_size;
 } sli_routing_table_t;
 
+#ifdef __cplusplus
+}
+#endif
 #endif

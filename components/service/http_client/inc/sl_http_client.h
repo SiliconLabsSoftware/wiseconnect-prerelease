@@ -37,6 +37,9 @@
 #include "sl_si91x_socket_utility.h"
 #include "sl_slist.h"
 #include <stdbool.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /******************************************************
  *                      Macros
@@ -347,28 +350,28 @@ typedef struct {
   uint8_t *data_buffer; ///< Pointer to the buffer containing the response data.
   uint16_t data_length; ///< Length of the received data in bytes.
   uint32_t end_of_data; ///< Indicates the completion status of a data chunk or communication phase.
-    ///< For Si91x small vs large POST modes, see @ref sl_http_client_request_t::body.
-    ///<
-    ///< GET / small POST (indications from the NWP):
-    ///<   0: More response data is expected.
-    ///<   1: This is the final chunk of the response.
-    ///<
-    ///< Large POST (indications from the NWP):
-    ///<   Upload phase:
-    ///<     2: Large POST started successfully; the NWP is ready for upload chunks.
-    ///<     4: Upload chunk accepted; more host data is still expected.
-    ///<     5: Upload chunk accepted; host upload is complete (last chunk acknowledgment).
-    ///<   Server response (data received from the server after transmission):
-    ///<     8: More response data is expected.
-    ///<     9: This is the final chunk of the response.
-    ///<
-    ///< PUT:
-    ///<   Acknowledgment for transmitted data (notification from the NWP):
-    ///<     0: Further data transmission is expected.
-    ///<     1: Data transmission is complete. See @ref SL_HTTP_CLIENT_PUT_DATA_TRANSMISSION_COMPLETE.
-    ///<   Server response (data received from server after transmission):
-    ///<     8: More response data is expected. See @ref SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_MORE_DATA.
-    ///<     9: This is the final chunk of the response. See @ref SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_END_OF_DATA.
+  ///< For Si91x small vs large POST modes, see @ref sl_http_client_request_t::body.
+  ///<
+  ///< GET / small POST (indications from the NWP):
+  ///<   0: More response data is expected.
+  ///<   1: This is the final chunk of the response.
+  ///<
+  ///< Large POST (indications from the NWP):
+  ///<   Upload phase:
+  ///<     2: Large POST started successfully; the NWP is ready for upload chunks.
+  ///<     4: Upload chunk accepted; more host data is still expected.
+  ///<     5: Upload chunk accepted; host upload is complete (last chunk acknowledgment).
+  ///<   Server response (data received from the server after transmission):
+  ///<     8: More response data is expected.
+  ///<     9: This is the final chunk of the response.
+  ///<
+  ///< PUT:
+  ///<   Acknowledgment for transmitted data (notification from the NWP):
+  ///<     0: Further data transmission is expected.
+  ///<     1: Data transmission is complete. See @ref SL_HTTP_CLIENT_PUT_DATA_TRANSMISSION_COMPLETE.
+  ///<   Server response (data received from server after transmission):
+  ///<     8: More response data is expected. See @ref SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_MORE_DATA.
+  ///<     9: This is the final chunk of the response. See @ref SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_END_OF_DATA.
   uint16_t
     http_response_code; ///< HTTP response code from the server. (Si91x chipsets do not support this feature for SL_HTTP_PUT).
   uint8_t version; ///< HTTP version used in the response. (Si91x chipsets do not support this feature).
@@ -702,3 +705,7 @@ sl_status_t sl_http_client_set_tcp_tls_advanced_configuration(const sl_http_clie
                                                               const sl_http_client_tcp_tls_advanced_options_t *options);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
