@@ -188,11 +188,7 @@ The application can be configured to suit your requirements and development envi
       ```c
       #define RSI_BLE_ATT_PROPERTY_NOTIFY                      0x10
       ```
-    - `BT_GLOBAL_BUFF_LEN` refers Number of bytes required by the application and the driver.
-      ```c
-      #define BT_GLOBAL_BUFF_LEN                             15000
-      ```
-  
+
   - Power save configuration
 
     - By default, the application is configured without power save.

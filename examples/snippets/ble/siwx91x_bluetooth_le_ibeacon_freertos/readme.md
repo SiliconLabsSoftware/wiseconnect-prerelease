@@ -149,14 +149,6 @@ The application can be configured to suit your requirements and development envi
 #define RSI_APP_EVENT_DISCONNECTED 2
     ```
 
-- Following are the **non-configurable** macros in the application.
-
-  - BT_GLOBAL_BUFF_LEN refers Number of bytes required by the application and the driver
-
-    ```c
-#define BT_GLOBAL_BUFF_LEN 15000
-    ```
-
 - Open `ble_config.h` file and update/modify following macros,
 
   ```c

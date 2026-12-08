@@ -146,6 +146,12 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
   ```c
     #define OPAMP_OUT_MUX_SEL 1  // Output mux selection
   ```
+  
+  - `SL_OPAMP_OUT_MUX_SEL`: Selects OPAMP1 analog output pin when UC is enabled. Set to 0 for ULP_GPIO_4 and 1 for GPIO_30. Default is 1.
+
+  ```c
+    #define SL_OPAMP_OUT_MUX_SEL 1  // Output mux selection
+  ``` 
 
 - `OPAMP1_VINN_SEL`: Selects the negative (inverting) input for OPAMP1 from the VinN mux. By default, it is set to 4.
 

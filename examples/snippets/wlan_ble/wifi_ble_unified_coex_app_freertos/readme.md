@@ -415,10 +415,6 @@ The application can be configured to suit your requirements and development envi
        #define BLE_ANONYMOUS_ADV          (1 << 5)
        #define BLE_TX_WR_ADV              (1 << 6)
        ```
-  - Global buffer length: 
-       ```c
-       #define BT_GLOBAL_BUFF_LEN 15000
-       ```
 
   - Phy rate bits:
        ```c

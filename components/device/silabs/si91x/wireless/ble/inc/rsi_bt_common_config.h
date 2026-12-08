@@ -39,7 +39,12 @@
 #endif
 
 #ifndef BT_GLOBAL_BUFF_LEN
-#define BT_GLOBAL_BUFF_LEN 10000 ///< size of the global buffer for Bluetooth operations
+/**
+ * @brief Size of the global buffer for Bluetooth operations.
+ *
+ * @deprecated This macro is deprecated in WiseConnect 4.2 and is no longer used.
+ */
+#define BT_GLOBAL_BUFF_LEN 10000
 #endif
 /*=======================================================================*/
 // Discovery command parameters

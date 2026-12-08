@@ -21,8 +21,6 @@
 /******************************************************
  * *                      Macros
  * ******************************************************/
-//! Memory length for driver
-#define BT_GLOBAL_BUFF_LEN    15000
 #define RSI_BLE_SET_RAND_ADDR "00:23:A7:12:34:56"
 
 #define CLEAR_ACCEPTLIST              0x00

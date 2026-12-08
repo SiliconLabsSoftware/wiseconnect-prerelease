@@ -57,10 +57,10 @@
 #define FW_ROM_ID           11
 #define FW_MAJOR            2
 #define FW_MINOR            17
-#define FW_SECURITY_VERSION 5
+#define FW_SECURITY_VERSION 6
 #define FW_PATCH_NUM        0
 #define FW_CUSTOMER_ID      0
-#define FW_BUILD_NUM        29
+#define FW_BUILD_NUM        99
 
 /******************************************************
  *                   Enumerations

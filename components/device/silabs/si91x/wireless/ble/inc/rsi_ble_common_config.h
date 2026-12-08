@@ -62,7 +62,12 @@
 #define RSI_BLE_ATT_PROPERTY_INDICATE 0x20 ///< Attribute property for indication.
 #endif
 #ifndef BT_GLOBAL_BUFF_LEN
-#define BT_GLOBAL_BUFF_LEN 10000 ///< Memory length for driver.
+/**
+ * @brief Memory length for the driver.
+ *
+ * @deprecated This macro is deprecated in WiseConnect 4.2 and is no longer used.
+ */
+#define BT_GLOBAL_BUFF_LEN 10000
 #endif
 #ifndef BLE_PERIPHERAL_MODE_ENABLE
 #define BLE_PERIPHERAL_MODE_ENABLE 1 ///< Enabling peripheral mode.
