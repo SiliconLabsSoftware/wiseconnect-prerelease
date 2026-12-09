@@ -180,6 +180,76 @@ upgrade:
       vendor: silabs
       version: "4.2.0"
     component:
+      # Deleted simplicity_sdk 2026.12 crypto components must be removed
+      # automatically for wiseconnect 4.2.0 projects, otherwise regenerate
+      # fails the spec-v8 "dangling component reference" gate in CI/CD flows
+      # where --verified is not passed. Mirrors the user_verification rules
+      # in simplicity_sdk/platform_core/platform/security/component/upgrade.slcu
+      # but forces the removal so the upgrade is self-healing.
+      - trigger: mbedtls_ecc_secp192r1
+        description: >
+          Removed mbedtls_ecc_secp192r1. secp192r1 is no longer supported in
+          Mbed TLS 4 / TF-PSA-Crypto. Select a supported curve if needed.
+        status: automatic
+        remove:
+          - id: mbedtls_ecc_secp192r1
+      - trigger: mbedtls_ecc_secp224r1
+        description: >
+          Removed mbedtls_ecc_secp224r1. secp224r1 is no longer supported as a
+          public ECC component in Mbed TLS 4 / TF-PSA-Crypto. Select a supported
+          curve if needed.
+        status: automatic
+        remove:
+          - id: mbedtls_ecc_secp224r1
+      - trigger: psa_crypto_ecc_secp192r1
+        description: >
+          Removed psa_crypto_ecc_secp192r1. secp192r1 is no longer supported in
+          Mbed TLS 4 / TF-PSA-Crypto. Select a supported curve if needed.
+        status: automatic
+        remove:
+          - id: psa_crypto_ecc_secp192r1
+      - trigger: psa_crypto_ecc_secp224r1
+        description: >
+          Removed psa_crypto_ecc_secp224r1. secp224r1 is no longer supported as
+          a public PSA ECC component in Mbed TLS 4 / TF-PSA-Crypto. Select a
+          supported curve if needed.
+        status: automatic
+        remove:
+          - id: psa_crypto_ecc_secp224r1
+      # SHA3 was split out of sl_si91x_sha into its own component
+      # (sl_si91x_sha3) in wiseconnect 4.2.0. Projects that previously relied
+      # on sl_si91x_sha for sl_si91x_sha3.h (e.g. crypto_sha3 example) fail
+      # to build after upgrade. Pull the new component automatically.
+      - trigger: sl_si91x_sha
+        description: >
+          SHA3 split out of sl_si91x_sha into sl_si91x_sha3 in 4.2.0. Add
+          the new component so projects that include sl_si91x_sha3.h keep
+          building.
+        status: automatic
+        add:
+          - id: sl_si91x_sha3
+            package: wiseconnect3_sdk
+            vendor: silabs
+      # Logger-backend examples ship basic_credential_manager without
+      # basic_network_config_manager / network_manager. After upgrade,
+      # sl_si91x_socket (re-pointed into simplicity_sdk) includes
+      # sli_net_utility.h, which is only exposed from sl_si91x_wireless
+      # when network_manager is selected. Pull the network-config manager
+      # so network_manager is resolved and the header is available.
+      # Blast radius: only 1 of 390 4.1.x examples has
+      # basic_credential_manager without basic_network_config_manager.
+      - trigger: basic_credential_manager
+        description: >
+          Projects that select basic_credential_manager without
+          basic_network_config_manager miss network_manager, so
+          sli_net_utility.h is not exposed and builds fail after the
+          Socket re-point. Add basic_network_config_manager to restore
+          the network_manager dependency.
+        status: automatic
+        add:
+          - id: basic_network_config_manager
+            package: wiseconnect3_sdk
+            vendor: silabs
       - trigger: iostream_si91x
         description: >
           iostream_si91x no longer depends on iostream_retarget_stdio.

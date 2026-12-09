@@ -285,6 +285,11 @@ Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wise
 >
 >   This change affects flash performance, as its operating frequency decreases from 80 MHz to 58 MHz.
 
+> **Note:**
+>
+> **Test configuration limitation:**
+> - Use short, high-speed cables between the Primary and Secondary devices for reliable communication at higher baud rates and operating frequencies, ensuring stable performance and the desired output.
+
 ## Troubleshooting
 
 - If the project does not build, ensure Simplicity Studio and the WiSeConnect extension are installed and the board is connected.

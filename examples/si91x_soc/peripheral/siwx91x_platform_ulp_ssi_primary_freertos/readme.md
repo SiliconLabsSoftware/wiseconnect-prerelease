@@ -110,7 +110,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
   ![Figure: ssi_uc_screen](resources/uc_screen/ssi_uc_screen.png)
 
-   - **SSI ULP Primary(ULP_Master) Configuration**
+   - **SSI ULP Primary Configuration**
      - **Frame Format**: SSI Frame Format can be configured:
        - Mode 0: Clock Polarity is zero and Clock Phase is zero.
        - Mode 1: Clock Polarity is zero, Clock Phase is one.
@@ -122,7 +122,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
      - **Data Width**: The size of data packet. The configuration range from 4 to 16.
      - **Mode**: SSI mode/instance can be configurable; it can be configured ULP Primary.
      - **Rx Sample Delay**: Receive Data (rxd) Sample Delay. **Delays** sampling of the rxd input signal. Each value represents a single SSI clock delay on the sample of the rxd signal. **The** configuration range is from 0 to 63.
-   - **SSI ULP Primary(ULP_Master) DMA Configuration**
+   - **SSI ULP Primary DMA Configuration**
      - **ULP Primary DMA**: DMA enable for ULP SSI Primary mode. It will interface with a DMA Controller using an optional set of DMA signals.
      - **Tx FIFO Threshold**: Transmit FIFO Threshold. Controls the level of entries (or below) at which the transmit FIFO controller triggers an interrupt. The configuration range from 0 to 15.
      - **Rx FIFO Threshold**: Receive FIFO Threshold. Controls the level of entries (or below) at which the receive FIFO controller triggers an interrupt. The configuration range from 0 to 15.
