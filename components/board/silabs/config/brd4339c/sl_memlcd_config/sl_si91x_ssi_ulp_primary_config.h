@@ -40,7 +40,7 @@ extern "C" {
 #include "sl_si91x_gpio.h"
 // <<< Use Configuration Wizard in Context Menu >>>
 
-// <e> SSI ULP Primary(ULP_Master) Configuration
+// <e> SSI ULP Primary Configuration
 // <i> Default: 1
 #define SSI_ULP_PRIMARY_UC 1
 

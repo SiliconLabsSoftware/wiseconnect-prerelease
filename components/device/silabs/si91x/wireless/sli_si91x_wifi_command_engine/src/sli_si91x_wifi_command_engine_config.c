@@ -120,7 +120,9 @@ static bool sli_inflight_queue_has_matching_frame_id(const sli_command_engine_qu
                                                      uint16_t frame_id);
 
 SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
-static bool sli_is_command_in_flight_queue(sli_command_engine_t *instance, uint16_t packet_type, uint16_t frame_id);
+static bool sli_is_command_in_flight_queue(const sli_command_engine_t *instance,
+                                           uint16_t packet_type,
+                                           uint16_t frame_id);
 SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
 static bool sli_flush_packet_match_all(const sli_queue_t *handle, const void *data, const void *node_match_data);
 SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
@@ -157,7 +159,11 @@ static sl_status_t sli_si91x_forward_wifi_events_for_network_operations(sli_comm
                                                                         sl_wifi_buffer_t *rx_buffer);
 #ifdef SLI_SI91X_INTERNAL_HTTP_CLIENT
 SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
+static uint16_t sli_si91x_maybe_remap_http_post_rx_frame_id(const sli_command_engine_t *instance, uint16_t frame_id);
+SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
 static sl_status_t sli_si91x_http_put_command_engine_status(const sl_wifi_system_packet_t *http_packet);
+SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
+static sl_status_t sli_si91x_http_post_command_engine_status(const sl_wifi_system_packet_t *http_packet);
 SL_CODE_CLASSIFY(SL_CODE_COMPONENT_SLI_SI91X_WIFI_CMD_ENGINE, SL_CODE_CLASS_TIME_CRITICAL)
 static sl_status_t sli_si91x_http_client_command_engine_status(const sl_wifi_system_packet_t *http_packet);
 #endif
@@ -241,8 +247,9 @@ sl_status_t sli_si91x_wifi_command_engine_get_packet_metadata(const sli_command_
                                                               void *buffer,
                                                               sli_command_engine_metadata_t *metadata)
 {
-
-  UNUSED_VARIABLE(instance);
+#ifndef SLI_SI91X_INTERNAL_HTTP_CLIENT
+  UNUSED_PARAMETER(instance);
+#endif
   sl_wifi_buffer_t *rx_buffer     = (sl_wifi_buffer_t *)buffer;
   sl_wifi_system_packet_t *packet = NULL;
   sl_status_t status              = SL_STATUS_OK;
@@ -396,6 +403,10 @@ sl_status_t sli_si91x_wifi_command_engine_get_packet_metadata(const sli_command_
           if (frame_type == SLI_WIFI_RSP_IPCONFV6) {
             metadata->tx_info.frame_id = SLI_WIFI_REQ_IPCONFV6;
           }
+#ifdef SLI_SI91X_INTERNAL_HTTP_CLIENT
+          metadata->tx_info.frame_id =
+            sli_si91x_maybe_remap_http_post_rx_frame_id(instance, metadata->tx_info.frame_id);
+#endif
           break;
         }
         case SLI_WIFI_RSP_SOCKET_CONFIG:
@@ -975,10 +986,36 @@ static bool sli_si91x_client_vap_id_to_net_interface(uint8_t vap_id, sl_net_inte
 #endif
 
 #ifdef SLI_SI91X_INTERNAL_HTTP_CLIENT
+// Convert raw firmware frame status to sl_status_t without writing TLS.
+static sl_status_t sli_si91x_convert_firmware_status_no_save(uint16_t firmware_status)
+{
+  return (firmware_status == SL_STATUS_OK) ? SL_STATUS_OK : (sl_status_t)(firmware_status | (1U << 16));
+}
+
+// Large POST keeps POST_DATA (0xEB) in-flight after upload-complete (end_of_data 5).
+// NWP may then deliver server-response segments (8/9) or terminal errors as POST (0x52),
+// often with no usable end_of_data payload on errors. Remap only when POST_DATA is the
+// outstanding network command so CE can match, keep request_context, and release the slot;
+// small-POST responses (outstanding 0x52) are left unchanged.
+static uint16_t sli_si91x_maybe_remap_http_post_rx_frame_id(const sli_command_engine_t *instance, uint16_t frame_id)
+{
+  if ((frame_id != SLI_WIFI_RSP_HTTP_CLIENT_POST) || (instance == NULL)) {
+    return frame_id;
+  }
+
+  if (sli_is_command_in_flight_queue(instance,
+                                     SLI_WIFI_COMMAND_ENGINE_NETWORK_COMMAND_PACKET,
+                                     SLI_WIFI_REQ_HTTP_CLIENT_POST_DATA)) {
+    return SLI_WIFI_REQ_HTTP_CLIENT_POST_DATA;
+  }
+
+  return frame_id;
+}
+
 // Decide whether a PUT response should keep the in-flight CE slot or release it.
 static sl_status_t sli_si91x_http_put_command_engine_status(const sl_wifi_system_packet_t *http_packet)
 {
-  sl_status_t put_status = sli_wifi_convert_and_save_firmware_status(sli_wifi_get_wifi_frame_status(http_packet));
+  sl_status_t put_status = sli_si91x_convert_firmware_status_no_save(sli_wifi_get_wifi_frame_status(http_packet));
 
   if (put_status != SL_STATUS_OK) {
     return SL_STATUS_OK;
@@ -1007,6 +1044,51 @@ static sl_status_t sli_si91x_http_put_command_engine_status(const sl_wifi_system
   return SL_STATUS_OK;
 }
 
+// Decide whether a POST/POST_DATA response should keep the in-flight CE slot or release it.
+static sl_status_t sli_si91x_http_post_command_engine_status(const sl_wifi_system_packet_t *http_packet)
+{
+  sl_status_t http_status = sli_si91x_convert_firmware_status_no_save(sli_wifi_get_wifi_frame_status(http_packet));
+  // Payload length is the low 12 bits; high nibble may hold queue ID on the wire.
+  const uint16_t payload_len = (uint16_t)(http_packet->length & 0x0FFFu);
+
+  if (http_status != SL_STATUS_OK) {
+    // Real firmware errors: release the in-flight slot (same policy as PUT).
+    if (http_status != SL_STATUS_SI91X_HTTP_GET_CMD_IN_PROGRESS) {
+      return SL_STATUS_OK;
+    }
+    // Chunked POST interim ACK (IN_PROGRESS + empty payload): release so the next chunk can TX.
+    if (payload_len == 0U) {
+      return SL_STATUS_OK;
+    }
+    // IN_PROGRESS with payload: keep the slot until a final/error frame arrives.
+    return SL_STATUS_IN_PROGRESS;
+  }
+
+  // OK frame must carry at least the 2-byte end_of_data field; otherwise release the slot.
+  if (payload_len < sizeof(uint16_t)) {
+    // Defensive release: cannot parse end_of_data from a short payload.
+    return SL_STATUS_OK;
+  }
+
+  uint16_t end_of_data = 0;
+  memcpy(&end_of_data, http_packet->data, sizeof(uint16_t));
+
+  // Large POST: after upload completes (5), server response follows (8/9).
+  // Keep in-flight metadata so request_context remains available for those callbacks.
+  if ((end_of_data == SL_HTTP_CLIENT_POST_UPLOAD_COMPLETE)
+      || (end_of_data == SL_HTTP_CLIENT_POST_SERVER_RESPONSE_MORE_DATA)) {
+    return SL_STATUS_IN_PROGRESS;
+  }
+
+  if (end_of_data == SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA) {
+    return SL_STATUS_OK;
+  }
+
+  // Small POST / GET-like codes (0/1) and large-POST upload acks (2/4):
+  // 0 => more expected (keep); non-zero upload/final ack => release this slot.
+  return end_of_data ? SL_STATUS_OK : SL_STATUS_IN_PROGRESS;
+}
+
 // Map HTTP client frame responses to CE in-flight completion status.
 static sl_status_t sli_si91x_http_client_command_engine_status(const sl_wifi_system_packet_t *http_packet)
 {
@@ -1029,10 +1111,15 @@ static sl_status_t sli_si91x_http_client_command_engine_status(const sl_wifi_sys
     return sli_si91x_http_put_command_engine_status(http_packet);
   }
 
-  sl_status_t http_status = sli_wifi_convert_and_save_firmware_status(sli_wifi_get_wifi_frame_status(http_packet));
+  if ((http_packet->command == SLI_WIFI_RSP_HTTP_CLIENT_POST)
+      || (http_packet->command == SLI_WIFI_RSP_HTTP_CLIENT_POST_DATA)) {
+    return sli_si91x_http_post_command_engine_status(http_packet);
+  }
+
+  sl_status_t http_status = sli_si91x_convert_firmware_status_no_save(sli_wifi_get_wifi_frame_status(http_packet));
 
   if (http_status != SL_STATUS_OK) {
-    // For chunked HTTP GET/POST requests, firmware sends an interim ACK with
+    // For chunked HTTP GET requests, firmware sends an interim ACK with
     // frame status HTTP_GET_CMD_IN_PROGRESS and zero payload length after each
     // chunk. Treat those ACKs as complete so command-engine can free one
     // in-flight slot and schedule the next chunk immediately.
@@ -1109,14 +1196,24 @@ static bool sli_inflight_queue_has_matching_frame_id(const sli_command_engine_qu
   return false;
 }
 
-static bool sli_is_command_in_flight_queue(sli_command_engine_t *instance, uint16_t packet_type, uint16_t frame_id)
+static bool sli_is_command_in_flight_queue(const sli_command_engine_t *instance,
+                                           uint16_t packet_type,
+                                           uint16_t frame_id)
 {
-  sli_command_engine_queue_info_t *queue_info = NULL;
-  sl_status_t status = sli_command_engine_get_dynamic_packet_info(instance, packet_type, &queue_info, NULL);
-  if ((status != SL_STATUS_OK) || (queue_info == NULL)) {
+  if (instance == NULL) {
     return false;
   }
-  return sli_inflight_queue_has_matching_frame_id(queue_info, frame_id);
+
+  // Read-only walk of registered dynamic types. Avoids casting away const on
+  // sli_command_engine_get_dynamic_packet_info(), which Sonar rejected previously.
+  const sli_command_engine_packet_type_configuration_node_t *node = instance->dynamic_packet_type;
+  while (node != NULL) {
+    if (node->packet_type == packet_type) {
+      return sli_inflight_queue_has_matching_frame_id(&node->queue_info, frame_id);
+    }
+    node = node->next;
+  }
+  return false;
 }
 
 sl_status_t sli_si91x_wifi_command_engine_packet_handler(

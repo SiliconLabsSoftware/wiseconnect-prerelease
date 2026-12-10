@@ -329,15 +329,15 @@ int32_t app_task_fw_update_via_xmodem(uint8_t *rx_data, uint32_t size)
         }
 
         //!caluculate the total number of chunks
-        chunk_check = (fw_image_size / SI91X_CHUNK_SIZE);
-        if (fw_image_size % SI91X_CHUNK_SIZE) {
+        chunk_check = (fw_image_size + FW_HEADER_SIZE) / SI91X_CHUNK_SIZE;
+        if ((fw_image_size + FW_HEADER_SIZE) % SI91X_CHUNK_SIZE) {
           chunk_check += 1;
         }
 
         one_time = 0;
       }
 
-      if (offset <= fw_image_size) {
+      if (offset < (fw_image_size + FW_HEADER_SIZE)) {
         if (chunk_cnt == chunk_check) {
           printf("fw_upgrade Start\n");
           break;

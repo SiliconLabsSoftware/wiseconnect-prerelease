@@ -136,7 +136,7 @@ sl_status_t sl_net_init(sl_net_interface_t interface,
  *   sl_status_t. See [Status Codes](https://docs.silabs.com/gecko-platform/latest/platform-common/status) and [WiSeConnect Status Codes](../wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) for details.
  *
  * @note
- * This function should not be called after an M4 OTA firmware upgrade, as it only resets the TA while the M4 application continues to run, which could cause unexpected issues. Instead, use [sl_si91x_soc_nvic_reset()](../wiseconnect-api-reference-guide-common/soft-reset-functions#sl-si91x-soc-nvic-reset) to perform a complete reset of both the TA and M4.
+ * After an M4 OTA firmware upgrade, do not call this function as the only teardown step and then continue running the old M4 image: it soft-resets the NWP/TA while the M4 application keeps running, which can leave the system in an inconsistent state. Call @ref sl_net_deinit to soft-reset the NWP, allow teardown to settle, then call [sl_si91x_soc_nvic_reset()](../wiseconnect-api-reference-guide-common/soft-reset-functions#sl-si91x-soc-nvic-reset) to reset the M4. sl_si91x_soc_nvic_reset() alone does not soft-reset the NWP.
  * @note
  * It is recommended not to access the interfaces once the sl_net_deinit is performed to avoid unintended behavior.
  * @note

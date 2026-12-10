@@ -408,14 +408,13 @@ void receive_data_from_tcp_client(void)
   while (1) {
     read_bytes = recv(client_socket, data_buffer, sizeof(data_buffer), 0);
     if (read_bytes < 0) {
+      // Retry on transient firmware memory failure (may surface as non-zero errno).
+      status = sl_wifi_get_saved_firmware_status();
+      if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
+        continue;
+      }
       if (errno == 0) {
-        // get the error code returned by the firmware
-        status = sl_wifi_get_saved_firmware_status();
-        if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
-          continue;
-        } else {
-          SL_DEBUG_LOG_V2(ERROR, "TCP recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
-        }
+        SL_DEBUG_LOG_V2(ERROR, "TCP recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
       } else if (errno == ENOTCONN) {
         SL_DEBUG_LOG_V2(WARN, "Remote server terminated\r\n");
       } else {
@@ -472,14 +471,13 @@ void receive_data_from_tcp_client(void)
       while (1) {
         read_bytes = recv(client_socket, data_buffer, sizeof(data_buffer), 0);
         if (read_bytes < 0) {
+          // Retry on transient firmware memory failure (may surface as non-zero errno).
+          status = sl_wifi_get_saved_firmware_status();
+          if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
+            continue;
+          }
           if (errno == 0) {
-            // get the error code returned by the firmware
-            status = sl_wifi_get_saved_firmware_status();
-            if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
-              continue;
-            } else {
-              SL_DEBUG_LOG_V2(ERROR, "TCP recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
-            }
+            SL_DEBUG_LOG_V2(ERROR, "TCP recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
           } else if (errno == ENOTCONN) {
             SL_DEBUG_LOG_V2(WARN, "Remote server terminated\r\n");
           } else {
@@ -648,14 +646,13 @@ void receive_data_from_ssl_client(void)
   while (1) {
     read_bytes = recv(client_socket, data_buffer, sizeof(data_buffer), 0);
     if (read_bytes < 0) {
+      // Retry on transient firmware memory failure (may surface as non-zero errno).
+      status = sl_wifi_get_saved_firmware_status();
+      if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
+        continue;
+      }
       if (errno == 0) {
-        // get the error code returned by the firmware
-        status = sl_wifi_get_saved_firmware_status();
-        if (status == SL_STATUS_SI91X_MEMORY_FAILED_FROM_MODULE) {
-          continue;
-        } else {
-          SL_DEBUG_LOG_V2(ERROR, "SSL recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
-        }
+        SL_DEBUG_LOG_V2(ERROR, "SSL recv failed with BSD error = %d and status = 0x%lx\r\n", errno, status);
       } else if (errno == ENOTCONN) {
         SL_DEBUG_LOG_V2(WARN, "Remote server terminated\r\n");
       } else {

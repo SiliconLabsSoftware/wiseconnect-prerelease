@@ -234,17 +234,15 @@ The application can be configured to suit user requirements and development envi
 #define SERVER_IP_ADDRESS  "172.20.10.3"  // Server IP address 
 ```
 
-### Combined Image Configuration
+### Image Selection and Post-Update Reset (SoC)
 
-```c
-#define COMBINED_IMAGE    0        //Set 1 for combined image upgrade and 0 for NWP firmware upgrade
-```
+On SoC builds, after firmware download completes the example calls `sl_net_deinit()`, waits `FWUP_POST_DEINIT_DELAY_MS` (5 seconds) for NWP soft-reset teardown to settle, then calls `sl_si91x_soc_nvic_reset()`. This sequence runs for both NWP-only and combined (NWP + M4) images so the NWP is not left with stale association state across an M4-only NVIC reset.
 
 > **Note:**
 > - Use a combined image to update the firmware whenever possible. A combined image includes both the Network Processor (NWP) and Application Processor (M4) images in a single package.
 > - When generating a combined image, use the NWP and M4 images from the same release package. Using different versions may result in undefined behavior due to a version mismatch.
 > - For devices with 4 MB flash, updating with a combined image is not supported because of memory limitations. In this case, update the NWP image first, and then update the M4 image.
-> - For NCP mode, update the NWP image first, followed by the host image from the same release version.
+> - For NCP mode, update the NWP image first, followed by the host image from the same release version. NCP builds do not call `sl_si91x_soc_nvic_reset()`; they de-initialize, optionally wait for the upgrade to finish, then re-initialize and print the firmware version.
 
 ## Test the Application
 
@@ -343,7 +341,7 @@ If you encounter issues while running the Firmware Update example, check the fol
 - Confirm `SERVER_IP_ADDRESS` and `SERVER_PORT` in `app.c` match the IP address and port of the TCP server running on the PC.
 - Start the TCP server on the PC before flash and run the SiWx91x application so the firmware file is available when the device connects.
 - Ensure the firmware file path passed to `ota_server` or `ota_server.bin` is correct and the image version is compatible with the target device.
-- Set `COMBINED_IMAGE` to `1` only when using a combined NWP and M4 image from the same release package. Set it to `0` for NWP-only updates.
+- On SoC, expect an automatic soft reset after a successful download (`sl_net_deinit` → 5 s delay → `sl_si91x_soc_nvic_reset`). Choose NWP-only or combined images from the same release package as described above.
 - On devices with 4 MB flash, do not use a combined image. Update the NWP image first, then update the M4 image separately.
 - In NCP mode, update the NWP image first, then update the host image from the same release version.
 - On Windows, use Cygwin to build the TCP server as described in [Build and Run the TCP Server (Windows PC)](#build-and-run-the-tcp-server-windows-pc).

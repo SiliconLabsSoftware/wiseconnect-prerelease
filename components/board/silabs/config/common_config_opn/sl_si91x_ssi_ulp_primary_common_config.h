@@ -36,7 +36,7 @@ extern "C" {
 #endif
 
 // <<< Use Configuration Wizard in Context Menu >>>
-// <e> SSI ULP Primary(ULP_Master) DMA Configuration
+// <e> SSI ULP Primary DMA Configuration
 
 // <i> Default: 0
 #define SL_SSI_ULP_PRIMARY_DMA_CONFIG_ENABLE 1

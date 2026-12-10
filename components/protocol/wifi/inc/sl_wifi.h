@@ -1369,15 +1369,18 @@ sl_status_t sl_wifi_disconnect(sl_wifi_interface_t interface);
  * @param[in] interface
  *   Wi-Fi interface as identified by @ref sl_wifi_interface_t
  * @param[out] rssi
- *   Signed signal strength (RSSI) in dBm. NWP returns an unsigned value; this API negates it once.
+ *   Signal strength (RSSI) in dBm (for example -76).
+ *   The NWP reports an unsigned magnitude; this API converts it to a signed dBm value.
  * @return
  *   sl_status_t. See https://docs.silabs.com/gecko-platform/latest/platform-common/status for details.
  * @note
- *   The RSSI value is valid only when the Wi-Fi client is connected to an access point. If the Wi-Fi client is disconnected, the NWP reports value 0xFF and this API returns -255.
+ *   The RSSI value is valid only while the Wi-Fi client is connected to an access point.
+ *   When the client is disconnected, the NWP reports 0xFF, and the API returns -255.
  * @note
- *   Unlike @ref sl_wifi_scan_result_t::rssi_val (unsigned value), this API returns signed dBm.
+ *   Unlike @ref sl_wifi_scan_result_t::rssi_val (unsigned magnitude, for example 76 means -76 dBm),
+ *   this API returns RSSI in dBm (for example -76).
  * @note
- *   The RSSI value is the average of recent beacons received by the STA from the connected AP.
+ *   The RSSI value is the average of the last four beacons received by the STA from the connected AP.
  ******************************************************************************/
 sl_status_t sl_wifi_get_signal_strength(sl_wifi_interface_t interface, int32_t *rssi);
 

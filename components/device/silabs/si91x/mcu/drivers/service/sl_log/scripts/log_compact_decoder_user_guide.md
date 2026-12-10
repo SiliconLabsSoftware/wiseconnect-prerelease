@@ -1,6 +1,6 @@
 # Log compact decoder (`log_compact_decoder.py`)
 
-Host-side tool for **real-time decoding** of SL Log **compact binary** output from UART (VCOM) or SEGGER RTT. It decodes host application logs (core 0) and, when present in the stream, secondary / captive-core logs (core 1). Format strings are resolved from the `.log_fmt` ELF section in your build artifacts, not from flash at runtime.
+Host-side tool for **real-time decoding** of SL Log **compact binary** output from UART (VCOM) or SEGGER RTT. It decodes host application logs (core 0) and, when present in the stream, secondary / captive-core logs (core 1). **Secondary / captive-core** logs are the **core 1 (NWP)** logs — Wi-Fi/BLE firmware logs from the captive NWP on SiWx91x. Core 0 is the host/M4 application. When enabled, those NWP logs share the same UART/RTT compact stream and are decoded with `--nwp-out`. Format strings are resolved from the `.log_fmt` ELF section in your build artifacts, not from flash at runtime.
 
 ```text
 components/device/silabs/si91x/mcu/drivers/service/sl_log/scripts/log_compact_decoder.py
@@ -33,7 +33,7 @@ Firmware requirements:
 |----------|----------|--------|
 | `--app-out` | Yes, for host logs | Host / M4 application ELF (`.out` / `.axf`) built with compact logging. Contains `.log_fmt` for core 0. Also used for RTT control-block lookup and `%s` string resolution. **Aliases:** `--m4-out`, `--out`, `--axf` (matches the platform decoder). |
 | `--nwp-out` | Yes, for NWP logs | NWP ELF with `.log_fmt` (for example `nwp_logging_fw.out`) for core 1 Wi-Fi / BLE logs. Alias: `--noload`. Legacy alias: `--ta-out`. |
-| `--descriptor` | No | Legacy BTDM SystemView manifest (`SYSVIEW_CaptiveCore.txt`) for older NWP images that still send numeric event IDs. Not needed when the NWP image uses address-based logging and `--nwp-out` is given. |
+| `--descriptor` | No | Legacy SystemView manifest (`SYSVIEW_CaptiveCore.txt`) for older NWP images that still send numeric event IDs. Not needed when the NWP image uses address-based logging and `--nwp-out` is given. |
 
 ## Optional arguments (common)
 
@@ -42,11 +42,11 @@ Firmware requirements:
 | `--port` | Auto-detected J-Link CDC port | Serial port for the board VCOM, e.g. `COM4`, `/dev/ttyACM0`. Pass it explicitly when several boards are connected. |
 | `--baud` | `115200` | UART baud rate. Prefer **`921600`** when the stream carries high-volume traffic (for example **DEBUG** level, host + NWP compact logs on the same VCOM). Lower rates can drop or delay M4 + NWP records. |
 | `--max-args` | `10` | Must match **CONFIG_MAX_ARGS** / `SL_LOG_CONFIG_ARG` in the project (often `3` or `10`). |
-| `--layout` | `auto` | **`auto`** (default): core 0 host records, repacked core 1 (Host Mode UART), and raw 28-byte NWP wire. **`nwp`**: core 1 only—28-byte NWP plus host-packed `core_id=1` lines; no M4 (core 0) logs. |
+| `--layout` | `auto` | **`auto`** (default): core 0 host records, repacked core 1 (Host Mode UART), and raw 28-byte NWP wire(The native captive-core (NWP) compact log packet (sl_log_entry_t)). **`nwp`**: core 1 only—28-byte NWP plus host-packed `core_id=1` lines; no M4 (core 0) logs. |
 | `--source` | `uart` | `uart` or `rtt`. |
-| `--component` | All | Print only these NWP (core 1) components. Host / M4 (core 0) lines are always shown. Repeat the flag or pass a comma-separated list, e.g. `--component WLAN_LMAC,WLAN_UMAC`. See [NWP component filtering](#nwp-component-filtering). |
+| `--component` | All | Print only these NWP (core 1) components. Host / M4 (core 0) lines are always shown. Repeat the flag or pass a comma-separated list, e.g. `--component WLAN_LMAC,WLAN_UMAC`. See [Secondary core component filtering](#secondary-core-component-filtering-decoder). |
 | `--min-level` | None | Hide lines below this severity for **both** cores: `DEBUG`, `INFO`, `WARN`, or `ERROR`. `TRACE` is treated as `DEBUG`. `CRASH` and buffer `OVERFLOW` lines are always shown. |
-| `--component-level` | None | Per-component minimum level for **NWP (core 1)** lines only, e.g. `--component-level WLAN_LMAC=WARN,BT_BLE_CTRL=INFO`. Repeat the flag or use comma-separated `COMP=LEVEL` pairs. Ignored when a line has no resolved component. |
+| `--component-level` | None | Per-component minimum level for **NWP (core 1)** lines only, e.g. `--component-level WLAN_LMAC=WARN,BT_BLE_CTRL=INFO`. Repeat the flag or use comma-separated `COMP=LEVEL` pairs.  if the decoder cannot map that line to a component name, there is no COMP to match against COMP=LEVEL, so --component-level does not filter it and the line is still printed. |
 | `--event-width` | `56` | Width of the EVENT column. Longer names are clipped with `...`; the full text stays in MESSAGE. |
 | `--log-file` | None | Also write decoded output to this file (plain text; add `--log-file-color` to keep colors). |
 | `--list-formats` | | Dump `.log_fmt` addresses and strings from `--app-out` / `--nwp-out`, then exit. No UART / RTT connection. |
@@ -177,7 +177,7 @@ With either toolchain, a `%s` argument is resolved only when it points to a cons
 - **`JLink CDC UART port not found`** — Pass `--port` explicitly. The decoder lists the available ports.
 - **Garbled or `(null)` messages** — Wrong ELF, wrong `--max-args`, or the Formatted Output backend is on the target instead of Compact Binary Output.
 - **NWP lines show `no descriptor/nwp-out match`** — Add `--nwp-out`, or `--descriptor` for legacy NWP images.
-- **No core 1 / NWP lines at all** — Confirm secondary-core logging is enabled in firmware, match `--nwp-out` to your build, and raise `--baud` for busy UART. `--dump-discards 5` shows whether bytes arrive in an unexpected shape. SiWx91x checklist: [SiWx91x NWP notes](#siwx91x-nwp-notes).
+- **No core 1 / NWP lines at all** — Confirm secondary-core logging is enabled in firmware, match `--nwp-out` to your build, and raise `--baud` for busy UART. `--dump-discards 5` shows whether bytes arrive in an unexpected shape (It means the decoder got some bytes, but they don’t look like a valid compact log packet.). SiWx91x checklist: [SiWx91x NWP notes](#siwx91x-nwp-notes).
 - **Missing Python modules** — Install `pyelftools` and `pyserial` (and `pylink-square` for RTT).
 
 ## SiWx91x NWP notes

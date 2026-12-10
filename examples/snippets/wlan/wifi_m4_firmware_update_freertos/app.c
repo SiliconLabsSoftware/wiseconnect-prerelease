@@ -61,6 +61,9 @@
 #define FW_HEADER_SIZE 64
 #define CHUNK_SIZE     1024
 
+//! Settle time after sl_net_deinit() so NWP soft-reset completes before M4 NVIC reset.
+#define FWUP_POST_DEINIT_DELAY_MS 5000
+
 /******************************************************
  *               Global Variable
  ******************************************************/
@@ -260,6 +263,12 @@ sl_status_t m4_firmware_update_app()
         // Close the socket
         close(client_socket);
         SL_DEBUG_LOG_V2(INFO, "M4 Firmware update complete\r\n");
+
+        // Soft-reset NWP via driver deinit before M4 NVIC reset.
+        // Continue to NVIC reset even if deinit fails so the new image still activates.
+        status = sl_net_deinit(SL_NET_WIFI_CLIENT_INTERFACE);
+        SL_DEBUG_LOG_V2(INFO, "Wi-Fi Deinit status : %lx\r\n", status);
+        osDelay(FWUP_POST_DEINIT_DELAY_MS);
 
         sl_si91x_soc_nvic_reset();
 

@@ -6,8 +6,8 @@
     <property key="core.partCompatibility" value=".*" />
     <property key="core.boardCompatibility" value="brd2605a" />
     <property key="demos.imageFile" value="asset://extension.wiseconnect_4.2.0/platform_siwx91x_app/brd2605a/siwx91x_platform_dev_kit_sensors_freertos-brd2605a.rps" />
-    <property key="demos.firmwareFile" value="asset://extension.wiseconnect_4.2.0/connectivity_firmware/standard/SiWG917-B.2.17.6.0.0.104.rps" />
-    <property key="demos.firmwareFile.version" value="1711.2.17.6.0.0.104" />
+    <property key="demos.firmwareFile" value="asset://extension.wiseconnect_4.2.0/connectivity_firmware/standard/SiWG917-B.2.17.6.0.0.105.rps" />
+    <property key="demos.firmwareFile.version" value="1711.2.17.6.0.0.105" />
     <property key="readmeFiles" value="examples/si91x_soc/siwx91x_platform_dev_kit_sensors_freertos/readme.md" />
     <property key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Project\ Difficulty|Beginner" />
     <property key="core.quality" value="PRODUCTION" />
@@ -18,8 +18,8 @@
     <property key="core.partCompatibility" value=".*" />
     <property key="core.boardCompatibility" value="brd2605b" />
     <property key="demos.imageFile" value="asset://extension.wiseconnect_4.2.0/platform_siwx91x_app/brd2605b/siwx91x_platform_dev_kit_sensors_freertos-brd2605b.rps" />
-    <property key="demos.firmwareFile" value="asset://extension.wiseconnect_4.2.0/connectivity_firmware/standard/SiWG917-B.2.17.6.0.0.104.rps" />
-    <property key="demos.firmwareFile.version" value="1711.2.17.6.0.0.104" />
+    <property key="demos.firmwareFile" value="asset://extension.wiseconnect_4.2.0/connectivity_firmware/standard/SiWG917-B.2.17.6.0.0.105.rps" />
+    <property key="demos.firmwareFile.version" value="1711.2.17.6.0.0.105" />
     <property key="readmeFiles" value="examples/si91x_soc/siwx91x_platform_dev_kit_sensors_freertos/readme.md" />
     <property key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Project\ Difficulty|Beginner" />
     <property key="core.quality" value="PRODUCTION" />

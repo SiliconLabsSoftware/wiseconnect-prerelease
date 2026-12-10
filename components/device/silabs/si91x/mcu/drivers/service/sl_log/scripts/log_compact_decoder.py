@@ -29,15 +29,18 @@ Timestamps in the console TS/DELTA columns:
     receive time in microseconds since the decoder started (perf_counter).
 
 Host event ids are link-time addresses of the format strings in .log_fmt. GNU ld
-gives the non-allocated compact .log_fmt a flash-range VMA (0x08xxxxxx); LLD
-always links non-allocated sections at VMA 0, so an LLVM build sends plain
-section offsets (0..size). Both are decoded; see _host_fmt_zero_based().
+gives the non-allocated compact .log_fmt a non-zero VMA after the image in
+flash (the value depends on the device flash base); LLD always links
+non-allocated sections at VMA 0, so an LLVM build sends plain section offsets
+(0..size). Both are decoded; see _host_fmt_zero_based().
 
 Use ``--layout nwp`` when the capture contains only NWP timestamp-first records
 (no interleaved host frames).
 
 Decode by core_id (efficient hybrid — .log_fmt for both cores):
-  * core 0 (M4)  -> event_id is .log_fmt VMA from --app-out (alias: --m4-out)
+  * core 0 (host M4/M55) -> string event_id is a .log_fmt VMA from --app-out;
+                            numeric SL_PRINT_EVENT_* IDs are shown with their args
+                            or resolved through --descriptor when an entry matches.
   * core 1 (NWP) -> prefer .log_fmt VMA from --nwp-out; under SL_LOGGING_ENABLE this
                     covers SL_PRINTF, sl_btdm_fast_log and sl_btdm_log alike, so the
                     ELF alone decodes everything. Numeric ids from --descriptor
@@ -395,18 +398,17 @@ def parse_args() -> argparse.Namespace:
 
     # Decode inputs
     p.add_argument("--app-out", "--m4-out", "--out", "--axf", dest="app_out_file", metavar="PATH",
-                   help="Host/M4 SoC ELF (.out/.axf) with .log_fmt (all SL_PRINTF / FMT "
-                        "logs on core 0). Also used for _SEGGER_RTT / %%s resolution. "
+                   help="Host application ELF (.out/.axf) with .log_fmt (core 0; Cortex-M4 "
+                        "or M55). Also used for _SEGGER_RTT / %%s resolution. "
                         "Aliases: --m4-out, --out, --axf.")
     p.add_argument("--nwp-out", "--ta-out", "--noload", dest="nwp_out_file", metavar="PATH",
                    help="NWP ELF with .log_fmt (e.g. nwp_logging_fw.out) for all SL_PRINTF / "
                         "FMT logs on core 1. Alias: --ta-out (legacy), --noload.")
     p.add_argument("--descriptor", "--manifest", dest="descriptor_path", metavar="PATH",
-                   help="BTDM SystemView .txt (SYSVIEW_CaptiveCore.txt). Not needed for "
-                        "firmware built with SL_LOGGING_ENABLE: SL_PRINTF, "
-                        "sl_btdm_fast_log and sl_btdm_log are all address-based, so "
-                        "--nwp-out decodes them. Only required for older NWP images that "
-                        "still send numeric BTDM event ids (flags bit0=0).")
+                   help="SystemView event descriptor .txt (for example "
+                        "SYSVIEW_CaptiveCore.txt or SYSVIEW_FreeRTOS.txt). It can "
+                        "resolve numeric host SL_PRINT_EVENT_* IDs when it contains "
+                        "matching IDs, and legacy numeric NWP events.")
     p.add_argument("--descriptor-id-base", type=int, default=0, metavar="N",
                    help="Subtract N from each descriptor event_id (default: 0).")
 
@@ -634,8 +636,10 @@ def parse_record(chunk: bytes, fmt: str, max_args: int,
 # Firmware: SL_LOG_FLAG_FORMATTED_STRING=1, SL_LOG_FLAG_EVENT_ID=0 (flags bit0).
 # Host M4 historically emits format-string records with bit0=0 and event_id = VMA.
 # NWP WSL_PRINTF_FMT sets bit0=1. Treat a VMA that hits .log_fmt as a format log
-# regardless of bit0. Do not mask arg_count: host uses full 0..SL_LOG_CONFIG_ARG.
+SL_LOG_FLAG_EVENT_ID = 0x01
 SL_LOG_FLAG_FORMATTED_STRING = 0x01
+def is_numeric_host_event(flags: int) -> bool:
+    return (int(flags) & SL_LOG_FLAG_EVENT_ID) != 0
 
 
 def is_formatted_string_log(flags: int) -> bool:
@@ -713,7 +717,7 @@ def _host_fmt_zero_based() -> bool:
     """True when the host .log_fmt is linked at VMA 0, as LLD does.
 
     Compact .log_fmt is a non-allocated (INFO) section. GNU ld still gives it
-    the current location counter (0x08xxxxxx); LLD always places non-allocated
+    the current location counter, a non-zero flash address; LLD always places non-allocated
     sections at address 0. Host event ids are then plain offsets 0..size, so
     "inside the .log_fmt range" holds for nearly any small word (0 included)
     and says nothing about whether a record really starts there.
@@ -777,6 +781,8 @@ def validate_log_fields(ts: int, event_id: int, arg_count: int,
 
     # Per-core event_id range (kills most false-positive resyncs).
     if core_id == 0:
+        if is_numeric_host_event(flags):
+            return True
         if _host_fmt_zero_based() and _HOST_FMT_ADDRS:
             # The range starts at 0 and proves nothing; require the exact
             # address of a format string.
@@ -1555,6 +1561,24 @@ def decode_message(event_id: int,
     level_str = level_from_flags(flags)
     arg_count = min(int(arg_count), max_args_supported)
 
+    if core_id == 0 and is_numeric_host_event(flags):
+        entry = manifest_map.get(event_id) if manifest_map else None
+        if entry:
+            fmt_str = (entry.get("format", "") or "").strip()
+            debug_id = (entry.get("debug_id", "") or "").strip()
+            body = " ".join(part for part in (debug_id, fmt_str) if part).strip()
+            if not body:
+                body = f"SL_PRINT_EVENT 0x{event_id:08X}"
+            if not no_arg_format and arg_count > 0:
+                body = apply_args_to_format(body, list(args_val), arg_count,
+                                            resolver=resolver)
+            return level_str, body, debug_id or f"EVENT_{event_id:08X}", None
+        raw_args = ", ".join(
+            f"0x{value & 0xFFFFFFFF:08X}" for value in list(args_val)[:arg_count]
+        )
+        return (level_str,
+                f"SL_PRINT_EVENT id=0x{event_id:08X} args=[{raw_args}]",
+                f"EVENT_{event_id:08X}", None)
     # Address lookup ordered by core, then the other core's pool as fallback.
     # Host (0x08xxxxxx) and NWP (0xFExxxxxx) .log_fmt ranges are disjoint, so the
     # fallback is unambiguous and survives a mislabelled core_id. A host pool
@@ -1691,10 +1715,9 @@ def main() -> None:
             args.descriptor_path, id_base=args.descriptor_id_base
         )
     else:
-        print("Decode: core0=host .log_fmt; core1=NWP .log_fmt"
-              + (" (no --descriptor; legacy numeric sl_btdm_log won't decode)."
-                 if ta_fmt_map else
-                 " — pass --nwp-out and/or --descriptor for NWP."))
+        print("Decode: host format strings use .log_fmt; numeric host events "
+              "will show their ID and arguments. Pass --descriptor to show "
+              "event names/parameter formats and to decode legacy numeric NWP IDs.")
 
     manifest_max_id = max(manifest_map.keys()) if manifest_map else 0
     layout = normalize_layout(args.layout)
@@ -1719,7 +1742,8 @@ def main() -> None:
     )
     print(f"Framing [{args.source}]: layout={layout} [{shape_desc}], "
           f"host max_args={max_args}. "
-          f"Decode: core0=--app-out/--m4-out .log_fmt, core1=--nwp-out .log_fmt then --descriptor.")
+          "Decode: core0 strings=--app-out .log_fmt, numeric events=--descriptor "
+          "or raw ID/args; core1=--nwp-out .log_fmt then --descriptor.")
     print("TS/DELTA: firmware time from the record (us); host records logged "
           "before the host/NWP time sync carry 0. Records decoded without "
           "their timestamp show PC receive time since decoder start (us).")

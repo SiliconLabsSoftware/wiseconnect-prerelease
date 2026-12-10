@@ -1502,7 +1502,7 @@ typedef struct {
   /// | SL_STATUS_OK (0x0)           | Success                                                                                                                              |
   /// | SL_STATUS_UNKNOWN_PEER (0x3) | If SL_WIFI_FEAT_TRANSCEIVER_MAC_PEER_DS_SUPPORT feature is enabled and data packet is received from a peer not present in MAC layer |
   uint32_t status;
-  /// Signed RSSI value of the received 802.11 frame. This field is valid only if status is set to success.
+  /// RSSI of the received 802.11 frame in dBm (for example -40). This field is valid only if status is set to success.
   int8_t rssi;
   /// Rate of the received 802.11 frame as per @ref sl_wifi_data_rate_t. This field is valid only if status is set to success.
   uint32_t rate;

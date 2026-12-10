@@ -34,6 +34,8 @@ root_path: components/device/silabs/si91x/mcu/drivers/service/sl_log
 provides:
   - name: si91x_log_iostream_compact
   - name: si91x_log_iostream
+conflicts:
+  - name: log_backend_systemview
 requires:
   - name: si91x_iostream_transport
   - name: log_backend_iostream_compact

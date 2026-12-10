@@ -128,6 +128,70 @@ extern "C" {
  */
 #define SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_END_OF_DATA 9
 
+/**
+ * @def SL_HTTP_CLIENT_POST_UPLOAD_STARTED
+ * @brief
+ *   End-of-data code indicating a large HTTP POST was accepted and the NWP is ready for upload chunks on Si91x.
+ *
+ * @details
+ *   This is an upload-phase acknowledgment only. Do not release POST request context or finish cleanup on
+ *   this code; wait for @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA (or a terminal error callback).
+ */
+#define SL_HTTP_CLIENT_POST_UPLOAD_STARTED 2
+
+/**
+ * @def SL_HTTP_CLIENT_POST_UPLOAD_MORE_DATA
+ * @brief
+ *   End-of-data code indicating a large HTTP POST upload chunk was accepted and more host data is expected on Si91x.
+ *
+ * @details
+ *   This is an upload-phase acknowledgment only. Do not release POST request context or finish cleanup on
+ *   this code; wait for @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA (or a terminal error callback).
+ */
+#define SL_HTTP_CLIENT_POST_UPLOAD_MORE_DATA 4
+
+/**
+ * @def SL_HTTP_CLIENT_POST_UPLOAD_COMPLETE
+ * @brief
+ *   End-of-data code indicating large HTTP POST body transmission is complete on Si91x.
+ *
+ * @details
+ *   After this acknowledgment, the Network Processor may deliver the server's HTTP response in one or
+ *   more callbacks (@ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_MORE_DATA /
+ *   @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA). Do not release POST request context or
+ *   finish cleanup on this code; wait for @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA (or a
+ *   terminal error callback).
+ */
+#define SL_HTTP_CLIENT_POST_UPLOAD_COMPLETE 5
+
+/**
+ * @def SL_HTTP_CLIENT_POST_SERVER_RESPONSE_MORE_DATA
+ * @brief
+ *   End-of-data code for a non-final large HTTP POST server response segment on Si91x.
+ *
+ * @details
+ *   More server-response data is expected. Do not release POST request context or finish cleanup on
+ *   this code; wait for @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA (or a terminal error
+ *   callback).
+ */
+#define SL_HTTP_CLIENT_POST_SERVER_RESPONSE_MORE_DATA 8
+
+/**
+ * @def SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA
+ * @brief
+ *   End-of-data code for the final large HTTP POST server response segment on Si91x.
+ *
+ * @details
+ *   On Si91x, after a large HTTP POST body is sent, the Network Processor delivers the server's HTTP
+ *   response in one or more application callbacks. When @ref sl_http_client_response_t::end_of_data
+ *   equals this macro, the current callback holds the last part of that server response and the
+ *   server-response phase for this POST is complete. Check that
+ *   @ref sl_http_client_response_t::end_of_data equals this macro before you release POST request
+ *   context or finish cleanup. Do not treat any non-zero @c end_of_data value (such as upload codes
+ *   2/4/5 or response code 8) as completion.
+ */
+#define SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA 9
+
 /******************************************************
  *                   Enumerations
  ******************************************************/
@@ -352,6 +416,12 @@ typedef struct {
   uint32_t end_of_data; ///< Indicates the completion status of a data chunk or communication phase.
   ///< For Si91x small vs large POST modes, see @ref sl_http_client_request_t::body.
   ///<
+  ///< @note On Si91x, do not free the application request context (or otherwise finish request
+  ///< cleanup) on any non-zero @c end_of_data alone. For large POST, only
+  ///< @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA (9) ends the server-response phase; codes
+  ///< 2/4/5/8 can still deliver that context in later callbacks. For PUT, only
+  ///< @ref SL_HTTP_CLIENT_PUT_SERVER_RESPONSE_END_OF_DATA (9) ends the server-response phase.
+  ///<
   ///< GET / small POST (indications from the NWP):
   ///<   0: More response data is expected.
   ///<   1: This is the final chunk of the response.
@@ -359,11 +429,14 @@ typedef struct {
   ///< Large POST (indications from the NWP):
   ///<   Upload phase:
   ///<     2: Large POST started successfully; the NWP is ready for upload chunks.
+  ///<        See @ref SL_HTTP_CLIENT_POST_UPLOAD_STARTED.
   ///<     4: Upload chunk accepted; more host data is still expected.
+  ///<        See @ref SL_HTTP_CLIENT_POST_UPLOAD_MORE_DATA.
   ///<     5: Upload chunk accepted; host upload is complete (last chunk acknowledgment).
+  ///<        See @ref SL_HTTP_CLIENT_POST_UPLOAD_COMPLETE. Server response may still follow.
   ///<   Server response (data received from the server after transmission):
-  ///<     8: More response data is expected.
-  ///<     9: This is the final chunk of the response.
+  ///<     8: More response data is expected. See @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_MORE_DATA.
+  ///<     9: This is the final chunk of the response. See @ref SL_HTTP_CLIENT_POST_SERVER_RESPONSE_END_OF_DATA.
   ///<
   ///< PUT:
   ///<   Acknowledgment for transmitted data (notification from the NWP):

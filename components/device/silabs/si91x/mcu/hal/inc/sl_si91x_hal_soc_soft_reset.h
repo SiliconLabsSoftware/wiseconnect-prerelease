@@ -47,8 +47,10 @@
 /**
  * @brief        To perform a Nested Vectored Interrupt Controller (NVIC) soft reset on the Si91X SoC.
  * 
- * @details      This function initiates a system reset request to reset the SoC.
- *               It resets the M4 core and the Network Processor (NWP) of the Si91X SoC, bringing the system back to its initial state.
+ * @details      This function initiates a system reset request that resets the M4 core/subsystem
+ *               via SYSRESETREQ. It does not issue an NWP soft reset; callers that need a clean
+ *               NWP state should call sl_net_deinit() (or equivalent driver deinit) before this
+ *               function so the NWP is soft-reset, then allow teardown to settle before resetting.
  * 
  * @note         Ensure that all necessary data is saved before calling this function because it will reset the NVIC and potentially disrupt ongoing processes.
  */

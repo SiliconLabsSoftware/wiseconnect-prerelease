@@ -51,7 +51,7 @@ extern "C" {
 //   <SL_SSI_PERIPHERAL_CPOL1_CPHA1=> Mode 3
 //   <SL_SSI_PERIPHERAL_TI_SSI=> Texas Instrument
 //   <SL_SSI_PERIPHERAL_MICROWIRE=> National Semiconductor Microwire
-// <i> Selection of the SSI Master Mode.
+// <i> Selection of the SSI Primary Mode.
 #define SL_SSI_ULP_PRIMARY_CLOCK_MODE SL_SSI_PERIPHERAL_CPOL0_CPHA0
 
 // <o SL_SSI_ULP_PRIMARY_BAUD> Bit Rate (Bits/Second) <500000-5000000>
