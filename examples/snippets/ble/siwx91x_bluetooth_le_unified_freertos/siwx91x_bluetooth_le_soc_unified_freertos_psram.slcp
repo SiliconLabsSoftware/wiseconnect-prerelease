@@ -3,7 +3,7 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - SoC Unified FreeRTOS (PSRAM)
 category: Example|BLE
-description: 'Demonstrates a unified component framework with modular GAP, GATT Server/Client, SMP, and Legacy Advertising with BLE co-existence, using SiWx91x Bluetooth LE with PSRAM.
+description: 'Demonstrates a unified framework with modular GAP, GATT Server/Client, SMP, Legacy Advertising, Scanning, with BLE co-existence, using SiWx91x Bluetooth LE with PSRAM.
 
   '
 filter:

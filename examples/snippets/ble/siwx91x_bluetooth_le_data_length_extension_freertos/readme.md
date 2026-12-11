@@ -89,7 +89,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 The application can be configured to suit you requirements and development environment. Go through the following sections and make any changes if needed.
 
-- In the Project Explorer pane of the IDE, expand the **ble_datalength** folder and open the **app.c** file.
+- In the Project Explorer pane of the IDE, expand the project created from your selected `.slcp` (for example, **siwx91x_bluetooth_le_soc_data_length_extension_freertos** or **siwx91x_bluetooth_le_host_data_length_extension_freertos_spi**) and open the **app.c** file.
 - Configure the following parameters based on your requirements.
 
 - Remote device configuration parameters

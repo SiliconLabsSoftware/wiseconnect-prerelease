@@ -13,15 +13,15 @@ SiWx91x BLE throughput example: exchange continuous GATT notifications to measur
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
     - [Hardware Requirements](#hardware-requirements)
     - [Software Requirements](#software-requirements)
-    - [NCP mode: host application and project files](#ncp-mode-host-application-and-project-files)
+    - [NCP Mode: Host Application and Project Files](#ncp-mode-host-application-and-project-files)
     - [Setup Diagram](#setup-diagram)
   - [Steps to Run Demo](#steps-to-run-demo)
     - [Getting Started](#getting-started)
-      - [Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes)
+      - [Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes)
       - [Instructions for Keil IDE and STM32F411RE MCU (NCP Mode)](#instructions-for-keil-ide-and-stm32f411re-mcu-ncp-mode)
     - [Configuration and Setup](#configuration-and-setup)
     - [Steps for Execution](#steps-for-execution)
-      - [Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes-1)
+      - [Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes-1)
       - [Instructions for Keil IDE and STM32F411RE MCU](#instructions-for-keil-ide-and-stm32f411re-mcu)
   - [Troubleshooting](#troubleshooting)
   - [Resources](#resources)
@@ -95,16 +95,16 @@ This application explains to the user how to:
 
 > **Note:** The provided mobile screenshots are from the 2.5.2 version of the Simplicity Connect App(formerly EFR Connect App), it is recommended to use the latest version.
 
-### NCP mode: host application and project files
+### NCP Mode: Host Application and Project Files
 
-| Mode       | Host / target                                                                           | Project file (this example folder)   |
-|------------|-----------------------------------------------------------------------------------------|--------------------------------------|
-| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_throughput_freertos.slcp`        |
-| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_throughput_freertos_psram.slcp`      |
-| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_throughput_freertos_spi.slcp`        |
-| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_throughput_freertos_uart.slcp`   |
+| Mode       | Host / target                                                                           | Project file (this example folder)                        |
+|------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_throughput_freertos.slcp`       |
+| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_throughput_freertos_psram.slcp` |
+| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_throughput_freertos_spi.slcp`  |
+| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_throughput_freertos_uart.slcp` |
 
-Open the `.slcp` for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_throughput_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
+Open the `.slcp` file for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_throughput_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
 
 ### Setup Diagram
 
@@ -114,7 +114,7 @@ Open the `.slcp` for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_t
 
 ### Getting Started
 
-#### Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)
+#### Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)
 
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
@@ -137,7 +137,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
   - After connecting all the boards, the setup should look like the image shown below:
     ![Figure: Setup](resources/readme/stm32_setup.png)
   - Connect the setup to the computer.
-  - **Note:** To compile Keil examples, download the Gecko SDK and place WiSeConnect under its `extension` folder as `gecko-sdk/extension/wiseconnect` (directory junction/symlink is fine). Open the `.uvprojx` from that path only.
+  - **Note**: To compile the Keil examples, download the Gecko SDK and place WiSeConnect in its `extension` folder as `gecko-sdk/extension/wiseconnect`. A directory junction or symbolic link also works. Open the `.uvprojx` file from that path only.
   - Open the BLE Throughput µVision project - **siwx91x_bluetooth_le_throughput_freertos.uvprojx** by navigating to **Gecko SDK → extension → wiseconnect → examples → snippets → ble → siwx91x_bluetooth_le_throughput_freertos → keil_project**.
 
 ### Configuration and Setup
@@ -248,7 +248,7 @@ The application can be configured to suit your requirements and development envi
 
 ### Steps for Execution
 
-#### Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)
+#### Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)
 
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
@@ -287,11 +287,11 @@ Follow the steps for successful execution of the program:
 
    ![ble_throughput_notifications_enables](resources/readme/blethroughputnotificationsenabled.png)
 
-9. Please refer to the given following images for continuous notification received on the mobile.
+9. Refer to the following image for continuous notification received on the mobile.
 
     ![ble_throughput_data_tf](resources/readme/blethroughputdatatf.png)
 
-10. Refer the below image for console prints.
+10. Refer to the following image for console prints.
 
     **Console prints for 2Mbps:**
 

@@ -3,7 +3,7 @@ package: multi_protocol_siwx91x_app
 quality: production
 label: Wi-Fi Bluetooth LE - Host Concurrent NAT BLE Provisioning FreeRTOS (SPI)
 category: Example|Wi-Fi_BLE
-description: 'Demonstrates how to enable concurrent AP+STA with NAT so third-party clients reach the internet using Wi-Fi and Bluetooth LE with an external host connected over SPI.
+description: 'Demonstrates how to provision Wi-Fi over Bluetooth LE and enable concurrent AP+ STA modes with NAT to provide internet access to connected AP clients using Wi-Fi and Bluetooth LE with an external host connected over SPI.
 
   '
 filter:

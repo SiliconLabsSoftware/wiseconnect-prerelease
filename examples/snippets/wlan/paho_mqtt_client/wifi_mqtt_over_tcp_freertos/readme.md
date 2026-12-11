@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to configure an MQTT client over TCP using Wi-Fi. This is demonstrated by connecting to a broker, subscribing, and publishing.
+Demonstrates how to configure an MQTT client over TCP using Wi-Fi. The example connects to a broker, subscribes, and publishes.
 
 ## Table of Contents
 
@@ -133,7 +133,7 @@ The component and configuration list below is for the SoC project.
 - **System Calls** (`syscalls`)
 - **Default RAM Memory Configuration** (`si91x_memory_default_config`)
 
-### Wi-Fi / networking
+### Wi-Fi / Networking
 
 - **WiSeConnect Common Library** (`wiseconnect_common`)
 - **Wi-Fi** (`wifi`)
@@ -143,7 +143,7 @@ The component and configuration list below is for the SoC project.
 - **Basic Network Configuration Manager** (`basic_network_config_manager`)
 - **Paho MQTT Embedded** (`paho_mqtt_embedded`)
 
-### Console / logging
+### Console / Logging
 
 - **Log - None** (`log_none`)
 - **SL Log Core** (`si91x_log`)
@@ -152,16 +152,16 @@ The component and configuration list below is for the SoC project.
 - **IO Stream Retarget STDIO** (`iostream_retarget_stdio`)
 - **IO Stream UART (SiWx91x)** (`iostream_uart_si91x`), instance: `vcom`
 
-### Required configurations
+### Required Configurations
 
 In the `.slcp` **Configuration** view (and Board Control / wakeup components where applicable), set:
 
 - `SL_LOG_CONFIG_LEVEL_COMPILE_TIME` = `SL_LOG_CONFIG_LEVEL_INFO`
 - `SL_BOARD_ENABLE_VCOM` = `1`
 
-### Feature-specific notes
+### Feature-Specific Notes
 
-- Demonstrates how SiWx91x device is configured as an MQTT client over TCP, connects to an MQTT broker, subscribes to a topic, and publishes messages on a particular MQTT topic using the Paho MQTT library
+- Demonstrates how the SiWx91x device is configured as an MQTT client over TCP, connects to an MQTT broker, subscribes to a topic, and publishes messages on a particular MQTT topic using the Paho MQTT library
 
 > **Tip**: Prefer creating the sample from Example Projects when you only need to run the demo. Use this empty-project path when integrating the feature into your own application.
 ## Application Build Environment
@@ -472,7 +472,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 - Client API return codes (`SUCCESS`, `FAILURE`, `BUFFER_OVERFLOW`): [MQTTClient.h](https://github.com/eclipse-paho/paho.mqtt.embedded-c/blob/master/MQTTClient-C/src/MQTTClient.h)
 - CONNACK return codes from `MQTTConnect()`: [MQTTConnect.h](https://github.com/eclipse-paho/paho.mqtt.embedded-c/blob/master/MQTTPacket/src/MQTTConnect.h)
 
-### Client API return codes (`enum returnCode`)
+### Client API Return Codes (enum returnCode)
 
 | Value | Name | Meaning |
 |-------|------|---------|
@@ -480,7 +480,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 | -1 | FAILURE | Generic failure |
 | -2 | BUFFER_OVERFLOW | Packet buffer too small |
 
-### MQTTConnect() CONNACK codes (`enum connack_return_codes`)
+### MQTTConnect() CONNACK Codes (enum connack_return_codes)
 
 | Value | Name | Meaning |
 |-------|------|---------|
@@ -491,7 +491,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 | 4 | MQTT_BAD_USERNAME_OR_PASSWORD | Bad username or password |
 | 5 | MQTT_NOT_AUTHORIZED | Not authorized |
 
-### MQTT-related functions in this example
+### MQTT-Related Functions in This Example
 
 | Function | Purpose |
 |----------|---------|
@@ -522,4 +522,4 @@ If you encounter issues while running this example, check the following:
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+Report any issues you find through the [Silicon Labs Community](https://www.silabs.com/community).

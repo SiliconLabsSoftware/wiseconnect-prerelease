@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to enable concurrent AP+STA with NAT so third-party clients reach the internet using Wi-Fi and Bluetooth LE.
+Demonstrates how to provision Wi-Fi over Bluetooth LE and enable concurrent AP+ STA modes with NAT to provide internet access to connected AP clients using Wi-Fi and Bluetooth LE.
 
 ## Table of Contents
 

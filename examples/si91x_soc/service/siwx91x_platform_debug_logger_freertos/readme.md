@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [SiWx91x Platform - Debug Logger FreeRTOS](#platform-siwx91x-debug-logger)
+- [SiWx91x Platform - Debug Logger FreeRTOS](#siwx91x-platform---debug-logger-freertos)
   - [Table of Contents](#table-of-contents)
   - [Purpose/Scope](#purposescope)
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
@@ -138,7 +138,7 @@ The example uses five log levels:
 | **WARN** | Non-fatal anomalies such as repeated requests for the same state. | `SL_PRINT_STRING_WARN` |
 | **ERROR** | Most severe among the macros used in this example. Failures that require attention (API failures, resource creation failures). | `SL_PRINT_STRING_ERROR` |
 
-The `SL_PRINT_STRING_*` macros are provided by the **Logger** component (see the WiSeConnect API reference). UC **Debug Level** names map to `SL_LOG_CONFIG_LEVEL_*` in `config/sl_log_common_config.h` —the authoritative in-repo definitions for compile-time values (`SL_LOG_CONFIG_LEVEL_NONE`, and so on) and for levels not shown above (for example, `SL_LOG_CONFIG_LEVEL_CRASH`).  
+The `SL_PRINT_STRING_*` macros are provided by the **Logger** component (see the WiSeConnect API reference). UC **Debug Level** names map to `SL_LOG_CONFIG_LEVEL_*` in `config/sl_log_common_config.h` — the authoritative in-repo definitions for compile-time values (`SL_LOG_CONFIG_LEVEL_NONE`, and so on) and for levels not shown above (for example, `SL_LOG_CONFIG_LEVEL_CRASH`).  
 
 ## UC Config
 
@@ -261,10 +261,10 @@ Follow these steps to build and test the SiWx91x Logger example:
    - Flash the image to the SiWx91x device.
 
 4. **Decode and view logger output**
-   - Run `log_compact_decoder.py` from **`components/device/silabs/si91x/mcu/drivers/service/sl_log/scripts/`** in the WiSeConnect SDK (see **`log_compact_decoder_user_guide.md`** there). Set **`--max-args`** to match **CONFIG_MAX_ARGS** in UC (default `3`).
-   - **`--nwp-out`** is optional — omit for **host (M4) logs only**; add **`--nwp-out nwp_logging_fw.out`** when NWP / captive-core logs are on the same stream (match the NWP image you built).
+   - Run `log_compact_decoder.py` from `components/device/silabs/si91x/mcu/drivers/service/sl_log/scripts/` in the WiSeConnect SDK (see `log_compact_decoder_user_guide.md` there). Set `--max-args` to match `CONFIG_MAX_ARGS` in the UC (default `3`).
+   - `--nwp-out` is optional. Omit it for host (M4) logs only. Add `--nwp-out nwp_logging_fw.out` when NWP or captive-core logs are on the same stream (match the NWP image that you built).
 
-   **IO Stream UART (VCOM backend)** — **`--app-out`**, **`--port`** (e.g. `COM4`):
+   I/O Stream UART (VCOM backend) — `--app-out`, `--port` (for example, `COM4`):
 
    Host only:
 
@@ -272,13 +272,13 @@ Follow these steps to build and test the SiWx91x Logger example:
      python log_compact_decoder.py --app-out app.out --port COM4 --max-args 3
      ```
 
-   Host + NWP (optional **`--nwp-out`**):
+   Host + NWP (optional `--nwp-out`):
 
      ```text
      python log_compact_decoder.py --app-out app.out --nwp-out nwp_logging_fw.out --port COM4 --max-args 3
      ```
 
-   **IO Stream RTT backend** — **`--source rtt`**, **`--app-out`** (requires `pip install pylink-square`; no **`--port`**; **`--device`** optional, default `SiWG917M111M`):
+   I/O Stream RTT backend — `--source rtt`, `--app-out` (requires `pip install pylink-square`; no `--port`; `--device` optional, default `SiWG917M111M`):
 
    Host only:
 
@@ -286,7 +286,7 @@ Follow these steps to build and test the SiWx91x Logger example:
      python log_compact_decoder.py --source rtt --app-out app.out --max-args 3
      ```
 
-   Host + NWP (optional **`--nwp-out`**):
+   Host + NWP (optional `--nwp-out`):
 
      ```text
      python log_compact_decoder.py --source rtt --app-out app.out --nwp-out nwp_logging_fw.out --max-args 3
@@ -297,7 +297,7 @@ Follow these steps to build and test the SiWx91x Logger example:
      - `--rtt-speed` — default `auto` for RTT; use `1000` (kHz) if J-Link connect fails.
      - `--event-width` — default `56`. Longer EVENT names are clipped with `...`; the full text stays in MESSAGE.
      - `--log-file` — also write the decoded lines to this path, as plain text.
-   - If the decoder shows only the header until logs arrive, press **Ctrl+C** for byte/record diagnostics. **`--component`** filters NWP lines only; host / M4 lines always print (see **`log_compact_decoder_user_guide.md`**).
+   - If the decoder shows only the header until logs arrive, press Ctrl+C for byte and record diagnostics. `--component` filters NWP lines only. Host and M4 lines always print (see `log_compact_decoder_user_guide.md`).
 
 5. ## Console Output
 

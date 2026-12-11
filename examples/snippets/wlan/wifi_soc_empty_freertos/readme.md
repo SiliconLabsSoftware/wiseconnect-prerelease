@@ -12,7 +12,7 @@
 
 ## Purpose/Scope
 
-Demonstrates how to initialize and connect as a station with compile-time credentials using Wi-Fi.
+Demonstrates how to initialize and connect as a station with compile-time credentials.
 
 ## Prerequisites
 
@@ -22,7 +22,7 @@ Demonstrates how to initialize and connect as a station with compile-time creden
 
 ### Software
 
-- Simplicity Studio with WiSeConnect / WiseConnect extension
+- Simplicity Studio with WiseConnect extension
 
 ## Getting Started
 
@@ -45,7 +45,7 @@ Do not hard-code production secrets in application sources.
 ## Test the Application
 
 1. Flash the application and run.
-2. Confirm station connect via RTT/debugger logs or AP association.
+2. Confirm the station connects by checking Real-Time Transfer (RTT) or debugger logs, or access point (AP) association.
 3. On success, the worker task idles (`osDelay`). On failure, the app logs the `sl_status` hex and the worker task returns (no idle loop) — fix credentials and reset to retry.
 4. Logging uses the board-agnostic RTT path (not UART VCOM).
 

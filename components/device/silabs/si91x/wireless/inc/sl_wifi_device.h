@@ -163,10 +163,11 @@ extern "C" {
 
 /**
  * @def SL_WIFI_FEAT_PM_MODE
- * @brief Power management mode — WLAN low power code stays in RAM permanently.
+ * @brief Power management mode — WLAN low-power code stays in RAM permanently.
  * @details
- * Optional bit (default: 0 / disabled). When enabled, WLAN/OBE low-power code is copied once to NWP RAM and kept there
- * permanently (~20 KB). Unlike Low Power Mode, the code is not moved back and forth between Flash and RAM. Use this for stable low-power execution from RAM; leave it cleared to save the ~20 KB of NWP RAM.
+ * Optional (disabled by default): When enabled, the WLAN/OBE low-power code is copied to NWP RAM once and remains there,
+ * using approximately 20 KB of RAM. Unlike Low Power Mode, the code is not transferred between Flash and RAM during
+ * operation. Enable this option for stable low-power execution from RAM; leave it disabled to conserve NWP RAM.
  *
  * @note Do not enable this bit together with @ref SL_WIFI_SYSTEM_EXT_FEAT_LOW_POWER_MODE
  *       (bit 19 in `ext_custom_feature_bit_map`). If both bits are enabled, the firmware returns `FEATURE_NOT_AVAILABLE`.
@@ -179,7 +180,7 @@ extern "C" {
  * @details
  * Enables secure attestation functionality.
  * 
- * @note Bits 22-24, bits 26-29 and bit 31 are reserved.
+ * @note Bits 22-24, 26-29, and bit 31 are reserved.
  * @note Reserved bits must be set to 0.
  */
 #define SL_WIFI_FEAT_SECURE_ATTESTATION BIT(30)
@@ -208,7 +209,6 @@ extern "C" {
    * @brief Configures the Access Point (AP) to operate in hidden mode.
    * @details If this bit is set, the AP is created in a hidden mode where its SSID is not broadcasted, making the AP less visible to clients.
    * This feature is valid only when the device is in AP mode.
-   * @note This feature is only supported on SiWx91x devices.
    */
 #define SL_WIFI_CUSTOM_FEAT_AP_IN_HIDDEN_MODE BIT(5)
 
@@ -267,7 +267,7 @@ extern "C" {
 /**
  * @def SL_WIFI_CUSTOM_FEAT_ROAM_WITH_DEAUTH_OR_NULL_DATA
  * @brief Alias for SL_WIFI_CUSTOM_FEAT_ROAM_WITH_NULL_DATA
- * @note The macro SL_WIFI_CUSTOM_FEAT_ROAM_WITH_DEAUTH_OR_NULL_DATA is being deprecated and will be removed in the future. Please use SL_WIFI_CUSTOM_FEAT_ROAM_WITH_NULL_DATA instead.
+ * @note The macro SL_WIFI_CUSTOM_FEAT_ROAM_WITH_DEAUTH_OR_NULL_DATA is being deprecated and will be removed in the future. Use SL_WIFI_CUSTOM_FEAT_ROAM_WITH_NULL_DATA instead.
  */
 #define SL_WIFI_CUSTOM_FEAT_ROAM_WITH_DEAUTH_OR_NULL_DATA SL_WIFI_CUSTOM_FEAT_ROAM_WITH_NULL_DATA
 
@@ -793,7 +793,7 @@ extern "C" {
  * @brief Alias for SL_WIFI_FEAT_FW_UPDATE_NEW_CODE
  * @details Ensure smooth migration to SL_WIFI_FEAT_FW_UPDATE_NEW_CODE
  * @note The macro SLI_SI91X_FEAT_FW_UPDATE_NEW_CODE is being deprecated and
- *       will be removed in the future. Please use
+ *       will be removed in the future. Use
  *       SL_WIFI_FEAT_FW_UPDATE_NEW_CODE instead.
  */
 #ifndef SLI_SI91X_FEAT_FW_UPDATE_NEW_CODE
@@ -1086,7 +1086,7 @@ extern "C" {
  * @details
  * This feature allows the device to act as a POP3 (Post Office Protocol
  * version 3) client, enabling it to retrieve emails from a POP3 server.
-  * @note  The macro SL_SI91X_TCP_IP_FEAT_POP3_CLIENT is being deprecated and will be removed in the future. Please use SL_SI91X_TCP_IP_FEAT_DTLS_THREE_SOCKETS instead.
+  * @note  The macro SL_SI91X_TCP_IP_FEAT_POP3_CLIENT is being deprecated and will be removed in the future. Use SL_SI91X_TCP_IP_FEAT_DTLS_THREE_SOCKETS instead.
  */
 #define SL_SI91X_TCP_IP_FEAT_POP3_CLIENT SL_SI91X_TCP_IP_FEAT_DTLS_THREE_SOCKETS
 
@@ -1301,7 +1301,7 @@ extern "C" {
  * @brief Alias for SL_SI91X_CUSTOM_FEAT_EXTENSION_VALID
  * @details Ensure smooth migration to SL_SI91X_CUSTOM_FEAT_EXTENSION_VALID
  * @note The macro SL_SI91X_CUSTOM_FEAT_EXTENTION_VALID is being deprecated and
- *       will be removed in the future. Please use
+ *       will be removed in the future. Use
  *       SL_SI91X_CUSTOM_FEAT_EXTENSION_VALID instead.
  */
 #define SL_SI91X_CUSTOM_FEAT_EXTENTION_VALID SL_SI91X_CUSTOM_FEAT_EXTENSION_VALID
@@ -1945,7 +1945,7 @@ extern "C" {
  * @brief Alias for SL_SI91X_CONFIG_FEAT_EXTENSION_VALID
  * @details Ensure smooth migration to SL_SI91X_CONFIG_FEAT_EXTENSION_VALID
  * @note The macro SL_SI91X_CONFIG_FEAT_EXTENTION_VALID is being deprecated and
- *       will be removed in the future. Please use SL_SI91X_CONFIG_FEAT_EXTENSION_VALID
+ *       will be removed in the future. Use SL_SI91X_CONFIG_FEAT_EXTENSION_VALID
  *       instead.
  */
 #define SL_SI91X_CONFIG_FEAT_EXTENTION_VALID SL_SI91X_CONFIG_FEAT_EXTENSION_VALID
@@ -2079,7 +2079,7 @@ extern "C" {
  * @brief Alias for SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENSION_VALID
  * @details Ensure smooth migration to SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENSION_VALID
  * @note The macro SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENTION_VALID is being
- *       deprecated and will be removed in the future. Please use
+ *       deprecated and will be removed in the future. Use
  *       SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENSION_VALID instead.
  */
 #define SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENTION_VALID SL_SI91X_FEAT_BLE_CUSTOM_FEAT_EXTENSION_VALID

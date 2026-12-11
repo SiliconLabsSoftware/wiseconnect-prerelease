@@ -99,7 +99,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 The application can be configured to suit you requirements and development environment. Go through the following sections and make any changes if needed.
 
-- In the Project Explorer pane of the IDE, expand the `ble_multiconnection_gatt_test` folder and open the `ble_config.h` file. Configure the following parameters based on your requirements.
+- In the Project Explorer pane of the IDE, expand the project created from your selected `.slcp` (for example, **siwx91x_bluetooth_le_soc_multi_connection_gatt_test_freertos**, **siwx91x_bluetooth_le_soc_multi_connection_gatt_test_freertos_psram**, or **siwx91x_bluetooth_le_host_multi_connection_gatt_test_freertos_spi**) and open the `ble_config.h` file. Configure the following parameters based on your requirements.
 
    - Multi device connection parameters
       - `RSI_BLE_APP_GATT_TEST` refers to the Silicon Labs device name

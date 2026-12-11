@@ -26,13 +26,13 @@ This application demonstrates **Gecko Native Memory Manager** with **FreeRTOS He
 
 The FreeRTOS application thread runs this sequence:
 
-1. Print the **initial** heap snapshot (region base/size, total, free, used, high-watermark, free/used block counts).
+1. Print the initial heap snapshot (region base/size, total, free, used, high-watermark, free/used block counts).
 2. C library `malloc` / `calloc` / `realloc` / `free`, including 8-byte alignment checks.
 3. Native `sl_malloc` / `sl_calloc` / `sl_realloc` / `sl_free`.
 4. FreeRTOS `pvPortMalloc` / `vPortFree`, plus queue and task creation.
-5. Print the heap snapshot **after** those allocations and frees.
-6. Create **one memory pool**, allocate and use its blocks, free them, then delete the pool.
-7. Print the **final** heap snapshot.
+5. Print the heap snapshot after those allocations and frees.
+6. Create one memory pool, allocate and use its blocks, free them, then delete the pool.
+7. Print the final heap snapshot.
 
 All heap sizes and pointer addresses are printed in hexadecimal so memory usage is easy to correlate with addresses in the log.
 
@@ -79,10 +79,10 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 The application uses the following components:
 
-- `freertos` / `freertos_heap_3` — FreeRTOS with Heap 3
-- `memory_manager` — Gecko Native Memory Manager
-- `si91x_memory_default_config` — Default SiWx91x memory configuration
-- `iostream_uart_si91x` (VCOM) — UART console output
+- `freertos` / `freertos_heap_3`: FreeRTOS with Heap 3
+- `memory_manager`: Gecko Native Memory Manager
+- `si91x_memory_default_config`: Default SiWx91x memory configuration
+- `iostream_uart_si91x` (VCOM): UART console output
 
 No application configuration macros are required. Optional demo sizes live in [`memory_manager_heap3_application.c`](memory_manager_heap3_application.c):
 
@@ -122,8 +122,8 @@ A successful run prints a short log similar to:
 ```
 
 - Heap snapshots print `base`, `total`, `free`, `used`, and `high` in hexadecimal.
-- Each demo prints how many bytes it allocated and freed (hex). Matching `allocated` and `freed` means that demo reclaimed its blocks.
-- After the demos and after the pool is deleted, free/used should match between the `after` and `final` snapshots.
+- Each demo prints number of bytes it allocated and freed (hex). Matching `allocated` and `freed` means that demo reclaimed its blocks.
+- After the demos and pool is deleted, free/used should match between the `after` and `final` snapshots.
 
 ## Troubleshooting
 

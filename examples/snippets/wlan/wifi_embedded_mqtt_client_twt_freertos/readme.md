@@ -619,7 +619,7 @@ Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wise
 5. If you see the error, Unsupported **tls_version tlsv1**, just comment the **tls_version tlsv1** in the **mosquitto.conf** file.
 
 **Note**:
-> The embedded MQTT client (`sl_mqtt_client`) supports **only one active client connection at a time** (with or without SSL). The SDK keeps a single global client handle; initialize a new client only after the previous one is disconnected and deinitialized. Concurrent MQTT client sessions are not supported.
+> The embedded MQTT client (`sl_mqtt_client`) supports **only one active client connection at a time** (with or without SSL). Concurrent MQTT client sessions are not supported.
 > If mosquitto isn't allowing external connections to the broker, add the following lines in the **mosquitto.conf** file:
 
   ```c

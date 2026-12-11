@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [SiWx91x Platform - Logger Backend Routing FreeRTOS](#sl-si91x-logger-backend)
+- [SiWx91x Platform - Logger Backend Routing FreeRTOS](#siwx91x-platform---logger-backend-routing-freertos)
   - [Table of Contents](#table-of-contents)
   - [Purpose/Scope](#purposescope)
   - [SL Log Service Feature Overview](#sl-log-service-feature-overview)
@@ -15,10 +15,10 @@
     - [File Layout](#file-layout)  
     - [Application Configuration Parameters](#application-configuration-parameters)
     - [Logger Levels](#logger-levels)
-    - [Note on Log Flushing (sl\_log\_flush)](#note-on-log-flushing-sl_log_flush)
+    - [Note On Log Flushing (sl\_log\_flush)](#note-on-log-flushing-sl_log_flush)
   - [UC Config](#uc-config)
     - [General (common to all backends)](#general-common-to-all-backends)
-    - [DEBUG LOGGER Proprietary UC Configuration (non-RTT IO Stream Compact only)](#debug-logger-proprietary-uc-configuration-non-rtt-io-stream-compact-only)
+    - [DEBUG LOGGER Proprietary UC Configuration (non-RTT IO Stream Compact Only)](#debug-logger-proprietary-uc-configuration-non-rtt-io-stream-compact-only)
   - [Logger Backends](#logger-backends)
     - [Choosing a Backend](#choosing-a-backend)  
     - [SEGGER SystemView Backend](#segger-systemview-backend)
@@ -27,8 +27,8 @@
   - [Log None Component (No-Op Stub)](#log-none-component-no-op-stub)
   - [Test the Application](#test-the-application)
   - [Console Output](#console-output)
-    - [IO Stream Formatted over RTT (Simplicity Commander)](#io-stream-formatted-over-rtt-simplicity-commander)
-    - [IO Stream Formatted over UART (VCOM)](#io-stream-formatted-over-uart-vcom)
+    - [IO Stream Formatted Over RTT (Simplicity Commander)](#io-stream-formatted-over-rtt-simplicity-commander)
+    - [IO Stream Formatted Over UART (VCOM)](#io-stream-formatted-over-uart-vcom)
     - [SEGGER SystemView Events List](#segger-systemview-events-list)
   - [Limitations](#limitations)
   - [Troubleshooting](#troubleshooting)
@@ -62,7 +62,7 @@ The example exercises a subset of the service. The full feature set you can buil
 | **Overflow reporting** | When events are dropped, a synthetic event with `event_id = 0xFFFFFFFF` and the dropped count is emitted, so the host decoder shows a clear `[OVERFLOW]` marker. | Indirectly |
 | **Multi-backend support** | IO Stream (RTT/UART transport), SEGGER SystemView. Exactly one backend is active at a time. | Yes (compile-time catalog) |
 | **Multi-core timestamp sync** | `sl_log_sync_timestamp(core_id, args)` aligns timestamps between the M4 (host) core and the NWP / captive core. | No |
-| **Power-management hooks** | `sl_log_pre_sleep_process()` / `sl_log_post_sleep_process()` save/restore logger state across sleep modes. | No, refer to the example **Platform SiWx91x - Logger** for power manager with logger|
+| **Power-management hooks** | `sl_log_pre_sleep_process()` / `sl_log_post_sleep_process()` save/restore logger state across sleep modes. | No. Refer to the example **Platform SiWx91x - Logger** for the power manager with logger|
 | **Assert with CRASH-level logging** | `SL_LOG_CRASH_ASSERT(cond)` / `SL_LOG_DEBUG_ASSERT(cond)` log the file/line/expression and trap to the debugger when attached. | No |
 | **Host-side decoder** | `log_compact_decoder.py` reads the firmware `.log_fmt` ELF section and decodes the encoded UART/IO Stream stream in real time, with colored per-level output. | Yes |
 
@@ -219,7 +219,7 @@ Open the project in Simplicity Studio and select the logger backend component in
 
 4. **Enable Debug Assertions** -- toggles `SL_LOG_DEBUG_ASSERT_ENABLE`. When enabled, `SL_DEBUG_ASSERT` evaluates its condition and traps on failure; when disabled it compiles to a no-op so release builds save code space. Default is off.
 
-### DEBUG LOGGER Proprietary UC Configuration (non-RTT IO Stream Compact only)
+### DEBUG LOGGER Proprietary UC Configuration (non-RTT IO Stream Compact Only)
 
 ![Figure: Proprietary UC group -- PROPRIETARY_CONFIG_MODE](resources/readme/logger_uc_proprietary.png)
 
@@ -383,7 +383,7 @@ Example with both header fields enabled:
 
 `00000000` = epoch, `0494B1BF` = timestamp, `00` = host core, `Info Print` = message. Read the two time fields together as one 64-bit microsecond value; the epoch is what keeps entries ordered once the counter wraps.
 
-> **Note:** the timestamp field previously held a single `[0494B1BF]` counter value with no epoch. Host-side parsers written against that layout need updating.
+> **Note**: The timestamp field previously held a single `[0494B1BF]` counter value with no epoch. Host-side parsers written against that layout need updating.
 
 ### Switching or Replacing the Logger Backend
 
@@ -455,15 +455,15 @@ The **SL Log None** component (id: `log_none`) is a lightweight stub that expose
 
 The captures below show the same firmware running with each backend. The first INFO line (`Log Backend: <variant> ...`) is emitted once at startup by the example's compile-time backend-detection code in `sl_si91x_logger_example.c`; the repeating block (`Formatted: Current log level: ...`, `Visible prints: ...`, `INFO`, `WARN`, `ERROR`) is the per-second loop in `application_start`.
 
-### IO Stream Formatted over RTT (Simplicity Commander)
+### IO Stream Formatted Over RTT (Simplicity Commander)
 
 Default install. With `si91x_log_iostream_formatted` and the auto-pulled `iostream_rtt` component, open Simplicity Commander, switch to the **RTT** tab, enable **Reset target on connect**, and click **Connect**:
 
-> **Note:** On encrypted SiWx91x SoC boards, RTT log output is not supported. Flash-resident strings may appear as garbage in the RTT viewer, and log lines that depend on those strings may be missing or unreadable. Use [IO Stream Formatted over UART (VCOM)](#io-stream-formatted-over-uart-vcom) on encrypted boards. RTT works as expected on plain (non-encrypted) boards.
+> **Note:** On encrypted SiWx91x SoC boards, RTT log output is not supported. Flash-resident strings may appear as garbage in the RTT viewer, and log lines that depend on those strings may be missing or unreadable. Use [IO Stream Formatted Over UART (VCOM)](#io-stream-formatted-over-uart-vcom) on encrypted boards. RTT works as expected on plain (non-encrypted) boards.
 
 ![Figure: IO Stream Formatted backend over RTT, viewed in Simplicity Commander](resources/readme/console_iostream_rtt_commander.png)
 
-### IO Stream Formatted over UART (VCOM)
+### IO Stream Formatted Over UART (VCOM)
 
 After installing `iostream_si91x` plus `iostream_uart_si91x` with instance `vcom` as backend, the same lines stream out the board's virtual COM port. Open any serial terminal (here, Docklight) at **115200 8N1**:
 
@@ -520,7 +520,7 @@ With `log_backend_systemview` installed and the [SEGGER SystemView host setup](#
 
 4. **Lowest allowable power state is PS3 for RTT and SystemView backends when a debugger is connected.** When using an RTT-based IO Stream backend or the SEGGER SystemView backend, the logger prevents the device from entering sleep or active power states below PS3 while an active debugger connection is detected, so debug and log capture sessions can remain connected.
 
-5. **RTT and SystemView are not supported on encrypted SoC boards.** On an encrypted board, the RTT viewer may show a garbage buffer name and missing or unreadable log text. Switch the logger transport to UART (VCOM) as described in [IO Stream Formatted over UART (VCOM)](#io-stream-formatted-over-uart-vcom). This limitation applies to SiWx91x SoC RTT usage in general.
+5. **RTT and SystemView are not supported on encrypted SoC boards.** On an encrypted board, the RTT viewer may show a garbage buffer name and missing or unreadable log text. Switch the logger transport to UART (VCOM) as described in [IO Stream Formatted Over UART (VCOM)](#io-stream-formatted-over-uart-vcom). This limitation applies to SiWx91x SoC RTT usage in general.
 
 ## Troubleshooting
 
@@ -529,7 +529,7 @@ With `log_backend_systemview` installed and the [SEGGER SystemView host setup](#
 - If IO Stream UART shows no output, confirm IO Stream Si91x, IO Stream: Si91x UART, and the `vcom` instance are installed and configured.
 - If RTT shows no logs or a garbage buffer name on an encrypted SoC board, switch to UART (VCOM). That behavior with RTT on encrypted boards is expected.
 - `log_compact_decoder.py --reset` on a multi-kit bench: the helper invokes `commander device reset` without `--serialno` / `--ip`, so it targets the first attached J-Link / WSTK adapter. If you have more than one kit connected, either disconnect the others, or add the appropriate selector flag to the command (or extend `reset_device()` in `log_compact_decoder.py`) so the correct board is reset.
-- On Windows, COM ports appear as `COM<N>` (for example `COM3`). On macOS and Linux they appear as `/dev/tty.usbmodem*` and `/dev/ttyACM*` / `/dev/ttyUSB*` respectively; pass the matching path via `--port` to `log_compact_decoder.py`.
+- On Windows, COM ports appear as `COM<N>` (for example `COM3`). On macOS and Linux they appear as `/dev/tty.usbmodem*` and `/dev/ttyACM*` / `/dev/ttyUSB*` respectively; pass the matching path through `--port` to `log_compact_decoder.py`.
 
 ## Resources
 
@@ -539,4 +539,4 @@ With `log_backend_systemview` installed and the [SEGGER SystemView host setup](#
 
 ## Report Bugs / Support
 
-For issues and support, use the Silicon Labs Community or your normal support channel.
+For issues and support, use the [Silicon Labs Community](https://www.silabs.com/community) or your normal support channel.

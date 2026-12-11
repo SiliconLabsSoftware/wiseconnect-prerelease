@@ -127,7 +127,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 - `USART_BAUDRATE`: Specifies the USART baud rate used for transmission and reception. Supported range is 9600-7372800. By default, it is set to 115200.
 
   ```c
-  #define USART_BAUDRATE        115200 // Baud rate <9600-7372800>
+  #define USART_BAUDRATE        115200 // Baud rate (9600-7372800)
   ```
 
 - `PRIMARY_STARTUP_DELAY`: Delay (in milliseconds) that the primary waits after boot before initiating the first transfer, giving the secondary time to come up. By default, it is set to 5000.

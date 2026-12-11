@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [SiWx91x Platform - PSA SHA FreeRTOS](#platform-siwx91x-psa-sha)
+- [SiWx91x Platform - PSA SHA FreeRTOS](#siwx91x-platform---psa-sha-freertos)
   - [Table of Contents](#table-of-contents)
   - [Purpose/Scope](#purposescope)
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
@@ -12,25 +12,25 @@
   - [Getting Started](#getting-started)
   - [Application Build Environment](#application-build-environment)
   - [Test the Application](#test-the-application)
-    - [Expected output](#expected-output)
+    - [Expected Output](#expected-output)
   - [Troubleshooting](#troubleshooting)
   - [Resources](#resources)
   - [Report Bugs/Support](#report-bugssupport)
 
 ## Purpose/Scope
 
-- This application demonstrates the PSA Crypto SHA hash functionality, including:
-  - **One-shot hashing** via `psa_hash_compute` for single-buffer inputs.
-  - **Multipart (streaming) hashing** via `psa_hash_setup` / `psa_hash_update` / `psa_hash_finish` / `psa_hash_abort` for incremental input processing.
+- This application demonstrates the Platform Security Architecture (PSA) Crypto Secure Hash Algorithm (SHA) functionality, including:
+  - One-shot hashing through `psa_hash_compute` for single-buffer inputs.
+  - Multipart (streaming) hashing through `psa_hash_setup` / `psa_hash_update` / `psa_hash_finish` / `psa_hash_abort` for incremental input processing.
 
 ## Prerequisites/Setup Requirements
 
-Before running the application, the user will need the following things to setup.
+Before you run the application, you need the following to set it up.
 
 ### Hardware Requirements
 
   - Windows PC
-  - Silicon Labs SiWx91x Evaluation Kit [WPK(BRD4002)+ BRD4338A]
+  - Silicon Labs SiWx91x Evaluation Kit [WPK (BRD4002) + BRD4338A]
 
 ### Software Requirements
 
@@ -54,26 +54,27 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 ## Application Build Environment
 
-- The user can run the application to verify the following SHA modes:
+- Run the application to verify the following SHA modes:
   - SHA-1
   - SHA-224
   - SHA-256
   - SHA-384
   - SHA-512
 - Each SHA mode runs two tests:
-  1. **One-shot** — computes the hash in a single `psa_hash_compute` call.
-  2. **Multipart** — streams the same message in 4-byte chunks via `psa_hash_setup` / `psa_hash_update` / `psa_hash_finish`, followed by `psa_hash_abort`.
+  1. One-shot: computes the hash in a single `psa_hash_compute` call.
+  2. Multipart: streams the same message in 4-byte chunks through `psa_hash_setup` / `psa_hash_update` / `psa_hash_finish`, followed by `psa_hash_abort`.
 - Enable the desired SHA algorithm in [`psa_sha_app.h`](psa_sha_app.h) by enabling the corresponding macro.
-- By default SHA-256 is enabled.
+- By default, SHA-256 is enabled.
 
-* To use software fallback instead of hardware accelerators:
-  - Add mbedtls_shaxxx in component section of slcp file
-  - Undefine the macro SLI_SHA_DEVICE_SI91X
+- To use software fallback instead of hardware accelerators:
+  - Add `mbedtls_shaxxx` to the `components` section of the `.slcp` file.
+  - Undefine the `SLI_SHA_DEVICE_SI91X` macro.
+
 > **Note**: Multipart SHA is applicable only when sideband crypto (`SL_SI91X_SIDE_BAND_CRYPTO`) is enabled. Without sideband, only one-shot hashing is supported.
 
-> **Note**: For recommended settings, please refer the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
+> **Note**: For recommended settings, refer to the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
 
-> **Note**: To enable **sideband crypto**, Use **one** of the following methods, depending on your workflow:
+> **Note**: To enable sideband crypto, use one of the following methods, depending on your workflow:
 >
 > **Option 1 — Edit the example's `.slcp` file (the `.slcp` inside the example folder, not the project `.slcp`):**
 >
@@ -86,8 +87,8 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 >
 > **Option 2 — Add the macro using Configurators 2.0:**
 >
-> 1. Create the desired PSA example project and open it in any compatible IDE.
-> 2. In the project explorer, right-click the project and select **Open Configurators 2.0**.
+> 1. Create the desired PSA example project and open it in any compatible integrated development environment (IDE).
+> 2. In **Project Explorer**, right-click the project and select **Open Configurators 2.0**.
 >
 >    ![Right-click menu — Open Configurators 2.0](resources/readme/sideband_open_configurators.png)
 >
@@ -106,13 +107,13 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
 - Build the application.
-- Flash, run and debug the application.
+- Flash, run, and debug the application.
 
-### Expected output
-- User will get the digest value.
+### Expected Output
+- The application outputs the digest value.
   ![output](resources/readme/output.png)
 
-Follow the steps as mentioned for the successful execution of the application:
+For related information, see the following application notes:
 
 * [AN1311: Integrating Crypto Functionality Using PSA Crypto Compared to Mbed TLS Guide](https://www.silabs.com/documents/public/application-notes/an1311-mbedtls-psa-crypto-porting-guide.pdf)
 
@@ -130,4 +131,4 @@ Follow the steps as mentioned for the successful execution of the application:
 
 ## Report Bugs/Support
 
-For issues and support, use the Silicon Labs Community or your normal support channel.
+For issues and support, use the [Silicon Labs Community](https://www.silabs.com/community) or your normal support channel.

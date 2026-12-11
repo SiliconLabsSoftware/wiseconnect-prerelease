@@ -3,7 +3,7 @@ package: multi_protocol_siwx91x_app
 quality: production
 label: Wi-Fi Bluetooth LE - SoC Station BLE Provisioning FreeRTOS
 category: Example|Wi-Fi_BLE
-description: 'Demonstrates how to connect to an access point with Bluetooth LE provisioning using Wi-Fi and Bluetooth LE.
+description: 'Demonstrates how to provision Wi-Fi AP credentials over Bluetooth LE and connect to an access point using Wi-Fi and Bluetooth LE.
 
   '
 filter:

@@ -22,7 +22,7 @@ Demonstrates how to initialize and connect as a station with the lwIP stack usin
 
 ### Software
 
-- Simplicity Studio with WiSeConnect / WiseConnect extension
+- Simplicity Studio with WiseConnect extension
 
 ## Getting Started
 

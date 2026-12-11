@@ -367,7 +367,7 @@ sl_status_t sli_si91x_gpdma_peripheral_start(void *resources,
  * @return SL_STATUS_OK if the peripheral is stopped successfully, otherwise an error code.
  * @note
  *   This function is used to stop the GPDMA peripheral for the given peripheral ID.
- *   It checks if the peripheral ID is valid and if the channel number is allocated.
+ *   It checks whether the peripheral ID is valid and whether the channel number is allocated.
  *   If the channel number is allocated, it stops the transfer and unregisters the callbacks.
  *   If the channel number is not allocated, it returns OK.
  *   If the peripheral ID is invalid, it returns INVALID_PARAMETER.
@@ -381,7 +381,7 @@ sl_status_t sli_si91x_gpdma_peripheral_stop(sl_gpdma_peripheral_id_t peripheral_
  * @return SL_STATUS_OK if the peripheral is deinitialized successfully, otherwise an error code.
  * @note
  *   This function is used to deinitialize the GPDMA peripheral for the given peripheral ID.
- *   It checks if the peripheral ID is valid and if the channel number is allocated.
+ *   It checks whether the peripheral ID is valid and whether the channel number is allocated.
  *   If the channel number is allocated, it stops the transfer and unregisters the callbacks.
  *   If the channel number is not allocated, it returns OK.
  *   If the peripheral ID is invalid, it returns INVALID_PARAMETER.

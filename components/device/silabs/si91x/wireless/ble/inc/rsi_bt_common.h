@@ -165,7 +165,7 @@
 typedef struct rsi_ble_cb_s
   rsi_ble_cb_t; ///< Typedef for the BLE control block structure refer \ref rsi_ble_cb_s_group  for complete information of Driver BLE control block.
 typedef struct rsi_bt_classic_cb_s SL_DEPRECATED_API_WISECONNECT_4_2
-  rsi_bt_classic_cb_t; ///< Typedef for the Bluetooth Classic control block structure. This structure is deprecated in WiseConnect 4.2.
+  rsi_bt_classic_cb_t; ///< Typedef for the Bluetooth Classic control block structure. This structure is deprecated in WiSeConnect 4.2.
 typedef struct rsi_bt_common_specific_cb_s
   rsi_bt_common_specific_cb_t; ///< Typedef for the Bluetooth common specific control block structure.
 typedef int32_t (*rsi_bt_get_ber_pkt_t)(uint8_t *pkt,

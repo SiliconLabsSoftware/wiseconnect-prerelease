@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to connect to an access point with Bluetooth LE provisioning using Wi-Fi and Bluetooth LE.
+Demonstrates how to provision Wi-Fi AP credentials over Bluetooth LE and connect to an access point using Wi-Fi and Bluetooth LE.
 
 ## Table of Contents
 

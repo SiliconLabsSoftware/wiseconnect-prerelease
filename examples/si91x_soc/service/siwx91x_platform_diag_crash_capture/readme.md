@@ -21,22 +21,22 @@
 
 ## Purpose/Scope
 
-This example demonstrates SL Diagnostic (`sl_diag`) with Crash Capture on the SiWx91x SoC in a bare-metal configuration. Press **BTN0** to raise a HardFault. Crash Capture seals the CPU state into the retained SL Diagnostic record and resets the device. After the reset, the decoded record and a raw hex dump of the retained region are printed over VCOM. The application clears the record only after the export succeeds and `sl_diag_has_record()` is false, so the next BTN0 press can seal a new generation on any enabled profile. A failed export or a failed clear leaves the record in place.
+This example demonstrates SL Diagnostic (`sl_diag`) with Crash Capture on the SiWx91x system-on-chip (SoC) in a bare-metal configuration. Press **BTN0** to raise a HardFault. Crash Capture seals the central processing unit (CPU) state into the retained SL Diagnostic record and resets the device. After the reset, the decoded record and a raw hex dump of the retained region are printed over the virtual COM (VCOM) port. The application clears the record only after the export succeeds and `sl_diag_has_record()` is false, so the next BTN0 press can seal a new generation on any enabled profile. A failed export or a failed clear leaves the record in place.
 
 ## Overview
 
-`sl_diag` preserves diagnostic evidence in retained RAM so that it is still available after a reset. Crash Capture is the producer for CPU crashes: its HardFault handler captures the exception frame and the fault status registers, then hands them to `sl_diag`, which writes and commits a CRC-protected record of TLV blocks.
+`sl_diag` preserves diagnostic evidence in retained RAM so that it is still available after a reset. Crash Capture is the producer for CPU crashes: its HardFault handler captures the exception frame and the fault status registers, then hands them to `sl_diag`, which writes and commits a cyclic redundancy check (CRC)-protected record of type-length-value (TLV) blocks.
 
 The example shows the complete crash path for a HardFault:
 
-1. **Boot**: `sl_diag` validates its retained region and Crash Capture registers the CPU Crash provider. Both run from the `service_init` event, before `app_init()`. On SiWx91x, the `si91x_diag` integration component is pulled in automatically and latches the SiWx91x reset cause.
-2. **Previous record**: If a sealed record from the previous boot exists, the application prints it, then clears it with `sl_diag_clear(SL_DIAG_CLEAR_RECORD)`.
-3. **Crash**: Press **BTN0**. The application executes an undefined instruction. Crash Capture records PC, LR, SP, R0-R3, R12, xPSR, CFSR, HFSR, BFAR and MMFAR, seals the record and resets the device through the SiWx91x soft-reset sequence (`sl_si91x_soc_nvic_reset()`).
-4. **Post-reset**: The record is printed again and cleared. Press BTN0 for another cycle. `generation` advances on each new seal.
+1. Boot: `sl_diag` validates its retained region and Crash Capture registers the CPU Crash provider. Both run from the `service_init` event, before `app_init()`. On SiWx91x, the `si91x_diag` integration component is pulled in automatically and latches the SiWx91x reset cause.
+2. Previous record: If a sealed record from the previous boot exists, the application prints it, then clears it with `sl_diag_clear(SL_DIAG_CLEAR_RECORD)`.
+3. Crash: Press **BTN0**. The application runs an undefined instruction. Crash Capture records the program counter (PC), link register (LR), stack pointer (SP), R0-R3, R12, xPSR, CFSR, HFSR, BFAR, and MMFAR, seals the record and resets the device through the SiWx91x soft-reset sequence (`sl_si91x_soc_nvic_reset()`).
+4. Post-reset: The record is printed again and cleared. Press **BTN0** for another cycle. `generation` advances on each new seal.
 
 ## About Example Code
 
-- [`diag_crash_capture_app.c`](diag_crash_capture_app.c) - Reads, decodes, prints and clears the retained record at boot, and raises the HardFault when BTN0 is pressed.
+- [`diag_crash_capture_app.c`](diag_crash_capture_app.c) - Reads, decodes, prints, and clears the retained record at boot, and raises the HardFault when BTN0 is pressed.
 - [`app.c`](app.c) - Top-level application functions that call the example init and process functions.
 
 ## Prerequisites/Setup Requirements
@@ -55,20 +55,20 @@ The example shows the complete crash path for a HardFault:
 ## Getting Started
 
 1. Import the **SiWx91x Platform - SL Diagnostic Crash Capture** example in Simplicity Studio.
-2. In the **Logger** UC screen, set `SL_LOG_CONFIG_LEVEL_COMPILE_TIME` to `SL_LOG_CONFIG_LEVEL_INFO`. The default is ERROR, which hides the example output and the crash record.
+2. In the **Logger** Universal Configurator (UC) screen, set `SL_LOG_CONFIG_LEVEL_COMPILE_TIME` to `SL_LOG_CONFIG_LEVEL_INFO`. The default is ERROR, which hides the example output and the crash record.
 3. Build the project.
-4. Flash with Simplicity Commander, or from Studio **without** leaving a debug session attached. Open only a serial terminal on VCOM.
+4. Flash with Simplicity Commander, or from Simplicity Studio without leaving a debug session attached. Open only a serial terminal on VCOM.
 
 ## Application Build Environment
 
 The example uses the following components:
 
-- **sl_main**: Main application framework
-- **sl_diag**: SL Diagnostic retained record service (pulls in `si91x_diag` on SiWx91x)
-- **si91x_crash_capture**: SiWx91x CPU Crash provider for `sl_diag`. It provides `crash_capture`, so the platform Crash Capture component is not installed
-- **si91x_log** and **si91x_log_iostream_formatted**: Logger with formatted IO Stream output
-- **iostream_uart_si91x** (`vcom`): VCOM console
-- **sl_si91x_button_917** (`btn0`): Button used to trigger the HardFault
+- `sl_main`: Main application framework
+- `sl_diag`: SL Diagnostic retained record service (pulls in `si91x_diag` on SiWx91x)
+- `si91x_crash_capture`: SiWx91x CPU Crash provider for `sl_diag`. It provides `crash_capture`, so the platform Crash Capture component is not installed
+- `si91x_log` and `si91x_log_iostream_formatted`: Logger with formatted IO Stream output
+- `iostream_uart_si91x` (`vcom`): VCOM console
+- `sl_si91x_button_917` (`btn0`): Button used to trigger the HardFault
 
 ### Configuration Options
 
@@ -81,13 +81,13 @@ The default profile is **Crash Basic**. Change `SL_DIAG_PROFILE` and the other o
 | `SL_DIAG_SLOT_COUNT` | UC default | `2` enables dual-slot copy-on-commit |
 | `SL_DIAG_STACK_SNAPSHOT_BYTES` | UC default | Size of the stack snapshot in the CPU Crash TLV (`0` disables it) |
 
-`SL_DIAG_PROFILE_OFF` is not supported: Crash Capture requires an enabled profile.
+`SL_DIAG_PROFILE_OFF` is not supported. Crash Capture requires an enabled profile.
 
 ## Test the Application
 
 The output below assumes the log level is set to INFO, as described in [Getting Started](#getting-started).
 
-1. On the first boot no record exists:
+1. On the first boot, no record exists:
 
    ```text
    SL Diagnostic crash capture example
@@ -124,7 +124,7 @@ Record cleared; next BTN0 will seal a new generation.
 Press BTN0 to raise a HardFault (Crash Capture seals + resets).
 ```
 
-Crash Capture enables the MemManage, BusFault and UsageFault handlers at initialization. Before faulting, the example clears those enables in `SCB->SHCSR` and executes `udf #0`. The UsageFault escalates to a HardFault (`HFSR.FORCED`, `CFSR.UNDEFINSTR`). Crash Capture seals the record into `.sl_diag_retained.noinit` and resets through `sl_si91x_soc_nvic_reset()`.
+Crash Capture enables the MemManage, BusFault, and UsageFault handlers at initialization. Before faulting, the example clears those enables in `SCB->SHCSR` and runs `udf #0`. The UsageFault escalates to a HardFault (`HFSR.FORCED`, `CFSR.UNDEFINSTR`). Crash Capture seals the record into `.sl_diag_retained.noinit` and resets through `sl_si91x_soc_nvic_reset()`.
 
 The record survives a software reset. A power cycle clears retained RAM.
 
@@ -146,4 +146,4 @@ The record survives a software reset. A power cycle clears retained RAM.
 
 ## Report Bugs/Support
 
-For issues and support, use the Silicon Labs Community or your normal support channel.
+For issues and support, use the [Silicon Labs Community](https://www.silabs.com/community) or your normal support channel.

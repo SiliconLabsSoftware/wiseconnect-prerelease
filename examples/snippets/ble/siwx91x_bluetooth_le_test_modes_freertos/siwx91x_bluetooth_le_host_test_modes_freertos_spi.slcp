@@ -3,7 +3,7 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - Host Test Modes FreeRTOS (SPI)
 category: Example|BLE
-description: 'Demonstrates how to use test modes for testing GAP peripherals using SiWx91x Bluetooth LE with an external host connected over SPI.
+description: 'Demonstrates how to use test modes for TX/RX testing using SiWx91x Bluetooth LE with an external host connected over SPI.
 
   '
 filter:

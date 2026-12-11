@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to run Bluetooth LE extended advertising central/peripheral features with Wi-Fi coexistence using Wi-Fi and Bluetooth LE.
+Demonstrates how to run Bluetooth LE extended advertising, scanning and central and peripheral features with Wi-Fi TCP throughput in coexistence mode using Wi-Fi and Bluetooth LE.
 
 ## Table of Contents
 

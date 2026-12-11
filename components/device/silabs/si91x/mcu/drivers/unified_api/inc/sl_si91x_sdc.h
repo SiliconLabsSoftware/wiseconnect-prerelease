@@ -141,7 +141,7 @@ typedef struct {
   uint32_t transfer_count[SDC_NUMBER_OF_CHANNELS]; ///< Transfer count for each channel
   uint32_t sample_length[SDC_NUMBER_OF_CHANNELS];  ///< Transfer length for each channel
   union {
-    int16_t *recieve_buffer[SDC_NUMBER_OF_CHANNELS]; ///< Legacy field name (misspelling); alias of receive_buffer
+    int16_t *recieve_buffer[SDC_NUMBER_OF_CHANNELS]; ///< Legacy field name; alias of receive_buffer (because of typo)
     int16_t *receive_buffer[SDC_NUMBER_OF_CHANNELS]; ///< Pointer to the receive buffer for SDC data
   };
 } sl_si91x_sdc_channel_info_t;

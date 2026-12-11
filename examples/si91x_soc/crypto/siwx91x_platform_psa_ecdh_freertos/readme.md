@@ -2,7 +2,7 @@
 
 ## Table of Contents
 
-- [SiWx91x Platform - PSA ECDH FreeRTOS](#platform-siwx91x-psa-ecdh)
+- [SiWx91x Platform - PSA ECDH FreeRTOS](#siwx91x-platform---psa-ecdh-freertos)
   - [Table of Contents](#table-of-contents)
   - [Purpose/Scope](#purposescope)
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
@@ -13,25 +13,25 @@
   - [Application Build Environment](#application-build-environment)
     - [Application Configuration Parameters](#application-configuration-parameters)
   - [Test the Application](#test-the-application)
-    - [Expected output](#expected-output)
+    - [Expected Output](#expected-output)
   - [Troubleshooting](#troubleshooting)
   - [Resources](#resources)
   - [Report Bugs/Support](#report-bugssupport)
 
 ## Purpose/Scope
 
-- This application contains an example code to demonstrate the PSA ECDH functionality
-- This application uses hardware accelerators for key generation and shared secret computation using the P-256 ECC curve.
-- TRNG generation is done using hardware accelerator
+- This application contains example code that demonstrates the Platform Security Architecture (PSA) Elliptic Curve Diffie-Hellman (ECDH) functionality.
+- This application uses hardware accelerators for key generation and shared secret computation using the P-256 Elliptic Curve Cryptography (ECC) curve.
+- The application uses the hardware accelerator to generate random numbers with the true random number generator (TRNG).
 
 ## Prerequisites/Setup Requirements
 
-Before running the application, the user will need the following things to setup.
+Before you run the application, you need the following to set it up.
 
 ### Hardware Requirements
 
   - Windows PC
-  - Silicon Labs SiWx91x Evaluation Kit [WPK(BRD4002)+ BRD4338A]
+  - Silicon Labs SiWx91x Evaluation Kit [WPK (BRD4002) + BRD4338A]
 
 ### Software Requirements
 
@@ -55,17 +55,17 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 ## Application Build Environment
 
-- To program the device, refer **"Burn M4 Binary"** section in **getting-started-with-siwx917-soc** guide at **release_package/docs/index.html** to work with SiWx91x and Simplicity Studio.
+- To program the device, refer to the "Burn M4 Binary" section in the `getting-started-with-siwx917-soc` guide at `release_package/docs/index.html` to work with SiWx91x and Simplicity Studio.
 
-> **Note**: For recommended settings, please refer the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
+> **Note**: For recommended settings, refer to the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
 
 ### Application Configuration Parameters
 
--  Default ecc curve is SEP256R1.
--  Default key size is 256
--  To change the ecc curve and key size, set secpr1_key_size_select variable to the correct key_size in [`app.c`](app.c)
+- The default ECC curve is SECP256R1.
+- The default key size is 256 bits.
+- To change the ECC curve and key size, set the `secpr1_key_size_select` variable to the correct `key_size` in [`app.c`](app.c).
 
-> **Note**: To enable **sideband crypto**, Use **one** of the following methods, depending on your workflow:
+> **Note**: To enable sideband crypto, use one of the following methods, depending on your workflow:
 >
 > **Option 1 — Edit the example's `.slcp` file (the `.slcp` inside the example folder, not the project `.slcp`):**
 >
@@ -78,8 +78,8 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 >
 > **Option 2 — Add the macro using Configurators 2.0:**
 >
-> 1. Create the desired PSA example project and open it in any compatible IDE.
-> 2. In the project explorer, right-click the project and select **Open Configurators 2.0**.
+> 1. Create the desired PSA example project and open it in any compatible integrated development environment (IDE).
+> 2. In **Project Explorer**, right-click the project and select **Open Configurators 2.0**.
 >
 >    ![Right-click menu — Open Configurators 2.0](resources/readme/sideband_open_configurators.png)
 >
@@ -98,13 +98,13 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
 - Build the application.
-- Flash, run and debug the application.
+- Flash, run, and debug the application.
 
-### Expected output
+### Expected Output
 
   ![output](resources/readme/output.png)
 
-Follow the steps as mentioned for the successful execution of the application:
+For related information, see the following application note:
 
 * [AN1311: Integrating Crypto Functionality Using PSA Crypto Compared to Mbed TLS Guide](https://www.silabs.com/documents/public/application-notes/an1311-mbedtls-psa-crypto-porting-guide.pdf)
 
@@ -121,4 +121,4 @@ Follow the steps as mentioned for the successful execution of the application:
 
 ## Report Bugs/Support
 
-For issues and support, use the Silicon Labs Community or your normal support channel.
+For issues and support, use the [Silicon Labs Community](https://www.silabs.com/community) or your normal support channel.

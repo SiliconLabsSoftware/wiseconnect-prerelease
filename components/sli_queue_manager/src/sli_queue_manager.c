@@ -139,6 +139,7 @@ sl_status_t sli_queue_manager_add_to_queue_head(sli_queue_t *handle, void *data)
   return SL_STATUS_OK;
 }
 
+SL_TPUT_CLASSIFIER
 sl_status_t sli_queue_manager_dequeue_node(sli_queue_t *handle, sli_queue_node_t **node)
 {
   sl_status_t status = SL_STATUS_EMPTY;
@@ -175,6 +176,7 @@ sl_status_t sli_queue_manager_dequeue_node(sli_queue_t *handle, sli_queue_node_t
   return status;
 }
 
+SL_TPUT_CLASSIFIER
 sl_status_t sli_queue_manager_dequeue(sli_queue_t *handle, void **data)
 {
   sl_status_t status     = SL_STATUS_OK;

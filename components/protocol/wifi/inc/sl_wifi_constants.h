@@ -74,14 +74,14 @@ extern "C" {
  * @details Used only when [sl_wifi_set_raw_data_packet_callback](../wiseconnect-api-reference-guide-wi-fi/wifi-callback-framework#sl-wifi-set-raw-data-packet-callback)
  *          is registered and NAL is also active (dual-stack). Frames are classified as native-only,
  *          host-only, or both using this inclusive lower bound with @ref SL_WIFI_MAX_HOST_STACK_PORT.
- *          Override before including this header, or via compiler -D, if the product uses a different range.
+ *          Override before including this header, or using compiler -D if the product uses a different range.
  *
  *          The default is a small dedicated host-stack range (45000-45099) so stock LwIP
  *          can keep its usual ephemeral/local ports (49152-65535:
  *          TCP_LOCAL_PORT_RANGE_START / UDP_LOCAL_PORT_RANGE_START through 65535).
  *          Host/raw dual-stack apps should bind sockets in this range (or override the macros).
  *          Do not set the host range to overlap LwIP ephemeral ports unless LwIP is also
- *          reconfigured; otherwise unicast replies to LwIP local ports may be delivered
+ *          reconfigured. Otherwise, unicast replies to LwIP local ports may be delivered
  *          only to the raw-data callback and LwIP never receives them.
  */
 #ifndef SL_WIFI_MIN_HOST_STACK_PORT
@@ -420,7 +420,7 @@ typedef enum {
   * @note Only the 2.4 GHz band is currently supported.
   */
 typedef enum {
-  SL_WIFI_AUTO_BAND   = 0, ///< Wi-Fi Band Auto (currently defaults to 2.4 GHz)
+  SL_WIFI_AUTO_BAND   = 0, ///< Wi-Fi Band Auto (default 2.4 GHz)
   SL_WIFI_BAND_900MHZ = 1, ///< Wi-Fi Band 900 MHz (not currently supported)
   SL_WIFI_BAND_2_4GHZ = 2, ///< Wi-Fi Band 2.4 GHz
   SL_WIFI_BAND_5GHZ   = 3, ///< Wi-Fi Band 5 GHz (Supported in Series-3)
@@ -543,7 +543,7 @@ typedef enum {
     SL_WIFI_SCAN_RESULT_EVENTS, ///< Event for Wi-Fi scan result. Data would be type of @ref sl_wifi_scan_result_t
   SL_WIFI_JOIN_EVENT = SL_WIFI_JOIN_EVENTS, ///< Event for Wi-Fi join status. Data would be of type string
   SL_WIFI_RX_PACKET_EVENT =
-    SL_WIFI_RX_PACKET_EVENTS, ///< Event for Wi-Fi received raw data packet. Data would be the raw Ethernet frame payload. This API is only supported on SiWx3xx devices.
+    SL_WIFI_RX_PACKET_EVENTS, ///< Event for Wi-Fi received raw data packet. Data is the raw Ethernet frame payload. This API is only supported on SiWx3xx devices.
   SL_WIFI_COMMAND_RESPONSE_EVENT =
     SL_WIFI_COMMAND_RESPONSE_EVENTS, ///< Event for Wi-Fi command response. This feature is not supported in current release
   SL_WIFI_STATS_RESPONSE_EVENT =

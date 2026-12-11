@@ -118,7 +118,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 - `I2C_BUFFER_SIZE`: Defines the number of bytes to send and receive between Leader and Follower. Its value should be less than the maximum buffer size macro value.
 
   ```c
-    #define I2C_BUFFER_SIZE             // To change the number of bytes to send and receive.Its value should be less than maximum buffer size macro value.
+    #define I2C_BUFFER_SIZE             // To change the number of bytes to send and receive. Its value should be less than maximum buffer size macro value.
   ```
 
 - `MAX_BUFFER_SIZE_BLOCKING`: Defines the maximum buffer size allowed for RX and TX lengths when transferring without DMA. By default, it is set to 80000.

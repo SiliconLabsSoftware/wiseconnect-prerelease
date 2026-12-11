@@ -37,7 +37,7 @@
 #include "sl_wifi_types.h"
 
 // cmsis_compiler.h provides __PACKED_STRUCT on MCU/NWP targets. It is not on the
-// include path for host builds (e.g. unit tests), so include it only when
+// include path for host builds (for example, unit tests), so include it only when
 // available and fall back to a portable packed-struct definition otherwise.
 #if defined(__has_include)
 #if __has_include("cmsis_compiler.h")

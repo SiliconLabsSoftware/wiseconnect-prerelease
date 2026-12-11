@@ -3,7 +3,7 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - Host Unified FreeRTOS (SPI)
 category: Example|BLE
-description: 'Demonstrates a unified component framework with modular GAP, GATT Server/Client, SMP, and Legacy Advertising with BLE co-existence, using SiWx91x Bluetooth LE with an external host connected over SPI.
+description: 'Demonstrates a unified framework with modular GAP, GATT Server/Client, SMP, Legacy Advertising, Scanning, with BLE co-existence, using SiWx91x Bluetooth LE with an external host over SPI.
 
   '
 filter:

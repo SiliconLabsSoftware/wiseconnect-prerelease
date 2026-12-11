@@ -39,7 +39,7 @@ This application also provides a configuration option to establish SDIO communic
 - This example uses the SDIO Secondary device role on the SiWx91x SoC with the WiSeConnect driver and CMSIS-RTOS2.
 - A dedicated FreeRTOS task runs the SDIO state machine, handles DMA-backed send and receive, and prints periodic throughput on the console.
 - Callback registration, transfer APIs, and task lifecycle are described under [About Example Code](#about-example-code).
-- When `SL_SIWX91X_RASPBERRY_PI_HANDSHAKE_ENABLE` is set to `1`, the example runs a GPIO handshake with the Raspberry Pi before starting SDIO data transfer. The default value is `0` so generic SDIO hosts (DATA/CLK/CMD only) skip the handshake. Enabling the flag also requires installing the GPIO component (`sl_gpio`).
+- When `SL_SIWX91X_RASPBERRY_PI_HANDSHAKE_ENABLE` is set to `1`, the example runs a GPIO handshake with the Raspberry Pi before starting SDIO data transfer. The default value is `0` so generic SDIO hosts (DATA/CLK/CMD only) skip the handshake. The GPIO component (`sl_gpio`) installation is required to enable the flag.
 
 ## About Example Code
 
@@ -79,12 +79,12 @@ Handshake sequence:
 1. Initialize GPIO and configure:
    - **UULP_VBAT_GPIO_0** as output (`device_ready`)
    - **UULP_VBAT_GPIO_2** as input (`host_ack`)
-2. Optionally set selected unused ULP pins to input mode via `set_soc_gpio_input_mode()` (VCOM UART pins ULP_GPIO_9 / ULP_GPIO_11 are left unchanged so console logging continues to work).
+2. Optionally, set selected unused ULP pins to input mode using `set_soc_gpio_input_mode()` (VCOM UART pins ULP_GPIO_9 / ULP_GPIO_11 are left unchanged so console logging continues to work).
 3. Drive `device_ready` low, wait 1 second (`SLI_DEVICE_READY_HOLD_MS`), then drive it high to signal that the SiWx917 is ready.
 4. Poll `host_ack` until it remains high across two samples 500 ms apart (`SLI_HANDSHAKE_DEBOUNCE_MS`), indicating Raspberry Pi acknowledgment, or until 30 s (`SLI_HANDSHAKE_TIMEOUT_MS`). On timeout, `device_ready` is driven low before the task exits.
 5. On success, print `handshake completed successfully` and continue into the SDIO transfer loop.
 
-> **Note:** The Raspberry Pi should drive host-ack low first, wait for device-ready high (stable > 500 ms), then drive host-ack high. On BRD4338A + WPK (BRD4002A), UULP_VBAT_GPIO_0 is shared with `DISP_ENABLE` (breakout **P14**), and UULP_VBAT_GPIO_2 is shared with **BTN0** (breakout **F12**). Avoid pressing BTN0 during handshake if that net is used for host acknowledge.
+> **Note:** The Raspberry Pi should drive host-ack low first, wait for device-ready high (stable > 500 ms), then drive host-ack high. On BRD4338A + WPK (BRD4002A), UULP_VBAT_GPIO_0 is shared with `DISP_ENABLE` (breakout **P14**), and UULP_VBAT_GPIO_2 is shared with **BTN0** (breakout **F12**). Do not press **BTN0** during handshake if the network is used for host acknowledge.
 
 ## Prerequisites/Setup Requirements
 
@@ -188,7 +188,7 @@ NOTE: Connect secondary DATA*, CLK, and CMD pins to the corresponding master pin
 
 ## Test the Application
 
-1. Connect secondary DATA*, CLK, and CMD pins to master DATA*, CLK, and CMD pins properly. Connect GND.
+1. Connect secondary DATA*, CLK, and CMD pins to master DATA*, CLK, and CMD pins properly, and them connect GND.
 2. If using Raspberry Pi mode (`SL_SIWX91X_RASPBERRY_PI_HANDSHAKE_ENABLE` set to `1`):
    - Connect SiWx917 **P14** (device ready) to the Raspberry Pi GPIO used for ready detect.
    - Connect SiWx917 **F12** (host ack) to the Raspberry Pi GPIO used for acknowledge.
@@ -206,7 +206,7 @@ NOTE:
 
 ### Expected Output
 
-After successful program execution, the prints in serial console look as shown below.
+After successful program execution, the prints in serial console display the following:
 
 With Raspberry Pi handshake enabled, expect messages such as:
 

@@ -45,7 +45,7 @@
 /**
   * @brief SHA3 modes supported by the SI91X device (algorithm_sub_type for SHA3).
   *
-  * Values align with the SHA API mapping for digest width: 224, 256, 384, and 512-bit.
+  * Values align with the SHA API mapping for digest widths of 224, 256, 384, and 512 bits.
   */
 typedef enum {
   SL_SI91X_SHA3_512 = 9,  ///< SHA3-512
@@ -77,13 +77,13 @@ typedef enum {
 /***************************************************************************/
 /**
   * @brief
-  *   To provide the SHA3 (Keccak) output for the given configuration. This is a blocking API.
+  *   Compute the SHA3 (Keccak) digest for the given configuration. This is a blocking API.
   * @param[in] sha3_mode
   *   SHA3 mode. One of:
   *   ::SL_SI91X_SHA3_224, ::SL_SI91X_SHA3_256, ::SL_SI91X_SHA3_384, ::SL_SI91X_SHA3_512.
   * @param[in]  msg
   *   Pointer to the (already-padded) message. SHA3 multi-rate padding (pad10*1
-  *   with the 0x06 domain separator) is NOT applied by the firmware and must be
+  *   with the 0x06 domain separator) is not applied by the firmware and must be
   *   performed by the caller.
   * @param[in]  msg_length
   *   Total message length in bytes.
@@ -112,7 +112,7 @@ sl_status_t sl_si91x_sha3(uint8_t sha3_mode, const uint8_t *msg, uint16_t msg_le
   * @param[in]  msg_length
   *   Chunk length in bytes.
   * @param[in]  hash_flags
-  *   Hash chunk flags (e.g. FIRST_CHUNK, MIDDLE_CHUNK, LAST_CHUNK).
+  *   Hash chunk flags (for example, FIRST_CHUNK, MIDDLE_CHUNK, LAST_CHUNK).
   * @param[out] digest
   *   Buffer to store the output digest. May be NULL for FIRST_CHUNK/MIDDLE_CHUNK
   *   only; required for LAST_CHUNK.

@@ -3,7 +3,7 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - SoC Test Modes FreeRTOS (PSRAM)
 category: Example|BLE
-description: 'Demonstrates how to use test modes for testing GAP peripherals using SiWx91x Bluetooth LE with PSRAM.
+description: 'Demonstrates how to use test modes for TX/RX testing using SiWx91x Bluetooth LE with PSRAM.
 
   '
 filter:

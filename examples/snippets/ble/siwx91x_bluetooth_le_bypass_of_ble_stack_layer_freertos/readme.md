@@ -1,4 +1,4 @@
-# Ble - BT_STACK_BYPASS
+# SiWx91x Bluetooth LE - Bypass of BLE Stack Layer FreeRTOS
 
 ## High-Level Overview
 
@@ -6,7 +6,7 @@ This application demonstrates how to send raw HCI commands to the SiWx91x module
 
 ## Table of Contents
 
-- [Ble - BT\_STACK\_BYPASS](#ble---bt_stack_bypass)
+- [SiWx91x Bluetooth LE - Bypass of BLE Stack Layer FreeRTOS](#siwx91x-bluetooth-le---bypass-of-ble-stack-layer-freertos)
   - [High-Level Overview](#high-level-overview)
   - [Table of Contents](#table-of-contents)
   - [Purpose / Scope](#purpose--scope)
@@ -94,13 +94,13 @@ Before running the application, ensure that you have the following.
 | SoC  | Application runs on SiWx91x.                                                          | `siwx91x_bluetooth_le_soc_bypass_of_ble_stack_layer_freertos.slcp`             |
 | NCP  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**. | `siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi.slcp`     |
 
-> **Note:** The BT Stack Bypass example is provided only in **SoC** and **NCP** mode. PSRAM variants are not shipped for this example.
+> **Note:** The `siwx91x_bluetooth_le_*bypass_of_ble_stack_layer_freertos*` example is provided only in **SoC** and **NCP** mode. PSRAM variants are not shipped for this example.
 
-To create a project, select the appropriate example (`bt_stack_bypass` for SoC or `bt_stack_bypass_spi_ncp` for NCP) from the **Examples and Demos** section in Simplicity Studio. For NCP mode setup, refer to [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode-with-efr32).
+To create a project, select the appropriate example (`siwx91x_bluetooth_le_soc_bypass_of_ble_stack_layer_freertos` for SoC or `siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi` for NCP) from the **Examples and Demos** section in Simplicity Studio. For NCP mode setup, refer to [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode-with-efr32).
 
 ### Setup Diagram
 
-![Figure: Setup Diagram SoC Mode for BT_STACK_BYPASS Example](resources/readme/blenewappsoc.png)
+![Figure: Setup Diagram SoC Mode for Bypass of BLE Stack Layer Example](resources/readme/blenewappsoc.png)
 
 ## Steps to Run Demo
 
@@ -113,7 +113,7 @@ To create a project, select the appropriate example (`bt_stack_bypass` for SoC o
   - [Connect your device to the computer](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-developing-for-silabs-hosts/using-the-simplicity-studio-ide#connect-siwx91x-to-computer).
   - [Upgrade your connectivity firmware](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-developing-for-silabs-hosts/using-the-simplicity-studio-ide#update-siwx91x-connectivity-firmware).
     > **Note:** Ensure the SiWx91x module is loaded with the latest connectivity firmware as described in [SiWx91x Firmware Update].
-  - [Create a Studio project](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-developing-for-silabs-hosts/using-the-simplicity-studio-ide#create-a-project). Choose **BLE - BT_STACK_BYPASS** or **BLE - BT_STACK_BYPASS (NCP)** as appropriate for your board.
+  - [Create a Studio project](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-developing-for-silabs-hosts/using-the-simplicity-studio-ide#create-a-project). Choose **SiWx91x Bluetooth LE - SoC Bypass of BLE Stack Layer FreeRTOS** or **SiWx91x Bluetooth LE - Host Bypass of BLE Stack Layer FreeRTOS (SPI)** as appropriate for your board.
 - For details on the project folder structure, see the [WiSeConnect Examples](https://docs.silabs.com/wiseconnect/latest/wiseconnect-examples/#example-folder-structure) page.
 
 ### Configuration and Setup
@@ -122,7 +122,7 @@ To create a project, select the appropriate example (`bt_stack_bypass` for SoC o
 
 Use **NCP host** mode when the application runs on an **EFR32 host MCU** connected to a Si91x NCP module over the **SPI Bus** (same arrangement as `wireless_test_ncp`).
 
-1. In Simplicity Studio, create and generate a project using the example **`bt_stack_bypass_spi_ncp`** with your target EFR32 board. This configuration aligns with the **`wireless_test_ncp`** component set for the SPI interface and excludes the console CLI source files.
+1. In Simplicity Studio, create and generate a project using the example **`siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi`** with your target EFR32 board. This configuration aligns with the **`wireless_test_ncp`** component set for the SPI interface and excludes the console CLI source files.
 2. Do not define `SLI_SI91X_MCU_INTERFACE` for the NCP host build. In this configuration (`app.c`), HCI communication uses the `sl_iostream` interface. Configure the stdio retarget to use the EUSART VCOM interface, similar to the `wireless_test_ncp` example project.
 3. HCI reset handling on NCP calls **`sl_wifi_deinit()`** and **`NVIC_SystemReset()`** instead of the SoC **`sl_si91x_soc_nvic_reset()`**.
 4. **`ble_config.h`** already selects NCP-appropriate BLE limits.
@@ -317,7 +317,7 @@ The table below applies only to SoC mode, when you connect an external USB-to-UA
 
 ## Troubleshooting
 
-If you encounter issues while running the BT Stack Bypass example, check the following:
+If you encounter issues while running the `siwx91x_bluetooth_le_*bypass_of_ble_stack_layer_freertos*` example, check the following:
 
 - Ensure USART0 DMA channels (`RTE_USART0_CHNL_UDMA_TX_EN`, `RTE_USART0_CHNL_UDMA_RX_EN`) are enabled in `USART.c`.
 - Verify the USB-to-UART cable wiring matches the pin configuration (Tx on P35, Rx on P33).

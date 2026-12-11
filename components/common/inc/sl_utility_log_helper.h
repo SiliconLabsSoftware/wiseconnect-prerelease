@@ -21,8 +21,17 @@
  * @def SL_LOG_COMPONENT_UTILITY_COMPILE_LEVEL
  * @brief Compile-time log filter level for the WiSeConnect Utility component.
  *
- * @details Messages below this threshold are stripped at compile time.
- *          Defaults to @c SL_LOG_CONFIG_LEVEL_COMPILE_TIME.
+ * @details
+ * Controls which Utility-component log messages are compiled into the binary.
+ * Messages with a severity below this threshold are removed at compile time and
+ * have no code-size or runtime cost. Messages at or above this threshold remain
+ * in the build and are still subject to the runtime Utility component log level
+ * (@c sl_log_utility_component_level).
+ *
+ * Defaults to @c SL_LOG_CONFIG_LEVEL_COMPILE_TIME (the global SDK compile-time
+ * log level). Override this macro in project configuration before including
+ * this header if Utility logs need a different compile-time filter than the
+ * rest of the SDK.
  */
 #ifndef SL_LOG_COMPONENT_UTILITY_COMPILE_LEVEL
 #define SL_LOG_COMPONENT_UTILITY_COMPILE_LEVEL SL_LOG_CONFIG_LEVEL_COMPILE_TIME

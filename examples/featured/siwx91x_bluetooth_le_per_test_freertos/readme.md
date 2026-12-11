@@ -13,7 +13,7 @@ SiWx91x BLE PER example: configure parameters to transmit or receive BLE PER pac
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
     - [Hardware Requirements](#hardware-requirements)
     - [Software Requirements](#software-requirements)
-    - [NCP mode: host application and project files](#ncp-mode-host-application-and-project-files)
+    - [NCP Mode: Host Application and Project Files](#ncp-mode-host-application-and-project-files)
     - [Setup Diagram](#setup-diagram)
   - [Steps to Run Demo](#steps-to-run-demo)
     - [Getting Started](#getting-started)
@@ -84,16 +84,16 @@ Before running the application, the user will need the following things to setup
 - [Keil IDE](https://www.keil.com/) (to be used with STM32F411RE MCU)
 - Serial Terminal - [Docklight](https://docklight.de/)/[Tera Term](https://ttssh2.osdn.jp/index.html.en) (to be used with Keil IDE)
 
-### NCP mode: host application and project files
+### NCP Mode: Host Application and Project Files
 
-| Mode       | Host / target                                                                           | Project file (this example folder) |
-|------------|-----------------------------------------------------------------------------------------|------------------------------------|
-| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_per_test_freertos.slcp`                 |
-| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_per_test_freertos_psram.slcp`               |
-| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_per_test_freertos_spi.slcp`                 |
-| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_per_test_freertos_uart.slcp`            |
+| Mode       | Host / target                                                                           | Project file (this example folder)                      |
+|------------|-----------------------------------------------------------------------------------------|---------------------------------------------------------|
+| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_per_test_freertos.slcp`       |
+| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_per_test_freertos_psram.slcp` |
+| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_per_test_freertos_spi.slcp`  |
+| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_per_test_freertos_uart.slcp` |
 
-Open the `.slcp` for your kit from `examples/featured/siwx91x_bluetooth_le_per_test_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
+Open the `.slcp` file for your kit from `examples/featured/siwx91x_bluetooth_le_per_test_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
 
 ### Setup Diagram
 
@@ -125,7 +125,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
    	- After connecting all the boards, the setup should look like the image shown below:
     ![Figure: Setup](resources/readme/stm32_setup.png)
    	- Connect the setup to the computer.
-  	- **Note:** To compile Keil examples, download the Gecko SDK and place WiSeConnect under its `extension` folder as `gecko-sdk/extension/wiseconnect` (directory junction/symlink is fine). Open the `.uvprojx` from that path only.
+  	- **Note**: To compile the Keil examples, download the Gecko SDK and place WiSeConnect in its `extension` folder as `gecko-sdk/extension/wiseconnect`. A directory junction or symbolic link also works. Open the `.uvprojx` file from that path only.
   	- Open the BLE PER µVision project - **siwx91x_bluetooth_le_per_test_freertos.uvprojx** by navigating to **Gecko SDK → extension → wiseconnect → examples → featured → siwx91x_bluetooth_le_per_test_freertos → keil_project**.
 
 ### Configuration and Setup

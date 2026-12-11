@@ -33,7 +33,7 @@ Firmware requirements:
 |----------|----------|--------|
 | `--app-out` | Yes, for host logs | Host / M4 application ELF (`.out` / `.axf`) built with compact logging. Contains `.log_fmt` for core 0. Also used for RTT control-block lookup and `%s` string resolution. **Aliases:** `--m4-out`, `--out`, `--axf` (matches the platform decoder). |
 | `--nwp-out` | Yes, for NWP logs | NWP ELF with `.log_fmt` (for example `nwp_logging_fw.out`) for core 1 Wi-Fi / BLE logs. Alias: `--noload`. Legacy alias: `--ta-out`. |
-| `--descriptor` | No | Legacy SystemView manifest (`SYSVIEW_CaptiveCore.txt`) for older NWP images that still send numeric event IDs. Not needed when the NWP image uses address-based logging and `--nwp-out` is given. |
+| `--descriptor` | No | Legacy SystemView manifest (`SYSVIEW_CaptiveCore.txt`) for older NWP images that still send numeric event IDs. Not needed when the NWP image uses address-based logging and `--nwp-out` is given. **Older NWP image** means WiseConnect **4.1.2** and earlier, which used `SYSVIEW_CaptiveCore.txt`. In WiseConnect **4.2.0**, we moved to the new NWP firmware `nwp_logging_fw.out`. |
 
 ## Optional arguments (common)
 
@@ -46,7 +46,7 @@ Firmware requirements:
 | `--source` | `uart` | `uart` or `rtt`. |
 | `--component` | All | Print only these NWP (core 1) components. Host / M4 (core 0) lines are always shown. Repeat the flag or pass a comma-separated list, e.g. `--component WLAN_LMAC,WLAN_UMAC`. See [Secondary core component filtering](#secondary-core-component-filtering-decoder). |
 | `--min-level` | None | Hide lines below this severity for **both** cores: `DEBUG`, `INFO`, `WARN`, or `ERROR`. `TRACE` is treated as `DEBUG`. `CRASH` and buffer `OVERFLOW` lines are always shown. |
-| `--component-level` | None | Per-component minimum level for **NWP (core 1)** lines only, e.g. `--component-level WLAN_LMAC=WARN,BT_BLE_CTRL=INFO`. Repeat the flag or use comma-separated `COMP=LEVEL` pairs.  if the decoder cannot map that line to a component name, there is no COMP to match against COMP=LEVEL, so --component-level does not filter it and the line is still printed. |
+| `--component-level` | None | Per-component minimum level for **NWP (core 1)** lines only, e.g. `--component-level WLAN_LMAC=WARN,BT_BLE_CTRL=INFO`. Repeat the flag or use comma-separated `COMP=LEVEL` pairs. If the decoder cannot map that line to a component name, there is no COMP to match against COMP=LEVEL, so --component-level does not filter it and the line is still printed. |
 | `--event-width` | `56` | Width of the EVENT column. Longer names are clipped with `...`; the full text stays in MESSAGE. |
 | `--log-file` | None | Also write decoded output to this file (plain text; add `--log-file-color` to keep colors). |
 | `--list-formats` | | Dump `.log_fmt` addresses and strings from `--app-out` / `--nwp-out`, then exit. No UART / RTT connection. |

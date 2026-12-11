@@ -18,6 +18,7 @@ Demonstrates how to build an MQTT client and connect to an MQTT broker using Wi-
   - [Setup from Empty Project](#setup-from-empty-project)
   - [Application Build Environment](#application-build-environment)
   - [Test the Application](#test-the-application)
+    - [Running with a single PC](#running-with-a-single-pc)
     - [Procedure for executing the application when enabled with SSL](#procedure-for-executing-the-application-when-enabled-with-ssl)
   - [Additional Information](#additional-information)
     - [Steps to set up MQTT server](#steps-to-set-up-mqtt-server)
@@ -41,7 +42,7 @@ The SDK supports receiving large incoming MQTT payloads through fragmentation an
 - SDK default for `SL_MQTT_CLIENT_MAX_RX_PAYLOAD_SIZE` is **8192 bytes**. Set to `0` to disable large payload reassembly.
 - This example overrides the value to **5120 bytes (5 KB)** in the project `.slcp` files to demonstrate large payload reception while conserving memory.
 
-> **Note:** The configured value must cover the complete reassembled incoming payload. Exceeding it reports `SL_MQTT_CLIENT_RECEIVE_PAYLOAD_TOO_LARGE`.
+> **Note:** Set `SL_MQTT_CLIENT_MAX_RX_PAYLOAD_SIZE` to at least the largest complete MQTT publish payload you expect to receive after reassembly. If an incoming reassembled payload is larger than this limit, the SDK reports `SL_MQTT_CLIENT_RECEIVE_PAYLOAD_TOO_LARGE`.
 
 ```c
 // Optional project customization example (not the SDK default or this example's .slcp override)
@@ -122,9 +123,10 @@ For host-side validation errors with no firmware status, `status_code` is typica
 
 - [Simplicity Studio IDE](https://www.silabs.com/developers/simplicity-studio)
 - [Eclipse Mosquitto](https://mosquitto.org/download/) (MQTT broker)
-- [Mosquitto documentation](https://mosquitto.org/documentation/) (configuration and TLS)
 - [MQTT Explorer](http://mqtt-explorer.com/)
 - [Keil IDE](https://www.keil.com/) (to be used with STM32F411RE MCU)
+
+> **Note:** For Mosquitto broker configuration and TLS setup details, see the [Mosquitto documentation](https://mosquitto.org/documentation/).
 
 ### Project Files
 
@@ -263,7 +265,7 @@ In the Project explorer pane, expand the **config** folder and open the ``sl_net
    #define MQTT_BROKER_IP                         "192.168.0.128"
    ```
 
-  - CLIENT_PORT refers to the MQTT client's local/source port (not the remote broker port).
+  - CLIENT_PORT refers to the MQTT client's local/source port (not the remote broker port). This example uses `1` as a fixed non-zero local port so the client always binds an explicit source port (instead of leaving port selection unspecified).
 
    ```c
    #define CLIENT_PORT                                1
@@ -353,13 +355,13 @@ In the Project explorer pane, expand the **config** folder and open the ``sl_net
    #define ENCRYPT_CONNECTION  0
    ```
 
-  - CERTIFICATE_INDEX Certificate index used when TLS is enabled (source selects certificate index 1 with TLS 1.2 by default).
+  - CERTIFICATE_INDEX used when TLS is enabled (source selects certificate index 1 with TLS 1.2 by default).
 
    ```c
    #define CERTIFICATE_INDEX      1
    ```
 
-  - KEEP_ALIVE_INTERVAL client keep alive period in seconds.
+  - KEEP_ALIVE_INTERVAL client keep alive period in seconds. This example uses `2000` seconds so the broker does not drop the connection while the demo waits for an MQTT Explorer publish; reduce this for production clients that expect faster dead-peer detection.
 
    ```c
    #define KEEP_ALIVE_INTERVAL                       2000
@@ -414,9 +416,18 @@ Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wise
 
 Follow the steps below for successful execution of the application:
 
-- Configure and start the Mosquitto broker on Windows PC1 as described in [Steps to set up MQTT server](#steps-to-set-up-mqtt-server). Set `MQTT_BROKER_IP` in `app.c` to PC1’s IPv4 address (example: `192.168.0.128`), keep `MQTT_BROKER_PORT` as `8886`, and keep `ENCRYPT_CONNECTION` as `0` for plain MQTT.
+- Configure and start the Mosquitto broker on Windows PC1 as described in [Steps to set up MQTT server](#steps-to-set-up-mqtt-server). Set `MQTT_BROKER_IP` in `app.c` to the Windows PC1 IPv4 address (example: `192.168.0.128`), keep `MQTT_BROKER_PORT` as `8886`, and keep `ENCRYPT_CONNECTION` as `0` for plain MQTT. Windows PC1 may reach the access point over LAN (Ethernet) or wireless; both are fine as long as the SiWx91x and PC1 are on the same IP network and can reach each other.
 
-- Open MQTT Explorer on Windows PC2, delete existing connections if any, add topic `WISECONNECT_SDK_TOPIC` (and optionally `THERMOSTAT-DATA`), then connect to HOST = PC1 IPv4 and PORT = `8886` (TLS disabled for the plain path).
+- Open MQTT Explorer on Windows PC2, delete existing connections if any, add topic `WISECONNECT_SDK_TOPIC` (and optionally `THERMOSTAT-DATA`), then set **HOST** to the Windows PC1 IPv4 address and **PORT** to `8886` (TLS disabled for the plain path).
+
+#### Running with a single PC
+
+If you do not have a second PC, run the Mosquitto broker and MQTT Explorer on the same Windows PC:
+
+1. Start Mosquitto on that PC as in [Steps to set up MQTT server](#steps-to-set-up-mqtt-server).
+2. Set `MQTT_BROKER_IP` in `app.c` to that PC’s IPv4 address on the Wi-Fi/LAN interface used with the access point (not `127.0.0.1`, because the SiWx91x must reach the broker over the network).
+3. In MQTT Explorer on the same PC, set **HOST** to the same IPv4 address (or `localhost` / `127.0.0.1` only for the Explorer-to-broker path on that PC) and **PORT** to `8886`.
+4. Continue with the subscribe/publish steps below.
 
 - Once the SiWx91x gets connected to the MQTT broker, it will subscribe to the topic **TOPIC_TO_BE_SUBSCRIBED** (**THERMOSTAT-DATA**). You can see the client connected and subscription success information in the MQTT broker.
 
@@ -443,7 +454,7 @@ Follow the steps below for successful execution of the application:
 
 ### Procedure for executing the application when enabled with SSL
 
-1. Install MQTT broker in Windows PC1 which is connected to the access point through LAN.
+1. Install MQTT broker in Windows PC1. Connect Windows PC1 to the access point over LAN (Ethernet) or wireless; either link type is fine.
 
 2. Set `ENCRYPT_CONNECTION` to `1` and `MQTT_BROKER_PORT` to `8883` in `app.c`. When encryption is enabled, the source selects **TLS 1.2**, certificate index 1, and SNI:
 
@@ -461,7 +472,10 @@ Follow the steps below for successful execution of the application:
 
    For TLS 1.3, replace `SL_MQTT_TLS_TLSV_1_2` with `SL_MQTT_TLS_TLSV_1_3`. If `ssl_ext_ciphers_bitmap` is `0`, the firmware default TLS 1.3 cipher suites are used.
 
-3. Replace `cacert.pem.h` with the CA that signed the broker server certificate. Set `MQTT_BROKER_HOST` to a hostname present in the broker server certificate (used for SNI).
+3. Replace the CA certificate used by the example with the CA that signed the broker server certificate:
+   - **Copy from:** your Mosquitto CA file (for example `C:/Program Files/mosquitto/certs/ca.crt`, or the `cafile` path in `mosquitto.conf`).
+   - **Paste/convert into:** the `cacert.pem.h` header included by `app.c` (PEM text must be converted to the C byte-array format expected by that header).
+   - Set `MQTT_BROKER_HOST` to a hostname present in the broker server certificate (used for SNI).
 
 4. Update **mosquitto.conf** with a TLS listener on port **8883** and the correct certificate paths. Example:
 
@@ -486,10 +500,10 @@ Follow the steps below for successful execution of the application:
 
 6. If you see any error - Unsupported tls_version **tlsv1**, comment the **tls_version tlsv1** line in **mosquitto.conf**.
 
-7. In MQTT Explorer, connect to HOST = PC1 IPv4 and PORT = `8883` with TLS enabled, and trust the same CA if required.
+7. In MQTT Explorer, set **HOST** to the Windows PC1 IPv4 address and **PORT** to `8883` with TLS enabled, and trust the same CA if required.
 
 >**Note:**
-> The embedded MQTT client (`sl_mqtt_client`) supports **only one active client connection at a time** (with or without SSL). The SDK keeps a single global client handle; initialize a new client only after the previous one is disconnected and deinitialized. Concurrent MQTT client sessions are not supported.
+> The embedded MQTT client (`sl_mqtt_client`) supports **only one active client connection at a time** (with or without SSL). Concurrent MQTT client sessions are not supported.
 
 > Recent Mosquitto builds listen on localhost only unless a remote listener is configured. Because SiWx917 connects from another device, adding a `listener` is **required**, not optional. For plain MQTT on port 8886:
 

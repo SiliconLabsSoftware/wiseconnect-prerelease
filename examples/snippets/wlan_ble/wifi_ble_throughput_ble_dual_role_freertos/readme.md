@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to measure Wi-Fi and Bluetooth LE throughput alone or in combination using Wi-Fi and Bluetooth LE.
+Demonstrates how to measure Wi-Fi and Bluetooth LE throughput independently or concurrently using Wi-Fi and Bluetooth LE.
 
 ## Table of Contents
 

@@ -19,7 +19,7 @@ This application is based on the Enterprise Client example. It uses Wi-Fi `sl_ne
 Demonstrate the Phase-1 EC identity APIs:
 
 1. `sl_net_generate_and_set_credential(SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID_KEY(key_id), SL_NET_GENERATE_EC_PRIVATE_KEY, ...)` generates a P-256 key in the NWP and returns the SubjectPublicKeyInfo (SPKI). The private key never leaves the device.
-2. Platform `sl_si91x_csr_sign()` signs a host-built CertificationRequestInfo (CSR TBS / CRI) with ECDSA-SHA256 via the crypto command path.
+2. Platform `sl_si91x_csr_sign()` signs a host-built CertificationRequestInfo (CSR TBS / CRI) with ECDSA-SHA256 through the crypto command path.
 3. `sl_net_set_credential` with legacy `SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID` (= 5) and `SL_NET_SIGNING_CERTIFICATE` loads the enterprise CA.
 4. `sl_net_set_credential(SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID, SL_NET_PUBLIC_KEY, ...)` installs the CA-signed client certificate into the public-key slot for the on-device identity.
 5. Optional: `sl_net_delete_credential(..., SL_NET_DELETE_EC_PRIVATE_KEY)` then regenerate if the slot is already in use (`SL_STATUS_EC_KEY_ALREADY_EXISTS` / `SL_STATUS_EC_IDENTITY_IN_USE`).

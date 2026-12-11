@@ -56,7 +56,6 @@ This application showcases a multithreaded program that simultaneously manages W
 |---|---|
 | Wi-Fi - Host Concurrent Firmware Update From Host Uart FreeRTOS (FG25) | `wifi_host_concurrent_firmware_update_from_host_uart_freertos_fg25.slcp` |
 
-
 ### Setup Diagram
 
 ![Figure: Setup Diagram for Firmware Update Example](resources/readme/setup_ncp.png)
@@ -83,7 +82,7 @@ webpage in order to configure the SiWx91x in both Wi-Fi Station mode (STA instan
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) for getting started information.
 
 - After importing the project: 
-  - Open the 'wifi_host_concurrent_firmware_update_from_host_uart_freertos_fg25.slcp' file.
+  - Open the `wifi_host_concurrent_firmware_update_from_host_uart_freertos_fg25.slcp` file.
   - Navigate to 'Software components' and look for uart as depicted in the following image:
      ![Figure: Log of component setup](resources/readme/software_component_setup.png)
   - Open the exp editor under UARTDRV EUSART by clicking on the setting icon and setting the configuration as shown below:
@@ -196,7 +195,8 @@ Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wise
       - **NCP SPI**: The driver polls for board-ready for up to approximately 40 seconds (timeout returns `SL_STATUS_TIMEOUT`), then for card-ready for approximately 5 seconds (timeout returns `SL_STATUS_CARD_READY_TIMEOUT`).
       - **SoC**: The driver polls for board-ready (no fixed 40-second SPI timeout), then for card-ready for approximately 5 seconds when required (timeout returns `SL_STATUS_CARD_READY_TIMEOUT`).
       - **NCP UART**: The driver does not poll for board-ready. The application should wait approximately 40 seconds before re-initializing (for example, `osDelay(40000)` under `SL_NCP_UART_INTERFACE`). Card-ready wait is approximately 5 seconds (timeout returns `SL_STATUS_CARD_READY_TIMEOUT`).
-      See the [WiSeConnect status codes](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) documentation.
+
+     See the [WiSeConnect status codes](https://docs.silabs.com/wiseconnect/latest/wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) documentation.
          
         ![Figure: Log of firmware transfer](resources/readme/concurrent_firmware_output_1.png) 
         ![Figure: Log of firmware transfer](resources/readme/concurrent_firmware_output_2.png) 
@@ -226,4 +226,4 @@ If you encounter issues while running the Concurrent Firmware Update from Host U
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+Report any issues you find through the [Silicon Labs Community](https://www.silabs.com/community).

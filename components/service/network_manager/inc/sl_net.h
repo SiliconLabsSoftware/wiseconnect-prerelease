@@ -45,14 +45,13 @@ extern "C" {
  * @note To manage the network interface lifecycle correctly, use sl_net_init(), sl_net_up(),
  *       sl_net_down(), and sl_net_deinit() as intended.
  *       Improper sequencing or combining sl_net_* and sl_wifi_* API functions without following
- *       the recommended order may lead to unpredictable or undefined behavior.
+ *       the recommended order might lead to unpredictable or undefined behavior.
  * @note Choosing an initialization model (SiWx91x):
  *       - Prefer the sl_net_* lifecycle for WLAN station/AP applications that use network profiles,
  *         credentials, and IP bring-up (typical Wi-Fi networking examples).
  *       - Prefer sl_wifi_init() (typically with sl_wifi_default_event_handler) for BLE-centric or
- *         WLAN+BLE applications that only need wireless/NWP bring-up and do not use the network
- *         manager lifecycle (typical BLE and many WLAN+BLE examples). Custom event handlers are
- *         allowed when required by the application.
+ *         WLAN+BLE applications that only need wireless/NWP bring-up. Do not use the network
+ *         manager lifecycle (typical BLE and many WLAN+BLE examples). You can use the custom event handlers if required by the application.
  *       - Do not call sl_wifi_init() in the same bring-up path after sl_net_init(); for Wi-Fi
  *         interfaces, sl_net_init() initializes Wi-Fi internally.
  *       - Do not call sl_net_init(), sl_net_up(), sl_net_down(), or sl_net_deinit() after an
@@ -60,7 +59,7 @@ extern "C" {
  *         model for the whole lifecycle; tear down with sl_wifi_deinit() instead.
  *       - Tear down with the matching API only (sl_net_deinit() vs sl_wifi_deinit()).
  *       - WiSeConnect examples under different categories are not interchangeable templates for
- *         initialization; copy the lifecycle model that matches the application type.
+ *         initialization. Copy the lifecycle model that matches the application type.
  * @note Stack overflows may occur if you invoke functions or use your own variables or data structures while handling callbacks.
  *       Please configure the stack size by modifying the pre-processor macro `SL_SI91X_EVENT_HANDLER_STACK_SIZE` as
  *       per your application's requirements. See [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-preprocessor-build-settings/list-of-preprocessor-build-settings)
@@ -397,8 +396,9 @@ sl_status_t sl_net_configure_ip(sl_net_interface_t interface,
  * @return
  *   sl_status_t. See https://docs.silabs.com/gecko-platform/latest/platform-common/status for details.
 @note
- * - This API doesn't support async mode operation, so passing 0 in timeout parameter leads to an error.
- * - If the interface is setup in SL_IP_MANAGEMENT_STATIC_IP mode, this API only returns its mode and doesn't return ip address.
+ * - This API doesn't support async mode operation, so passing 0 in timeout parameter leads to an error on the DHCP query path.
+ * - On the dual-stack network manager path: for static IP and AP interfaces, returns the stored IPv4/IPv6 address
+ *   without waiting on the NWP; for a DHCP client, queries the NWP and waits up to @p timeout.
  ******************************************************************************/
 sl_status_t sl_net_get_ip_address(sl_net_interface_t interface, sl_net_ip_address_t *ip_address, uint32_t timeout);
 

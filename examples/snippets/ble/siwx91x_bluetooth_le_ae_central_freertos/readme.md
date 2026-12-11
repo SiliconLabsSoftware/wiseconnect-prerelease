@@ -119,7 +119,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 The application can be configured to suit your requirements and development environment. Read through the following sections and make any changes needed.
 
-- In the Project explorer pane of the IDE, expand the **ble\_ae\_central** folder and open the **app.c** file. Configure the following parameters based on your requirements.    
+- In the Project Explorer pane of the IDE, expand the project created from your selected `.slcp` (for example, **siwx91x_bluetooth_le_soc_ae_central_freertos**, **siwx91x_bluetooth_le_host_ae_central_freertos_spi**, or **siwx91x_bluetooth_le_host_ae_central_freertos_uart**) and open the **app.c** file. Configure the following parameters based on your requirements.    
    - **Remote device configuration parameters**
    
       - `RSI_BLE_DEV_ADDR_TYPE` refers to the address type of the remote device to connect.

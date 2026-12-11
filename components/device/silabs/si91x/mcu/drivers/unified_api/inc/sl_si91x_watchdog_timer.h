@@ -227,9 +227,9 @@ sl_status_t sl_si91x_watchdog_set_configuration(watchdog_timer_config_t *timer_c
  *          Registering the callback also enables its interrupts. Before registering a new callback, the user must 
  *          unregister any previously registered callback using the \ref sl_si91x_watchdog_unregister_timeout_callback function.
  * 
- * @note With the Crash Capture component and SL_DIAG_PROFILE not Off, the watchdog-warning record is sealed
- *       in the timeout interrupt, so it is captured only after a callback is registered. Register it before
- *       the first watchdog timeout, which the Watchdog Manager does in its init. With one diagnostic slot,
+ * @note With the Crash Capture component and SL_DIAG_PROFILE not set to Off, the watchdog-warning record is sealed
+ *       in the timeout interrupt, so it is captured only after a callback is registered. Register the callback before
+ *       the first watchdog timeout, which the Watchdog Manager does during its initialization. With one diagnostic slot,
  *       \ref sl_si91x_watchdog_restart_timer discards that record after the interrupt, so only an unfed
  *       timeout keeps it. With more than one slot the restart leaves the record in place, because
  *       sl_diag_clear() would also drop the other slot. With the profile Off, the interrupt does not seal
@@ -452,12 +452,12 @@ __STATIC_INLINE void sl_si91x_watchdog_stop_timer(void)
  * 
  * @details This API sets the restart bit of the Watchdog Timer when it is already enabled.
  *          It should be used for an already started WDT timer, not for starting a stopped timer.
- *          With Crash Capture installed, SL_DIAG_PROFILE not Off, and one diagnostic slot,
+ *          With Crash Capture installed, SL_DIAG_PROFILE not set to Off, and one diagnostic slot,
  *          it also clears the watchdog-warning record that the timeout interrupt sealed, when
  *          that record is still the one from this warning. The restart prevents the watchdog
  *          reset, so that record would describe a reset that did not happen. With more than
  *          one slot the warning record is left in place, because sl_diag_clear() would also
- *          drop the other slot. With the profile Off, the restart only kicks the timer.
+ *          drop the other slot. With the profile Off, the function only restarts the timer.
  * 
  * @pre Pre-conditions:
  *      - \ref sl_si91x_watchdog_init_timer 

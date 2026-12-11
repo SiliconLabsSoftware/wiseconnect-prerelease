@@ -51,7 +51,7 @@ extern const sl_wifi_ap_configuration_t default_wifi_ap_configuration;
  *  @note When using the Wi-Fi (non–network-manager) model, manage the interface lifecycle with
  *        sl_wifi_init(), sl_wifi_connect(), sl_wifi_disconnect(), and sl_wifi_deinit() as intended.
  *        Improper sequencing or combining sl_wifi_* and sl_net_* API functions without following
- *        the recommended order may lead to unpredictable or undefined behavior.
+ *        the recommended order might lead to unpredictable or undefined behavior.
  *  @note Choosing an initialization model (SiWx91x):
  *        - Prefer sl_wifi_init() (typically with sl_wifi_default_event_handler) for BLE-centric or
  *          WLAN+BLE applications that only need wireless/NWP bring-up and do not use the network
@@ -60,13 +60,13 @@ extern const sl_wifi_ap_configuration_t default_wifi_ap_configuration;
  *        - Prefer the sl_net_* lifecycle (sl_net_init(), sl_net_up(), sl_net_down(), sl_net_deinit())
  *          for WLAN station/AP applications that use network profiles, credentials, and IP bring-up
  *          (typical Wi-Fi networking examples). When using sl_net_init() on a Wi-Fi interface, do not
- *          also call sl_wifi_init() in the same bring-up path.
- *        - Do not call sl_net_init(), sl_net_up(), sl_net_down(), or sl_net_deinit() after an
- *          application-called sl_wifi_init() outside the sl_net_* lifecycle. Pick one initialization
- *          model for the whole lifecycle; tear down with sl_wifi_deinit() instead.
+ *          call sl_wifi_init() in the same bring-up path.
+ *        - Do not call sl_net_init(), sl_net_up(), sl_net_down(), or sl_net_deinit() after your
+ *          application calls sl_wifi_init() outside the sl_net_* lifecycle. Pick one initialization
+ *          model for the whole lifecycle. Tear down with sl_wifi_deinit() instead.
  *        - Tear down with the matching API only (sl_wifi_deinit() vs sl_net_deinit()).
  *        - WiSeConnect examples under different categories are not interchangeable templates for
- *          initialization; copy the lifecycle model that matches the application type.
+ *          initialization. Copy the lifecycle model that matches the application type.
  *
  * \ingroup SL_WIFI_FUNCTIONS
  * @{ */
@@ -88,7 +88,7 @@ extern const sl_wifi_ap_configuration_t default_wifi_ap_configuration;
  * @note 
  *   This function should be called before calling any other sl_wifi functions.
  * @note
- *   In SoC mode, wireless initialization must be completed before using the NVM3 APIs in the common flash, as flash write and erase operations require communication between the NWP & M4.
+ *   In SoC mode, wireless initialization must be completed before using the NVM3 APIs in the common flash, as flash write and erase operations require communication between the NWP and M4.
  ******************************************************************************/
 sl_status_t sl_wifi_init(const sl_wifi_device_configuration_t *configuration,
                          const sl_wifi_device_context_t *device_context,
@@ -929,7 +929,7 @@ sl_status_t sl_wifi_update_su_gain_table(uint8_t band,
 
 /***************************************************************************/ /**
  * @brief
- *   Assign the user configurable worldwide gain table entries to the module from the user.
+ *   Assign the user configurable worldwide gain table entries to the IC from the user.
  * 
  * @details
  *   This function overwrites the default worldwide gain table present in the firmware. Customers can load the worldwide gain table for 2.4 GHz-20 MHz. This is a blocking API.
@@ -978,10 +978,10 @@ sl_status_t sl_wifi_update_su_gain_table(uint8_t band,
  * @note
  * For IC parts,
  *     This function is applicable in Transmit test mode (SL_WIFI_TRANSMIT_TEST_MODE) and end-to-end modes.
- *     Use this function only in devices that have been certified with FCC/CE (ETSI)/MIC (TELEC)/ KC (KCC) certification with your own antenna. Silicon Labs disclaims any liability for non-compliant use of this function that could breach those or any other regulatory certifications.
+ *     Use this function only in devices for which you have completed FCC/CE (ETSI)/MIC (TELEC)/KC (KCC) certification with your own antenna. Silicon Labs does not take any responsibility for non-compliant use of this function that could breach those or any other regulatory certifications.
  *     To update the worldwide transmit power ceiling:
- *       - Load the worldwide gain values at every boot via this function/API- sl_wifi_update_worldwide_gain_table().
- *       - Since the firmware does not retain this information in flash memory, the application must invoke this API at every startup.
+ *       - Load the worldwide gain values at every boot by using this function, sl_wifi_update_worldwide_gain_table().
+ *       - Because the firmware does not retain this information in flash memory, the application must invoke this API at every startup.
  *       - The provided worldwide user gain table is copied into the firmware’s worldwide gain table.
  *       - The device then uses this table as the transmit power ceiling in the Worldwide region, and as the upper bound when that table is compared with the region-based gain table for other regions.
  *       - This API does not replace @ref sl_wifi_update_su_gain_table for region-based certified limits.
@@ -1011,7 +1011,7 @@ sl_status_t sl_wifi_update_su_gain_table(uint8_t band,
  *   |  19   | MCS7       |  38  |
  *
  * For module parts,
- *     This API will return `SL_STATUS_SI91X_FEATURE_NOT_AVAILABLE`.
+ *     This API returns `SL_STATUS_SI91X_FEATURE_NOT_AVAILABLE`.
  *
  ******************************************************************************/
 sl_status_t sl_wifi_update_worldwide_gain_table(uint8_t band,
@@ -1295,7 +1295,7 @@ sl_status_t sl_wifi_wait_for_scan_results(sl_wifi_scan_result_t **scan_result_ar
  * 
  * @note For Wi-Fi / network-manager lifecycle and initialization-model guidance
  *       (sl_wifi_* vs sl_net_*), see @ref WIFI_COMMON_API. Use matching init and
- *       teardown APIs; do not mix models in the same bring-up path.
+ *       teardown APIs. Do not mix models in the same bring-up path.
  *
  * \ingroup SL_WIFI_FUNCTIONS
  * @{ */
@@ -1369,16 +1369,15 @@ sl_status_t sl_wifi_disconnect(sl_wifi_interface_t interface);
  * @param[in] interface
  *   Wi-Fi interface as identified by @ref sl_wifi_interface_t
  * @param[out] rssi
- *   Signal strength (RSSI) in dBm (for example -76).
- *   The NWP reports an unsigned magnitude; this API converts it to a signed dBm value.
+ *   Signal strength (RSSI) in dBm. Negative values indicate weaker signals (for example -76).
+ *   The NWP reports a positive magnitude; this API returns the corresponding negative dBm value.
  * @return
  *   sl_status_t. See https://docs.silabs.com/gecko-platform/latest/platform-common/status for details.
  * @note
- *   The RSSI value is valid only while the Wi-Fi client is connected to an access point.
- *   When the client is disconnected, the NWP reports 0xFF, and the API returns -255.
+ *   The RSSI value is valid only when the Wi-Fi client is connected to an access point. If the Wi-Fi client is disconnected, the NWP reports the value 0xFF and the API returns -255.
  * @note
- *   Unlike @ref sl_wifi_scan_result_t::rssi_val (unsigned magnitude, for example 76 means -76 dBm),
- *   this API returns RSSI in dBm (for example -76).
+ *   Unlike @ref sl_wifi_scan_result_t::rssi_val (positive magnitude where 76 means -76 dBm),
+ *   this API returns a negative dBm value (for example -76).
  * @note
  *   The RSSI value is the average of the last four beacons received by the STA from the connected AP.
  ******************************************************************************/
@@ -1873,7 +1872,7 @@ sl_status_t sl_wifi_configure_multicast_filter(sl_wifi_multicast_filter_info_t *
   *
   * @note For Wi-Fi / network-manager lifecycle and initialization-model guidance
   *       (sl_wifi_* vs sl_net_*), see @ref WIFI_COMMON_API. Use matching init and
-  *       teardown APIs; do not mix models in the same bring-up path.
+  *       teardown APIs. Do not mix models in the same bring-up path.
   *
   * \ingroup SL_WIFI_FUNCTIONS
   * @{ */
@@ -2680,7 +2679,7 @@ sl_status_t sl_wifi_set_join_configuration(sl_wifi_interface_t interface, uint8_
  *   The selected Wi-Fi interface. Refer to [sl_wifi_interface_t](../wiseconnect-api-reference-guide-wi-fi/sl-wifi-constants#sl-wifi-interface-t) for possible values.
  *
  * @param[out] join_feature_bitmap
- *   Pointer to a variable where the current join feature bitmap configuration will be stored. One or more values from @ref WIFI_JOIN_FEATURE_BIT_MAP.
+ *   Pointer to a variable where the current join feature bitmap configuration is stored. One or more values from @ref WIFI_JOIN_FEATURE_BIT_MAP.
  *
  * @return
  *   sl_status_t. See [Status Codes](https://docs.silabs.com/gecko-platform/latest/platform-common/status) and [WiSeConnect Status Codes](../wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) for details.
@@ -2702,7 +2701,7 @@ sl_status_t sl_wifi_get_join_configuration(sl_wifi_interface_t interface, uint8_
  *   The selected Wi-Fi interface. Refer to [sl_wifi_interface_t](../wiseconnect-api-reference-guide-wi-fi/sl-wifi-constants#sl-wifi-interface-t) for possible values.
  *
  * @param[out] rssi_stats
- *   Pointer to a variable of type @ref sl_wifi_rssi_stats_t where the current RSSI statistics will be stored.
+ *   Pointer to a variable of type @ref sl_wifi_rssi_stats_t where the current RSSI statistics are stored.
  *
  * @return
  *   sl_status_t. See [Status Codes](https://docs.silabs.com/gecko-platform/latest/platform-common/status) and [WiSeConnect Status Codes](../wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) for details.
@@ -2727,7 +2726,7 @@ sl_status_t sl_wifi_get_rssi_stats(sl_wifi_interface_t interface, sl_wifi_rssi_s
  *   The selected Wi-Fi interface. Refer to [sl_wifi_interface_t](../wiseconnect-api-reference-guide-wi-fi/sl-wifi-constants#sl-wifi-interface-t) for possible values.
  *
  * @param[out] snr_stats
- *   Pointer to a variable of type @ref sl_wifi_snr_stats_t where the current SNR statistics will be stored.
+ *   Pointer to a variable of type @ref sl_wifi_snr_stats_t where the current SNR statistics are stored.
  *
  * @return
  *   sl_status_t. See [Status Codes](https://docs.silabs.com/gecko-platform/latest/platform-common/status) and [WiSeConnect Status Codes](../wiseconnect-api-reference-guide-err-codes/wiseconnect-status-codes) for details.
@@ -2881,10 +2880,10 @@ sl_status_t sl_wifi_transmit_cw_tone_stop(sl_wifi_interface_t interface);
  *
  * @details
  *   This function sets the transmit power for the specified Wi-Fi interface.
- *   The value is in decidBm (tenths of dBm), e.g. 310 = 31.0 dBm, -150 = -15.0 dBm.
+ *   The value is in deci-dBm (tenths of dBm), for example, 310 = 31.0 dBm, -150 = -15.0 dBm.
  *
  * @param[in] txPower
- *   Transmit power in decidBm (tenths of dBm). Valid range is -150 to 310 decidBm
+ *   Transmit power in deci-dBm (tenths of dBm). Valid range is -150 to 310 deci-dBm
  *   (-15.0 dBm to 31.0 dBm).
  *
  * @return
@@ -2942,7 +2941,7 @@ sl_status_t sl_wifi_config_xo_ctune(sl_wifi_interface_t interface,
  * @param[in] get_xo_ctune
  *    The ctune data to be set, as identified by @ref sl_wifi_response_get_ctune_data_t.
  * @param[out] ctune_data
- *   Pointer to an array of two 32-bit unsigned integers where the ctune data will be stored.
+ *   Pointer to an array of two 32-bit unsigned integers where the ctune data is stored.
  *  
  * @return
  *  sl_status_t. See [Status Codes](../../wiseconnect-api-reference-guide-err-codes/pages/sl-additional-status-errors).

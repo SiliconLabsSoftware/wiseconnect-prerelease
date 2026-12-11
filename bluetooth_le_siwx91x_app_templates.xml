@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='ASCII'?>
 <model:MDescriptors xmlns:model="http://www.silabs.com/ss/Studio.ecore">
-  <descriptors name="siwx91x_bluetooth_le_host_test_modes_freertos_spi" label="SiWx91x Bluetooth LE - Host Test Modes FreeRTOS (SPI)" description="Demonstrates how to use test modes for testing GAP peripherals using SiWx91x Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="siwx91x_bluetooth_le_host_test_modes_freertos_spi" label="SiWx91x Bluetooth LE - Host Test Modes FreeRTOS (SPI)" description="Demonstrates how to use test modes for TX/RX testing using SiWx91x Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/siwx91x_bluetooth_le_host_test_modes_freertos_spi.slcp" />
@@ -15,7 +15,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|NCP Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_test_modes_freertos_psram" label="SiWx91x Bluetooth LE - SoC Test Modes FreeRTOS (PSRAM)" description="Demonstrates how to use test modes for testing GAP peripherals using SiWx91x Bluetooth LE with PSRAM.">
+  <descriptors name="siwx91x_bluetooth_le_soc_test_modes_freertos_psram" label="SiWx91x Bluetooth LE - SoC Test Modes FreeRTOS (PSRAM)" description="Demonstrates how to use test modes for TX/RX testing using SiWx91x Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/siwx91x_bluetooth_le_soc_test_modes_freertos_psram.slcp" />
@@ -30,7 +30,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_test_modes_freertos" label="SiWx91x Bluetooth LE - SoC Test Modes FreeRTOS" description="Demonstrates how to use test modes for testing GAP peripherals using SiWx91x Bluetooth LE.">
+  <descriptors name="siwx91x_bluetooth_le_soc_test_modes_freertos" label="SiWx91x Bluetooth LE - SoC Test Modes FreeRTOS" description="Demonstrates how to use test modes for TX/RX testing using SiWx91x Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/siwx91x_bluetooth_le_soc_test_modes_freertos.slcp" />
@@ -45,7 +45,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_test_modes_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_unified_ae_freertos_psram" label="SiWx91x Bluetooth LE - SoC Unified AE FreeRTOS (PSRAM)" description="Demonstrates BLE Advertising Extensions (AE) in central and peripheral roles with a provision to connect to 1 central and 1 peripheral, using SiWx91x Bluetooth LE with PSRAM.">
+  <descriptors name="siwx91x_bluetooth_le_soc_unified_ae_freertos_psram" label="SiWx91x Bluetooth LE - SoC Unified AE FreeRTOS (PSRAM)" description="Demonstrates a unified modular framework for BLE Advertising Extensions (AE) in central and peripheral roles, supporting 1 central and 1 peripheral connection, using SiWx91x Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_ae_freertos/siwx91x_bluetooth_le_soc_unified_ae_freertos_psram.slcp" />
@@ -60,7 +60,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_ae_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_unified_ae_freertos" label="SiWx91x Bluetooth LE - SoC Unified AE FreeRTOS" description="Demonstrates BLE Advertising Extensions (AE) in central and peripheral roles with a provision to connect to 1 central and 1 peripheral, using SiWx91x Bluetooth LE.">
+  <descriptors name="siwx91x_bluetooth_le_soc_unified_ae_freertos" label="SiWx91x Bluetooth LE - SoC Unified AE FreeRTOS" description="Demonstrates a unified modular framework for BLE Advertising Extensions (AE) in central and peripheral roles, supporting 1 central and 1 peripheral connection, using SiWx91x Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_ae_freertos/siwx91x_bluetooth_le_soc_unified_ae_freertos.slcp" />
@@ -75,7 +75,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_ae_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_host_unified_ae_freertos_spi" label="SiWx91x Bluetooth LE - Host Unified AE FreeRTOS (SPI)" description="Demonstrates BLE Advertising Extensions (AE) in central and peripheral roles with a provision to connect to 1 central and 1 peripheral, using SiWx91x Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="siwx91x_bluetooth_le_host_unified_ae_freertos_spi" label="SiWx91x Bluetooth LE - Host Unified AE FreeRTOS (SPI)" description="Demonstrates a unified modular framework for BLE Advertising Extensions (AE) in central and peripheral roles, supporting 1 central and 1 peripheral connection, using SiWx91x Bluetooth LE with an external SPI host.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_ae_freertos/siwx91x_bluetooth_le_host_unified_ae_freertos_spi.slcp" />
@@ -150,7 +150,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_bypass_of_ble_stack_layer_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Beginner Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi" label="SiWx91x Bluetooth LE - Host Bypass of BLE Stack Layer FreeRTOS (SPI)" description="Demonstrates the HCI interface for transmitting HCI raw commands and receiving HCI events by bypassing the SiWx91x NWP BLE stack, using SiWx91x Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi" label="SiWx91x Bluetooth LE - Host Bypass of BLE Stack Layer FreeRTOS (SPI)" description="Demonstrates HCI raw commands/events by bypassing the NWP BLE stack, with a Linux BLE host over UART and the host MCU linked to SiWx917 NCP over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_bypass_of_ble_stack_layer_freertos/siwx91x_bluetooth_le_host_bypass_of_ble_stack_layer_freertos_spi.slcp" />
@@ -960,7 +960,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_accept_list_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|NCP Wireless\ Technology|Bluetooth Project\ Difficulty|Beginner Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_unified_freertos_psram" label="SiWx91x Bluetooth LE - SoC Unified FreeRTOS (PSRAM)" description="Demonstrates a unified component framework with modular GAP, GATT Server/Client, SMP, and Legacy Advertising with BLE co-existence, using SiWx91x Bluetooth LE with PSRAM.">
+  <descriptors name="siwx91x_bluetooth_le_soc_unified_freertos_psram" label="SiWx91x Bluetooth LE - SoC Unified FreeRTOS (PSRAM)" description="Demonstrates a unified framework with modular GAP, GATT Server/Client, SMP, Legacy Advertising, Scanning, with BLE co-existence, using SiWx91x Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_freertos/siwx91x_bluetooth_le_soc_unified_freertos_psram.slcp" />
@@ -975,7 +975,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_host_unified_freertos_spi" label="SiWx91x Bluetooth LE - Host Unified FreeRTOS (SPI)" description="Demonstrates a unified component framework with modular GAP, GATT Server/Client, SMP, and Legacy Advertising with BLE co-existence, using SiWx91x Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="siwx91x_bluetooth_le_host_unified_freertos_spi" label="SiWx91x Bluetooth LE - Host Unified FreeRTOS (SPI)" description="Demonstrates a unified framework with modular GAP, GATT Server/Client, SMP, Legacy Advertising, Scanning, with BLE co-existence, using SiWx91x Bluetooth LE with an external host over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_freertos/siwx91x_bluetooth_le_host_unified_freertos_spi.slcp" />
@@ -990,7 +990,7 @@
     <properties key="readmeFiles" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|NCP Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced Quality|Production" />
   </descriptors>
-  <descriptors name="siwx91x_bluetooth_le_soc_unified_freertos" label="SiWx91x Bluetooth LE - SoC Unified FreeRTOS" description="Demonstrates a unified component framework with modular GAP, GATT Server/Client, SMP, and Legacy Advertising with BLE co-existence, using SiWx91x Bluetooth LE.">
+  <descriptors name="siwx91x_bluetooth_le_soc_unified_freertos" label="SiWx91x Bluetooth LE - SoC Unified FreeRTOS" description="Demonstrates a unified framework with modular GAP, GATT Server/Client, SMP, Legacy Advertising, Scanning, with BLE co-existence, using SiWx91x Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/ble/siwx91x_bluetooth_le_unified_freertos/siwx91x_bluetooth_le_soc_unified_freertos.slcp" />

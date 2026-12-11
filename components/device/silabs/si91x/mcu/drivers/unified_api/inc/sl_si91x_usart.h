@@ -343,7 +343,7 @@ typedef struct {
  * 
  * @details This function is called when the USART GPDMA TX is done.
  * @note
- *   This function internally calls the UDMA TX done callback since both share same callback logic.
+ *   This function internally calls the UDMA TX done callback as both share same callback logic.
  */
 void sli_si91x_usart_gpdma_tx_done_callback(void);
 
@@ -354,7 +354,7 @@ void sli_si91x_usart_gpdma_tx_done_callback(void);
  * 
  * @details This function is called when the USART GPDMA RX is done.
  * @note
- *   This function internally calls the UDMA RX done callback since both share same callback logic.
+ *   This function internally calls the UDMA RX done callback as both share same callback logic.
  */
 
 void sli_si91x_usart_gpdma_rx_done_callback(void);
@@ -366,7 +366,7 @@ void sli_si91x_usart_gpdma_rx_done_callback(void);
  * 
  * @details This function is called when the UART1 GPDMA TX is done.
  * @note
- *   This function internally calls the UDMA TX done callback since both share same callback logic.
+ *   This function internally calls the UDMA TX done callback as both share same callback logic.
  */
 void sli_si91x_uart1_gpdma_tx_done_callback(void);
 
@@ -376,7 +376,7 @@ void sli_si91x_uart1_gpdma_tx_done_callback(void);
  * 
  * @details This function is called when the UART1 GPDMA RX is done.
  * @note
- *   This function internally calls the UDMA RX done callback since both share same callback logic.
+ *   This function internally calls the UDMA RX done callback as both share same callback logic.
  */
 void sli_si91x_uart1_gpdma_rx_done_callback(void);
 

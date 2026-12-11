@@ -43,19 +43,19 @@ extern "C" {
 /// Host-supplied EC identity identifier. Distinct from SET_CERT `cert_index`.
 typedef uint32_t sl_si91x_ec_key_id_t;
 
-/// Maximum number of on-device EC identities in this release (Phase-1 limit: one).
+/// The maximum number of on-device EC identities in this release (Phase-1 limit: one).
 #define SL_SI91X_EC_MAX_IDENTITIES 1u
 
-/// Maximum valid `key_id` value (inclusive).
+/// The maximum valid `key_id` value (inclusive).
 #define SL_SI91X_EC_KEY_ID_MAX (SL_SI91X_EC_MAX_IDENTITIES - 1u)
 
-/// Maximum SubjectPublicKeyInfo length returned by generate (bytes).
+/// The maximum SubjectPublicKeyInfo length returned by generate (bytes).
 #define SL_SI91X_EC_MAX_SPKI_LEN 256u
 
-/// Maximum CSR CertificationRequestInfo DER length accepted by Platform CSR sign (bytes).
+/// The maximum CSR CertificationRequestInfo DER length accepted by Platform CSR sign (bytes).
 #define SL_SI91X_EC_MAX_CRI_DER_LEN 1024u
 
-/// Maximum ECDSA signature DER length returned by Platform CSR sign (bytes).
+/// The maximum ECDSA signature DER length returned by Platform CSR sign (bytes).
 #define SL_SI91X_EC_MAX_SIGNATURE_DER_LEN 80u
 
 /**

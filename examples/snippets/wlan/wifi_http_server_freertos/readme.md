@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to run a Wi-Fi station with an HTTP server and multiple URI handlers using Wi-Fi.
+Demonstrates how to run a Wi-Fi station with an HTTP server and multiple URI handlers.
 
 ## Table of Contents
 
@@ -115,7 +115,7 @@ Use this section when building the application from a minimal/empty template so 
 - **System Calls** (`syscalls`)
 - **Default RAM Memory Configuration** (`si91x_memory_default_config`)
 
-### Wi-Fi / networking
+### Wi-Fi / Networking
 
 - **HTTP Server** (`sl_http_server`)
 - **WiSeConnect Common Library** (`wiseconnect_common`)
@@ -125,7 +125,7 @@ Use this section when building the application from a minimal/empty template so 
 - **Network Manager** (`network_manager`)
 - **Basic Network Configuration Manager** (`basic_network_config_manager`)
 
-### Console / logging
+### Console / Logging
 
 - **Log - None** (`log_none`)
 - **SL Log Core** (`si91x_log`)
@@ -134,14 +134,14 @@ Use this section when building the application from a minimal/empty template so 
 - **IO Stream Retarget STDIO** (`iostream_retarget_stdio`)
 - **IO Stream UART (SiWx91x)** (`iostream_uart_si91x`), instance: `vcom`
 
-### Required configurations
+### Required Configurations
 
 In the `.slcp` **Configuration** view (and Board Control / wakeup components where applicable), set:
 
 - `SL_LOG_CONFIG_LEVEL_COMPILE_TIME` = `SL_LOG_CONFIG_LEVEL_INFO`
 - `SL_BOARD_ENABLE_VCOM` = `1`
 
-### Feature-specific notes
+### Feature-Specific Notes
 
 - Install the **HTTP Server** component in addition to the common Wi-Fi stack components.
 
@@ -149,7 +149,7 @@ In the `.slcp` **Configuration** view (and Board Control / wakeup components whe
 
 ## Application Build Environment
 
-The application can be configured to suit your requirements and development environment. Read through the following sections and make any changes needed.
+Configure the application to suit your requirements and development environment. Read the following sections and make the changes as required.
 
 - The application uses the default configurations as provided in the **default_wifi_client_profile** in ``sl_net_default_values.h`` and you can choose to configure these parameters as needed.
 - In the Project Explorer pane, expand the **config** folder and open the **sl_net_default_values.h** file. Configure the following parameters to enable your Silicon Labs Wi-Fi device to connect to your Wi-Fi network.
@@ -181,21 +181,18 @@ The application can be configured to suit your requirements and development envi
     ```c
     #define HTTP_SERVER_PORT           80                 // Http server port
     ```
-**Note:** The `sli_si91x_accept_async` function in sl_wifi_http_server_freertos_start is not thread-safe.
+> **Note**: The `sli_si91x_accept_async` function in sl_wifi_http_server_freertos_start is not thread-safe.
 
-> **Note**: For recommended settings, please refer the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
+> **Note**: For recommended settings, please refer to the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
 
-NOTE:
-> Procedure to run the example:
-> 1. The application initializes the server with request handlers for the "/test" and "/data" URIs.
->
-> 2. The server is started.
->
-> 3. Open the browser and navigate to the IP Address of SiWx91x module with uri as /test.
->
-> 4. For example, you can access the module at `192.168.0.160/test`, where `192.168.0.160` is the IP address of the SiWx91x module.
->
-> 5. After serving the request the HTTP Server is stopped and deinitizalized.
+
+### Procedure to Run the Example
+
+- The application initializes the server with request handlers for the "/test" and "/data" URIs.
+- The server is started.
+- Open the browser and navigate to the IP Address of SiWx91x module with uri as /test.
+- For example, you can access the module at `192.168.0.160/test`, where `192.168.0.160` is the IP address of the SiWx91x module.
+- 5. After serving the request the HTTP Server is stopped and deinitialized.
 
 ## Test the Application
 
@@ -225,4 +222,4 @@ If you encounter issues while running this example, check the following:
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+Report any issues you find through the [Silicon Labs Community](https://www.silabs.com/community).

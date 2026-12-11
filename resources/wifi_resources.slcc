@@ -32,6 +32,12 @@ include:
     - path: silabs_dgcert_ca.pem.h
     - path: eap.pem.h
     - path: ca_cert.h
+    - path: ca-cert.pem
+    - path: client-cert.pem
+    - path: client-key.pem
+    - path: server-cert.pem
+    - path: server-key.pem
+    - path: wifi-user.pem
 - path: html
   file_list:
     - path: login.h

@@ -427,7 +427,7 @@ extern "C" {
 /// NWP SLI_KEY_ALREADY_EXISTS (277) mapped as 0x10000 + 277.
 #define SL_STATUS_EC_IDENTITY_IN_USE ((sl_status_t)0x10115) ///< The requested EC identity slot is already provisioned.
 #define SL_STATUS_EC_KEY_ALREADY_EXISTS \
-  SL_STATUS_EC_IDENTITY_IN_USE ///< Alias: EC key already exists; delete then regenerate with sl_net_generate_and_set_credential.
+  SL_STATUS_EC_IDENTITY_IN_USE ///< Alias: EC key already exists. Delete the key, and then regenerate with sl_net_generate_and_set_credential.
 /// NWP SLI_KEY_NOT_PRESENT (278) mapped as 0x10000 + 278.
 #define SL_STATUS_EC_KEY_NOT_FOUND ((sl_status_t)0x10116) ///< No on-device EC key is present.
 #define SL_STATUS_SI91X_NO_DATA_RECEIVED_OR_RECEIVE_TIMEOUT \

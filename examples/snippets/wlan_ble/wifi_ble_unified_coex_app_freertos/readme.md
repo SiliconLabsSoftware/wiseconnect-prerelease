@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to run Bluetooth LE multi-connection roles with Wi-Fi coexistence using Wi-Fi and Bluetooth LE.
+Demonstrates how to run Bluetooth LE multi-connection roles with data transfer across two central and eight peripheral connections in Wi-Fi coexistence mode, while running AWS MQTT using Wi-Fi and Bluetooth LE.
 
 ## Table of Contents
 

@@ -359,7 +359,7 @@ typedef struct sli_scan_info_s {
   struct sli_scan_info_s *next;
   uint8_t channel;                                 ///< Channel number of the AP
   uint8_t security_mode;                           ///< Security mode of the AP
-  uint8_t rssi;                                    ///< Unsigned RSSI value of the AP (for example 76 means -76 dBm)
+  uint8_t rssi;                                    ///< Unsigned RSSI value of the AP (for example, 76 means -76 dBm)
   uint8_t network_type;                            ///< AP network type
   uint8_t ssid[34];                                ///< SSID of the AP
   uint8_t bssid[SLI_WIFI_HARDWARE_ADDRESS_LENGTH]; ///< BSSID of the AP

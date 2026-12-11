@@ -111,6 +111,7 @@ void* sli_mem_pool_alloc(sli_mem_pool_handle_t *mem_pool)
 /***************************************************************************//**
  * Frees an object previously allocated to a memory pool.
  ******************************************************************************/
+SL_TPUT_CLASSIFIER
 void sli_mem_pool_free(sli_mem_pool_handle_t *mem_pool, void *block)
 {
   CORE_DECLARE_IRQ_STATE;

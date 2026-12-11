@@ -759,7 +759,7 @@ uint32_t sl_si91x_ssi_get_receiver_sample_delay(sl_ssi_handle_t ssi_handle);
  * @brief Callback function for SSI primary GPDMA TX done.
  * 
  * @details This function is called when the SSI primary GPDMA TX is done.
- * @note This function internally calls udma tx event since both have similar logic
+ * @note This function internally calls UDMA TX event as both have similar logic.
  */
 void sli_si91x_ssi_primary_gpdma_tx_done_callback(void);
 
@@ -768,7 +768,7 @@ void sli_si91x_ssi_primary_gpdma_tx_done_callback(void);
  * @brief Callback function for SSI primary GPDMA RX done.
  * 
  * @details This function is called when the SSI primary GPDMA RX is done.
- * @note This function internally calls udma rx event since both have similar logic
+ * @note This function internally calls UDMA RX event since both have similar logic.
  */
 void sli_si91x_ssi_primary_gpdma_rx_done_callback(void);
 
@@ -776,7 +776,7 @@ void sli_si91x_ssi_primary_gpdma_rx_done_callback(void);
  * @brief Callback function for SSI secondary GPDMA TX done.
  * 
  * @details This function is called when the SSI secondary GPDMA TX is done.
- * @note This function internally calls udma tx event since both have similar logic
+ * @note This function internally calls UDMA TX event as both have similar logic.
  */
 void sli_si91x_ssi_secondary_gpdma_tx_done_callback(void);
 
@@ -785,7 +785,7 @@ void sli_si91x_ssi_secondary_gpdma_tx_done_callback(void);
  * @brief Callback function for SSI secondary GPDMA RX done.
  * 
  * @details This function is called when the SSI secondary GPDMA RX is done.
- * @note This function internally calls udma rx event since both have similar logic
+ * @note This function internally calls UDMA RX event as both have similar logic
  */
 void sli_si91x_ssi_secondary_gpdma_rx_done_callback(void);
 

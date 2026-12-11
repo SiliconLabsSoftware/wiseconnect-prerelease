@@ -41,9 +41,9 @@
 
 /***************************************************************************/ /**
  * @def SL_NET_APP_PROFILE_NONE
- * @brief No application profile selected at compile time.
+ * @brief No application profile is selected at compile time.
  * @details When @c SL_NET_APP_PROFILE is set to this value, runtime apply APIs
- *          reject configuration (for example @c SL_STATUS_INVALID_PROFILE).
+ *          reject configuration (for example, @c SL_STATUS_INVALID_PROFILE).
  ******************************************************************************/
 #ifndef SL_NET_APP_PROFILE_NONE
 #define SL_NET_APP_PROFILE_NONE 0
@@ -64,7 +64,7 @@
  * @typedef sl_net_application_profile_config_group_t
  * @brief Config group of the compile-time application profile.
  * @details Alias of @ref sl_application_profile_config_group_t. Profile-specific
- *          names (for example @ref SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE) are
+ *          names (for example, @ref SL_NET_APP_PROFILE_NEUTRAL_LESS_POWER_SAVE) are
  *          optional aliases of these values, not additional enumerators.
  */
 typedef sl_application_profile_config_group_t sl_net_application_profile_config_group_t;
@@ -134,7 +134,7 @@ typedef sl_application_profile_config_group_t sl_net_application_profile_config_
  *   sl_status_t. Returns @c SL_STATUS_NOT_INITIALIZED if the Wi-Fi device is not
  *   initialized. Returns @c SL_STATUS_INVALID_PROFILE if @c SL_NET_APP_PROFILE is
  *   @ref SL_NET_APP_PROFILE_NONE. Returns @c SL_STATUS_INVALID_PARAMETER for
- *   invalid @p config_group (including @ref SL_NET_APP_PROFILE_CONFIG_NOT_SET).
+ *   invalid @p config_group including @ref SL_NET_APP_PROFILE_CONFIG_NOT_SET.
  *   On mid-sequence failure: fail-fast, no automatic rollback; application must
  *   re-call to complete configuration.
  *
@@ -142,11 +142,10 @@ typedef sl_application_profile_config_group_t sl_net_application_profile_config_
  *   Application profiles are not Wi-Fi performance/power profiles
  *   (@c sl_wifi_set_performance_profile).
  * @note
- *   When applying Neutral-less in-use / POWER_SAVE, 11n mode must already be
- *   enabled during Wi-Fi initialization.
+ *   When applying Neutral-less in-use / POWER_SAVE, ensure that the 11n mode is enabled during Wi-Fi initialization.
  * @note
- *   After a successful apply, FW retains the configuration across Wi-Fi
- *   disconnect and join/rejoin failure. The application need not re-call this
+ *   After a successful appliation, FW retains the configuration across Wi-Fi
+ *   disconnect and join/rejoin failure. The application does not need to recall this
  *   API on those events unless switching between in-use and not-in-use.
  ******************************************************************************/
 sl_status_t sl_net_set_application_profile_config(sl_net_application_profile_config_group_t config_group);
@@ -158,9 +157,9 @@ sl_status_t sl_net_set_application_profile_config(sl_net_application_profile_con
  * @param[out] config_group
  *   @ref SL_NET_APP_PROFILE_CONFIG_IN_USE_SET,
  *   @ref SL_NET_APP_PROFILE_CONFIG_NOT_IN_USE_SET,
- *   or @ref SL_NET_APP_PROFILE_CONFIG_NOT_SET if no group has been applied yet
- *   (including when @c SL_NET_APP_PROFILE is @ref SL_NET_APP_PROFILE_NONE, since
- *   set cannot apply a group in that build).
+ *   or @ref SL_NET_APP_PROFILE_CONFIG_NOT_SET if no group has been applied
+ *   (including when @c SL_NET_APP_PROFILE is @ref SL_NET_APP_PROFILE_NONE, as the
+ *   set cannot apply a group in the build).
  *   Does not return individual knob values.
  *
  * @return

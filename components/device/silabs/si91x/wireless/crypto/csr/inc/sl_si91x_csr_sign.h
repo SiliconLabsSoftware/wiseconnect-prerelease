@@ -48,12 +48,12 @@ extern "C" {
  *
  * @details
  * Phase-1: host supplies CertificationRequestInfo DER and requested signature algorithm.
- * On success `sig_alg` is updated to the algorithm used by the NWP.
+ * On success, `sig_alg` is updated to the algorithm used by the NWP.
  */
 typedef struct {
-  const uint8_t *cri_der;        ///< CertificationRequestInfo DER (TBS) to sign.
-  uint16_t cri_der_len;          ///< Length of `cri_der` in bytes.
-  sl_si91x_ec_sig_alg_t sig_alg; ///< In: requested algorithm. Out: algorithm used by the NWP.
+  const uint8_t *cri_der;        ///< CertificationRequestInfo DER (TBS) to sign
+  uint16_t cri_der_len;          ///< Length of `cri_der` in bytes
+  sl_si91x_ec_sig_alg_t sig_alg; ///< In: requested algorithm. Out: algorithm used by the NWP
 } sl_si91x_csr_signing_params_t;
 
 /** @} */
@@ -68,8 +68,8 @@ typedef struct {
  *   Sign a CSR CertificationRequestInfo (TBS) with an on-device EC private key.
  *
  * @details
- *   Platform crypto API. Frames a platform crypto command (`ENCRYPT_CRYPTO`) to
- *   the NWP; Platform Security produces the ECDSA signature. The private key
+ *   This is a platform crypto API. It frames a platform crypto command (`ENCRYPT_CRYPTO`)
+ *   and sends it to the NWP. Platform Security produces the ECDSA signature. The private key
  *   never leaves the NWP.
  *
  *   The host builds the CSR TBS using the SPKI returned by
@@ -78,13 +78,13 @@ typedef struct {
  *   Phase-1 accepts @ref SL_SI91X_EC_SIG_ALG_ECDSA_SHA256 only.
  *
  * @pre Pre-conditions:
- * - Device must be initialized.
+ * - The device must be initialized.
  * - @ref sl_net_generate_and_set_credential with @ref SL_NET_GENERATE_EC_PRIVATE_KEY
  *   must have succeeded for `key_id`.
  *
  * @param[in] key_id
  *   Host-supplied identity identifier used when the key was generated.
- *   Not a SET_CERT `cert_index`.
+ *   This value is not a SET_CERT `cert_index`.
  * @param[in,out] signing_params
  *   CSR signing parameters (@ref sl_si91x_csr_signing_params_t).
  * @param[out] signature

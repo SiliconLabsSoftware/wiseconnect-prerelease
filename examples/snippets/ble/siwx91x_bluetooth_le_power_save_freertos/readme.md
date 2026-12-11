@@ -13,18 +13,18 @@ SiWx91x BLE Power Save example: configure advertising and connected power save w
   - [Prerequisites/Setup Requirements](#prerequisitessetup-requirements)
     - [Hardware Requirements](#hardware-requirements)
     - [Software Requirements](#software-requirements)
-    - [NCP mode: host application and project files](#ncp-mode-host-application-and-project-files)
+    - [NCP Mode: Host Application and Project Files](#ncp-mode-host-application-and-project-files)
     - [Setup Diagram](#setup-diagram)
   - [Steps to Run Demo](#steps-to-run-demo)
     - [Getting Started](#getting-started)
-      - [Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes)
+      - [Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes)
       - [Instructions for Keil IDE and STM32F411RE MCU (NCP Mode)](#instructions-for-keil-ide-and-stm32f411re-mcu-ncp-mode)
     - [Configuration and Setup](#configuration-and-setup)
-    - [Power save configuration](#power-save-configuration)
+    - [Power Save Configuration](#power-save-configuration)
     - [Steps for Execution](#steps-for-execution)
-      - [Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes-1)
+      - [Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)](#instructions-for-simplicity-studio-ide-and-silicon-labs-devices-soc-and-ncp-modes-1)
       - [Instructions for Keil IDE and STM32F411RE MCU](#instructions-for-keil-ide-and-stm32f411re-mcu)
-    - [**Current consumption measurement**](#current-consumption-measurement)
+    - [Current Consumption Measurement](#current-consumption-measurement)
   - [Troubleshooting](#troubleshooting)
   - [Resources](#resources)
   - [Report Bugs and Get Support](#report-bugs-and-get-support)
@@ -65,18 +65,18 @@ This application demonstrates how to configure SiWx91x in power save profile in 
 - Simplicity Studio (to be used with Silicon Labs MCU)
 - Keil IDE (to be used with STM32F411RE MCU)
 - Serial Terminal - [Docklight](https://docklight.de/)/[Tera Term](https://ttssh2.osdn.jp/index.html.en) (to be used with Keil IDE)
-- Download and install the Silicon Labs [Simplicity Connect App(formerly EFR Connect App) or other BLE Central/Peripheral app.](https://www.silabs.com/developers/simplicity-connect-mobile-app ) in the android smart phones for testing BLE applications. Users can also use their choice of BLE apps available in Android/iOS smart phones.
+- Download and install the Silicon Labs [Simplicity Connect App (formerly EFR Connect App) or other BLE Central/Peripheral app.](https://www.silabs.com/developers/simplicity-connect-mobile-app ) in the android smart phones for testing BLE applications. Users can also use their choice of BLE apps available in Android/iOS smart phones.
 
-### NCP mode: host application and project files
+### NCP Mode: Host Application and Project Files
 
-| Mode       | Host / target                                                                           | Project file (this example folder)   |
-|------------|-----------------------------------------------------------------------------------------|--------------------------------------|
-| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_power_save_freertos.slcp`            |
-| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_power_save_freertos_psram.slcp`          |
-| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_power_save_freertos_spi.slcp`            |
-| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_power_save_freertos_uart.slcp`       |
+| Mode       | Host / target                                                                           | Project file (this example folder)                        |
+|------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| SoC        | Application runs on SiWx91x.                                                            | `siwx91x_bluetooth_le_soc_power_save_freertos.slcp`       |
+| PSRAM      | Application runs on SiWx91x with PSRAM-capable radio board.                             | `siwx91x_bluetooth_le_soc_power_save_freertos_psram.slcp` |
+| NCP (SPI)  | Application runs on **EFR32** host; SiWx917 is the network co-processor over **SPI**.   | `siwx91x_bluetooth_le_host_power_save_freertos_spi.slcp`  |
+| NCP (UART) | Application runs on **EFR32** host; SiWx917 NCP over **UART**.                          | `siwx91x_bluetooth_le_host_power_save_freertos_uart.slcp` |
 
-Open the `.slcp` for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_power_save_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
+Open the `.slcp` file for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_power_save_freertos/` in Simplicity Studio. For NCP, follow [Getting started with NCP mode](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/getting-started-with-ncp-mode).
 
 ### Setup Diagram
 
@@ -86,7 +86,7 @@ Open the `.slcp` for your kit from `examples/snippets/ble/siwx91x_bluetooth_le_p
 
 ### Getting Started
 
-#### Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)
+#### Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)
 
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
@@ -111,7 +111,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
   ![Figure: Setup](resources/readme/stm32_setup.png)
 
   - Connect the setup to the computer.
-  - **Note:** To compile Keil examples, download the Gecko SDK and place WiSeConnect under its `extension` folder as `gecko-sdk/extension/wiseconnect` (directory junction/symlink is fine). Open the `.uvprojx` from that path only.
+  - **Note:** To compile the Keil examples, download the Gecko SDK and place WiSeConnect in its `extension` folder as `gecko-sdk/extension/wiseconnect`. A directory junction or symbolic link also works. Open the `.uvprojx` file from that path only.
   - Open the BLE Power Save µVision project - **siwx91x_bluetooth_le_power_save_freertos.uvprojx** by navigating to **Gecko SDK → extension → wiseconnect → examples → snippets → ble → siwx91x_bluetooth_le_power_save_freertos → keil_project**.
 
 ### Configuration and Setup
@@ -143,7 +143,7 @@ The application can be configured to suit your requirements and development envi
   
     > **Note:** you required to configure either the `RSI_BLE_DEV_ADDR` or `RSI_REMOTE_DEVICE_NAME` of the remote device.
 
-#### Power save configuration
+#### Power Save Configuration
 
   - Configure `ENABLE_NWP_POWER_SAVE` parameter to enable power save mode.  
   
@@ -151,7 +151,7 @@ The application can be configured to suit your requirements and development envi
     #define ENABLE_NWP_POWER_SAVE              1
     ```
    
-    > **Note:** If you are using the NCP-EXP-Board, refer the "**Powersave functionality with NCP expansion board**" section  the ***Getting started with SiWx91x NCP*** guide.
+    > **Note:** If you are using the NCP-EXP-Board, refer the "**Powersave functionality with NCP expansion board**" section  the *Getting started with SiWx91x NCP* guide.
 
   - `PSP_TYPE` refers power save profile type.
     ```c
@@ -184,7 +184,7 @@ The application can be configured to suit your requirements and development envi
 
 ### Steps for Execution
 
-#### Instructions for Simplicity Studio IDE and Silicon Labs devices (SoC and NCP Modes)
+#### Instructions for Simplicity Studio IDE and Silicon Labs Devices (SoC and NCP Modes)
 
 Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
@@ -201,15 +201,15 @@ Follow the steps for successful execution of the program:
 
 > **Note:** The provided mobile screenshots are from the 2.8.1 version of the Simplicity Connect App(formerly EFR Connect App), it is recommended to use the latest version.
 
-1. After the program gets executed, the Silicon Labs device  would be in Advertising state with configured power save the profile.
+1. After you run the program, the Silicon Labs device would be in Advertising state with configured power save the profile.
 
 2. Connect any serial console for prints.
 
-3. The Silicon Labs device will go to sleep and wakes up for every advertising interval and goes back to sleep after advertising. Refer the given following image for power save cycle in advertising mode.
+3. The Silicon Labs device will go to sleep and wakes up for every advertising interval and goes back to sleep after advertising. See the following image for power save cycle in advertising mode.
 
     ![Power Save Cycle in Advertising mode](resources/readme/ble_ps_conn_adv_soc.png)       
 
-4. Open an Simplicity Connect App(formerly EFR Connect App) in the Smartphone and do Scan.
+4. Open an Simplicity Connect App (formerly EFR Connect App) in the Smartphone and do Scan.
 
 5. In the App, Silicon Labs device will appear with the name configured in the macro RSI_BLE_LOCAL_NAME i.e. "SILABS_DEVICE".
 
@@ -231,7 +231,7 @@ Follow the steps for successful execution of the program:
 9. After successful program execution, if the Silicon Labs device is configured in PERIPHERAL_ROLE , the prints in teraterm looks as shown below.
 
 > **Note:**
->- Default configuration of connection interval of Central device (smartphone) is 18 ms. So, the Silicon Labs device  will wake up for every 18ms sec and goes back to sleep after advertise.
+>- Default configuration of connection interval of Central device (smartphone) is 18 ms. So, the Silicon Labs device  will wake up for every 18 ms sec and goes back to sleep after advertise.
 >- Above power save profile image capture when it is in the idle state after successful connection. So, the user may not get same profile as shown above image.
 It will vary based on the traffic.
 
@@ -240,7 +240,7 @@ It will vary based on the traffic.
     ![Application Prints Soc](resources/readme/output1.png)
     ![Application Prints Soc](resources/readme/output2.png)
 
-### **Current consumption measurement**
+### Current Consumption Measurement
 
 - **NCP**      
    - A Power meter can be used to measure the current consumption of SiWx91x NCP module.    

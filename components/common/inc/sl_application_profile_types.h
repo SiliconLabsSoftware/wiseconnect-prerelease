@@ -40,7 +40,7 @@ extern "C" {
 
 /**
  * @brief Config group of a compile-time application profile (host-side apply state).
- * @details Shared by SL Net and the Wi-Fi layer. Profile-specific names (for example
+ * @details Shared by SL Net and the Wi-Fi layer. Profile-specific names (for example,
  *          Neutral-less POWER_SAVE / HIGH_PERFORMANCE) are optional aliases of these values.
  */
 typedef enum {

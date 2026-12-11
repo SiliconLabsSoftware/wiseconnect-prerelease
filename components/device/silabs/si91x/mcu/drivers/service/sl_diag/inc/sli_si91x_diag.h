@@ -42,14 +42,14 @@ extern "C" {
 #if SL_DIAG_ENABLE
 
 /***************************************************************************/ /**
- * Latches the SiWx91x reset cause.
+ * Latch the SiWx91x reset cause.
  *
- * reset_reason is the raw MCU_FSM_WAKEUP_STATUS_REG: wakeup source, MCU and
+ * \c reset_reason is the raw \c MCU_FSM_WAKEUP_STATUS_REG: wakeup source, MCU and
  * NWP watchdog resets, host reset request, and the first power-up flags.
- * reset_reason_ext is the raw MCUAON_KHZ_CLK_SEL_POR_RESET_STATUS, whose
+ * \c reset_reason_ext is the raw \c MCUAON_KHZ_CLK_SEL_POR_RESET_STATUS, whose
  * first power-up flags are cleared by Vbatt removal and by the reset pin.
  *
- * @param[out] out Reset cause. Ignored if NULL.
+ * @param[out] out Reset cause. Ignored if \c NULL.
  ******************************************************************************/
 void sli_si91x_diag_latch_reset_boot(sli_diag_reset_boot_t *out);
 

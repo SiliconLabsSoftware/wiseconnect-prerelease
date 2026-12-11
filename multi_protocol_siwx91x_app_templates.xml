@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='ASCII'?>
 <model:MDescriptors xmlns:model="http://www.silabs.com/ss/Studio.ecore">
-  <descriptors name="wifi_ble_host_station_ble_provisioning_freertos_spi" label="Wi-Fi Bluetooth LE - Host Station BLE Provisioning FreeRTOS (SPI)" description="Demonstrates how to connect to an access point with Bluetooth LE provisioning using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="wifi_ble_host_station_ble_provisioning_freertos_spi" label="Wi-Fi Bluetooth LE - Host Station BLE Provisioning FreeRTOS (SPI)" description="Demonstrates how to provision Wi-Fi AP credentials over Bluetooth LE and connect to an access point using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_station_ble_provisioning_freertos/wifi_ble_host_station_ble_provisioning_freertos_spi.slcp" />
@@ -15,7 +15,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_station_ble_provisioning_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|Host Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Intermediate" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_station_ble_provisioning_freertos" label="Wi-Fi Bluetooth LE - SoC Station BLE Provisioning FreeRTOS" description="Demonstrates how to connect to an access point with Bluetooth LE provisioning using Wi-Fi and Bluetooth LE.">
+  <descriptors name="wifi_ble_soc_station_ble_provisioning_freertos" label="Wi-Fi Bluetooth LE - SoC Station BLE Provisioning FreeRTOS" description="Demonstrates how to provision Wi-Fi AP credentials over Bluetooth LE and connect to an access point using Wi-Fi and Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_station_ble_provisioning_freertos/wifi_ble_soc_station_ble_provisioning_freertos.slcp" />
@@ -30,7 +30,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_station_ble_provisioning_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Intermediate" />
   </descriptors>
-  <descriptors name="wifi_ble_host_unified_ae_coex_app_freertos_spi" label="Wi-Fi Bluetooth LE - Host Unified AE Coex App FreeRTOS (SPI)" description="Demonstrates how to run Bluetooth LE extended advertising central/peripheral features with Wi-Fi coexistence using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="wifi_ble_host_unified_ae_coex_app_freertos_spi" label="Wi-Fi Bluetooth LE - Host Unified AE Coex App FreeRTOS (SPI)" description="Demonstrates how to run Bluetooth LE extended advertising, scanning and central and peripheral features with Wi-Fi TCP throughput in coexistence mode using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_ae_coex_app_freertos/wifi_ble_host_unified_ae_coex_app_freertos_spi.slcp" />
@@ -45,7 +45,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_unified_ae_coex_app_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|Host Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_unified_ae_coex_app_freertos" label="Wi-Fi Bluetooth LE - SoC Unified AE Coex App FreeRTOS" description="Demonstrates how to run Bluetooth LE extended advertising central/peripheral features with Wi-Fi coexistence using Wi-Fi and Bluetooth LE.">
+  <descriptors name="wifi_ble_soc_unified_ae_coex_app_freertos" label="Wi-Fi Bluetooth LE - SoC Unified AE Coex App FreeRTOS" description="Demonstrates how to run Bluetooth LE extended advertising, scanning and central and peripheral features with Wi-Fi TCP throughput in coexistence mode using Wi-Fi and Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_ae_coex_app_freertos/wifi_ble_soc_unified_ae_coex_app_freertos.slcp" />
@@ -60,7 +60,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_unified_ae_coex_app_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_unified_ae_coex_app_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Unified AE Coex App FreeRTOS (PSRAM)" description="Demonstrates how to run Bluetooth LE extended advertising central/peripheral features with Wi-Fi coexistence using Wi-Fi and Bluetooth LE with PSRAM.">
+  <descriptors name="wifi_ble_soc_unified_ae_coex_app_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Unified AE Coex App FreeRTOS (PSRAM)" description="Demonstrates how to run Bluetooth LE extended advertising, scanning and central and peripheral features with Wi-Fi TCP throughput in coexistence mode using Wi-Fi and Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_ae_coex_app_freertos/wifi_ble_soc_unified_ae_coex_app_freertos_psram.slcp" />
@@ -240,7 +240,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_power_save_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Intermediate" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_unified_coex_app_freertos" label="Wi-Fi Bluetooth LE - SoC Unified Coex App FreeRTOS" description="Demonstrates how to run Bluetooth LE multi-connection roles with Wi-Fi coexistence using Wi-Fi and Bluetooth LE.">
+  <descriptors name="wifi_ble_soc_unified_coex_app_freertos" label="Wi-Fi Bluetooth LE - SoC Unified Coex App FreeRTOS" description="Demonstrates how to run Bluetooth LE multi-connection roles with data transfer across two central and eight peripheral connections in Wi-Fi coexistence mode, while running AWS MQTT using Wi-Fi and Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/wifi_ble_soc_unified_coex_app_freertos.slcp" />
@@ -255,7 +255,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_host_unified_coex_app_freertos_spi" label="Wi-Fi Bluetooth LE - Host Unified Coex App FreeRTOS (SPI)" description="Demonstrates how to run Bluetooth LE multi-connection roles with Wi-Fi coexistence using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="wifi_ble_host_unified_coex_app_freertos_spi" label="Wi-Fi Bluetooth LE - Host Unified Coex App FreeRTOS (SPI)" description="Demonstrates how to run Bluetooth LE multi-connection roles with data transfer across two central and eight peripheral connections in Wi-Fi coexistence mode, while running AWS MQTT using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/wifi_ble_host_unified_coex_app_freertos_spi.slcp" />
@@ -270,7 +270,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|Host Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_unified_coex_app_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Unified Coex App FreeRTOS (PSRAM)" description="Demonstrates how to run Bluetooth LE multi-connection roles with Wi-Fi coexistence using Wi-Fi and Bluetooth LE with PSRAM.">
+  <descriptors name="wifi_ble_soc_unified_coex_app_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Unified Coex App FreeRTOS (PSRAM)" description="Demonstrates how to run Bluetooth LE multi-connection roles with data transfer across two central and eight peripheral connections in Wi-Fi coexistence mode, while running AWS MQTT using Wi-Fi and Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/wifi_ble_soc_unified_coex_app_freertos_psram.slcp" />
@@ -285,7 +285,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_unified_coex_app_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_throughput_ble_dual_role_freertos" label="Wi-Fi Bluetooth LE - SoC Throughput BLE Dual Role FreeRTOS" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput alone or in combination using Wi-Fi and Bluetooth LE.">
+  <descriptors name="wifi_ble_soc_throughput_ble_dual_role_freertos" label="Wi-Fi Bluetooth LE - SoC Throughput BLE Dual Role FreeRTOS" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput independently or concurrently using Wi-Fi and Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_throughput_ble_dual_role_freertos/wifi_ble_soc_throughput_ble_dual_role_freertos.slcp" />
@@ -300,7 +300,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_throughput_ble_dual_role_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_throughput_ble_dual_role_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Throughput BLE Dual Role FreeRTOS (PSRAM)" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput alone or in combination using Wi-Fi and Bluetooth LE with PSRAM.">
+  <descriptors name="wifi_ble_soc_throughput_ble_dual_role_freertos_psram" label="Wi-Fi Bluetooth LE - SoC Throughput BLE Dual Role FreeRTOS (PSRAM)" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput independently or concurrently using Wi-Fi and Bluetooth LE with PSRAM.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_throughput_ble_dual_role_freertos/wifi_ble_soc_throughput_ble_dual_role_freertos_psram.slcp" />
@@ -315,7 +315,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_throughput_ble_dual_role_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Bluetooth Project\ Difficulty|Advanced" />
   </descriptors>
-  <descriptors name="wifi_ble_host_throughput_ble_dual_role_freertos_spi" label="Wi-Fi Bluetooth LE - Host Throughput BLE Dual Role FreeRTOS (SPI)" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput alone or in combination using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="wifi_ble_host_throughput_ble_dual_role_freertos_spi" label="Wi-Fi Bluetooth LE - Host Throughput BLE Dual Role FreeRTOS (SPI)" description="Demonstrates how to measure Wi-Fi and Bluetooth LE throughput independently or concurrently using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_throughput_ble_dual_role_freertos/wifi_ble_host_throughput_ble_dual_role_freertos_spi.slcp" />
@@ -404,7 +404,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_provisioning_aws_devkit_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|SoC Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Intermediate" />
   </descriptors>
-  <descriptors name="wifi_ble_host_concurrent_nat_ble_provisioning_freertos_spi" label="Wi-Fi Bluetooth LE - Host Concurrent NAT BLE Provisioning FreeRTOS (SPI)" description="Demonstrates how to enable concurrent AP+STA with NAT so third-party clients reach the internet using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
+  <descriptors name="wifi_ble_host_concurrent_nat_ble_provisioning_freertos_spi" label="Wi-Fi Bluetooth LE - Host Concurrent NAT BLE Provisioning FreeRTOS (SPI)" description="Demonstrates how to provision Wi-Fi over Bluetooth LE and enable concurrent AP+ STA modes with NAT to provide internet access to connected AP clients using Wi-Fi and Bluetooth LE with an external host connected over SPI.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_concurrent_nat_ble_provisioning_freertos/wifi_ble_host_concurrent_nat_ble_provisioning_freertos_spi.slcp" />
@@ -419,7 +419,7 @@
     <properties key="readmeFiles" value="examples/snippets/wlan_ble/wifi_ble_concurrent_nat_ble_provisioning_freertos/readme.md" />
     <properties key="filters" value="Device\ Type|Host Wireless\ Technology|Wi-Fi Wireless\ Technology|Bluetooth Project\ Difficulty|Intermediate" />
   </descriptors>
-  <descriptors name="wifi_ble_soc_concurrent_nat_ble_provisioning_freertos" label="Wi-Fi Bluetooth LE - SoC Concurrent NAT BLE Provisioning FreeRTOS" description="Demonstrates how to enable concurrent AP+STA with NAT so third-party clients reach the internet using Wi-Fi and Bluetooth LE.">
+  <descriptors name="wifi_ble_soc_concurrent_nat_ble_provisioning_freertos" label="Wi-Fi Bluetooth LE - SoC Concurrent NAT BLE Provisioning FreeRTOS" description="Demonstrates how to provision Wi-Fi over Bluetooth LE and enable concurrent AP+ STA modes with NAT to provide internet access to connected AP clients using Wi-Fi and Bluetooth LE.">
     <properties key="namespace" value="template.uc" />
     <properties key="keywords" value="universal\ configurator" />
     <properties key="projectFilePaths" value="examples/snippets/wlan_ble/wifi_ble_concurrent_nat_ble_provisioning_freertos/wifi_ble_soc_concurrent_nat_ble_provisioning_freertos.slcp" />

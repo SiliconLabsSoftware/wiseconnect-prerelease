@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to configure an MQTT client over TCP with the lwIP stack using Wi-Fi. This is demonstrated by connecting to a broker, subscribing, and publishing.
+Demonstrates how to configure an MQTT client over TCP with the LwIP stack using Wi-Fi. The example connects to a broker, subscribes, and publishes.
 
 ## Table of Contents
 
@@ -17,7 +17,7 @@ Demonstrates how to configure an MQTT client over TCP with the lwIP stack using 
   - [Getting Started](#getting-started)
   - [Setup from Empty Project](#setup-from-empty-project)
   - [Application Build Environment](#application-build-environment)
-    - [Neutral-less Matter Switch Profile (optional)](#neutral-less-matter-switch-profile-optional)
+    - [Neutral-less Matter Switch Application Profile (Optional)](#neutral-less-matter-switch-application-profile-optional)
   - [Test the Application](#test-the-application)
     - [Procedure for executing the application when enabled with SSL](#procedure-for-executing-the-application-when-enabled-with-ssl)
     - [Procedure for MQTT over TLS on port 443 with ALPN (Mosquitto)](#procedure-for-mqtt-over-tls-on-port-443-with-alpn-mosquitto)
@@ -127,7 +127,7 @@ The component and configuration list below is for the SoC project.
 - **Memory Manager** (`memory_manager`)
 - **System Calls** (`syscalls`)
 
-### Wi-Fi / networking
+### Wi-Fi / Networking
 
 - **MEMORY_MCU_ADVANCED_WIRELESS_BASIC** (`si91x_mem_config_3`)
 - **WiSeConnect Common Library** (`wiseconnect_common`)
@@ -159,7 +159,7 @@ The component and configuration list below is for the SoC project.
 - **Basic Network Configuration Manager** (`basic_network_config_manager`)
 - **Paho MQTT Embedded** (`paho_mqtt_embedded`)
 
-### Console / logging
+### Console / Logging
 
 - **Log - None** (`log_none`)
 - **SL Log Core** (`si91x_log`)
@@ -168,7 +168,7 @@ The component and configuration list below is for the SoC project.
 - **IO Stream Retarget STDIO** (`iostream_retarget_stdio`)
 - **IO Stream UART (SiWx91x)** (`iostream_uart_si91x`), instance: `vcom`
 
-### Required configurations
+### Required Configurations
 
 In the `.slcp` **Configuration** view (and Board Control / wakeup components where applicable), set:
 
@@ -182,15 +182,15 @@ In the `.slcp` **Configuration** view (and Board Control / wakeup components whe
 - `MBEDTLS_SSL_CIPHERSUITES` = `MBEDTLS_TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256`
 - `SL_SI91X_WRAP_KEY_BUFFER_SIZE` = `1696`
 
-### Preprocessor defines
+### Preprocessor Defines
 
 In the `.slcp` **Defines**, add:
 
 - `SLI_MBEDTLS_CONFIG_AUTOGEN_OVERRIDE_FILE` = `"sli_lwip_mqtt_mbedtls_config.h"`
 
-### Feature-specific notes
+### Feature-Specific Notes
 
-- Demonstrates how SiWx91x device is configured as an MQTT client over TCP, connects to an MQTT broker, subscribes to a topic, and publishes messages on a particular MQTT topic using the Paho MQTT library with lwip support
+- Demonstrates how the SiWx91x device is configured as an MQTT client over TCP, connects to an MQTT broker, subscribes to a topic, and publishes messages on a particular MQTT topic using the Paho MQTT library with LwIP support
 
 > **Tip**: Prefer creating the sample from Example Projects when you only need to run the demo. Use this empty-project path when integrating the feature into your own application.
 ## Application Build Environment
@@ -319,11 +319,11 @@ TX and RX buffer sizes can be configured in `app.c`:
 #define TCP_MQTT_CLIENT_RX_BUFFER_SIZE 1500
 ```
 
-### Neutral-less Matter Switch Application Profile (optional)
+### Neutral-less Matter Switch Application Profile (Optional)
 
 This example can apply the Neutral-less Matter switch **POWER_SAVE** (in-use) config group on a real LwIP + MQTT workload. Profile selection is **compile-time**; runtime only chooses which config group to apply.
 
-#### Enable Neutral-less at compile time
+#### Enable Neutral-less at Compile Time
 
 **Studio (Software Components):** Install/open **Network Manager** → **Configure** → **Application profile** → **Neutral-less Matter switch** → Save.  
 That writes `#define SL_NET_APP_PROFILE SL_NET_APP_PROFILE_NEUTRAL_LESS_SWITCH` in `config/sl_net_application_profile_config.h`. Default is `SL_NET_APP_PROFILE_NONE`.
@@ -336,7 +336,7 @@ If Save still fails, close any VS Code/Cursor window attached to the Simplicity 
 
 Parameter knobs (current limit, scan timeouts, etc.) are `#ifndef` macros in `sl_net_application_profile_neutral_less_config.h` and are not Studio UC fields.
 
-#### Runtime behavior when Neutral-less is selected
+#### Runtime Behavior When Neutral-less Is Selected
 
 When `SL_NET_APP_PROFILE_NEUTRAL_LESS_SWITCH` is selected, the example adds Neutral-less-only boot opermode flags (compiled out otherwise):
 
@@ -375,15 +375,15 @@ sl_net_set_application_profile_config(SL_NET_APP_PROFILE_NEUTRAL_LESS_HIGH_PERFO
 
 Those aliases map to `IN_USE_SET` and `NOT_IN_USE_SET`.
 
-#### Scan timeout ownership
+#### Scan Timeout Ownership
 
 After a successful `sl_net_set_application_profile_config()`, active and passive channel scan timeouts are owned by the applied config group. `sl_wifi_configure_timeout()` / `sl_si91x_configure_timeout()` return `SL_STATUS_OK` for those timeout types without changing profile-managed values until Wi-Fi is deinitialized. Change them by calling `sl_net_set_application_profile_config()` again with the desired group.
 
-#### FW retention (no disconnect reapply)
+#### FW Retention (No Disconnect Reapply)
 
 After a successful apply, NWP retains advanced-config and scan-timeout settings across Wi-Fi disconnect and join/rejoin failure. The application does **not** need to re-call `sl_net_set_application_profile_config()` on those events unless switching between POWER_SAVE and HIGH_PERFORMANCE, or completing a failed mid-sequence apply.
 
-#### A/B comparison
+#### A/B Comparison
 
 Build once with `SL_NET_APP_PROFILE_NONE` and once with `SL_NET_APP_PROFILE_NEUTRAL_LESS_SWITCH` to compare MQTT behavior and current on Energy Profiler–capable hardware (for example BRD4338A / BRD4343A). Target: average current over any 250 ms interval below 30 mA with associated power save enabled (requires FW support).
 
@@ -439,7 +439,7 @@ Follow the steps below for successful execution of the application:
 
    **![Unsubscribes and disconnects from the broker](resources/readme/mqtt_disconnect_from_explorer.png)**
 
-### Procedure for Executing the Application when Enabled with SSL (LwIP)
+### Procedure for Executing the Application When Enabled With SSL (LwIP)
 
 > **Note**: For LwIP stack with mbedTLS TLS support, see [LwIP TLS Procedure](LWIP_TLS_PROCEDURE.md) for detailed instructions specific to the LwIP implementation.
 
@@ -625,7 +625,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 - Client API return codes (`SUCCESS`, `FAILURE`, `BUFFER_OVERFLOW`): [MQTTClient.h](https://github.com/eclipse-paho/paho.mqtt.embedded-c/blob/master/MQTTClient-C/src/MQTTClient.h)
 - CONNACK return codes from `MQTTConnect()`: [MQTTConnect.h](https://github.com/eclipse-paho/paho.mqtt.embedded-c/blob/master/MQTTPacket/src/MQTTConnect.h)
 
-### Client API return codes (`enum returnCode`)
+### Client API Return Codes (enum returnCode)
 
 | Value | Name | Meaning |
 |-------|------|---------|
@@ -633,7 +633,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 | -1 | FAILURE | Generic failure |
 | -2 | BUFFER_OVERFLOW | Packet buffer too small |
 
-### MQTTConnect() CONNACK codes (`enum connack_return_codes`)
+### MQTTConnect() CONNACK Codes (enum connack_return_codes)
 
 | Value | Name | Meaning |
 |-------|------|---------|
@@ -644,7 +644,7 @@ Paho MQTT APIs used in this example return Eclipse Paho Embedded C codes.
 | 4 | MQTT_BAD_USERNAME_OR_PASSWORD | Bad username or password |
 | 5 | MQTT_NOT_AUTHORIZED | Not authorized |
 
-### MQTT-related functions in this example
+### MQTT-Related Functions in This Example
 
 | Function | Purpose |
 |----------|---------|
@@ -675,4 +675,4 @@ If you encounter issues while running this example, check the following:
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+Report any issues you find through the [Silicon Labs Community](https://www.silabs.com/community).

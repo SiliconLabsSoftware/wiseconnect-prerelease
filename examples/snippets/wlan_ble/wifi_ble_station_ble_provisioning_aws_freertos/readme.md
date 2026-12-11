@@ -161,9 +161,9 @@ A timer is run with a periodicity of **PUBLISH_PERIODICITY** milliseconds. The a
 | Project | File |
 |---|---|
 | Wi-Fi Bluetooth LE - Host Station BLE Provisioning AWS FreeRTOS (SPI) | `wifi_ble_host_station_ble_provisioning_aws_freertos_spi.slcp` |
+| Wi-Fi Bluetooth LE - Host Station BLE Provisioning AWS FreeRTOS (UART) | `wifi_ble_host_station_ble_provisioning_aws_freertos_uart.slcp` |
 | Wi-Fi Bluetooth LE - SoC Station BLE Provisioning AWS FreeRTOS (PSRAM) | `wifi_ble_soc_station_ble_provisioning_aws_freertos_psram.slcp` |
 | Wi-Fi Bluetooth LE - SoC Station BLE Provisioning AWS FreeRTOS | `wifi_ble_soc_station_ble_provisioning_aws_freertos.slcp` |
-| Wi-Fi Bluetooth LE - Host Station BLE Provisioning AWS FreeRTOS (UART) | `wifi_ble_host_station_ble_provisioning_aws_freertos_uart.slcp` |
 | Keil (STM32 host) | `keil_project/wifi_ble_station_ble_provisioning_aws_freertos.uvprojx` |
 
 ### Setup Diagram

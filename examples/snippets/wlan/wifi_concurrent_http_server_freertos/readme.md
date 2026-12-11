@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to create an HTTP server in concurrent Wi-Fi mode using Wi-Fi.
+Demonstrates how to create an HTTP server in concurrent Wi-Fi mode.
 
 ## Table of Contents
 
@@ -119,7 +119,7 @@ The component and configuration list below is for the SoC project.
 - **System Calls** (`syscalls`)
 - **Default RAM Memory Configuration** (`si91x_memory_default_config`)
 
-### Wi-Fi / networking
+### Wi-Fi / Networking
 
 - **HTTP Server** (`sl_http_server`)
 - **JSON Parser** (`json_parser`)
@@ -130,7 +130,7 @@ The component and configuration list below is for the SoC project.
 - **Network Manager** (`network_manager`)
 - **Basic Network Configuration Manager** (`basic_network_config_manager`)
 
-### Console / logging
+### Console / Logging
 
 - **Log - None** (`log_none`)
 - **SL Log Core** (`si91x_log`)
@@ -139,14 +139,14 @@ The component and configuration list below is for the SoC project.
 - **IO Stream Retarget STDIO** (`iostream_retarget_stdio`)
 - **IO Stream UART (SiWx91x)** (`iostream_uart_si91x`), instance: `vcom`
 
-### Required configurations
+### Required Configurations
 
 In the `.slcp` **Configuration** view (and Board Control / wakeup components where applicable), set:
 
 - `SL_LOG_CONFIG_LEVEL_COMPILE_TIME` = `SL_LOG_CONFIG_LEVEL_INFO`
 - `SL_BOARD_ENABLE_VCOM` = `1`
 
-### Feature-specific notes
+### Feature-Specific Notes
 
 - Demonstrates how to create an HTTP Server in concurrent mode.
 
@@ -255,4 +255,4 @@ If you encounter issues while running the Concurrent HTTP Server example, check 
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+Report any issues you find through the [Silicon Labs Community](https://www.silabs.com/community).

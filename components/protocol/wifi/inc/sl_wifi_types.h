@@ -282,7 +282,7 @@ typedef struct {
   struct {
     uint8_t rf_channel;                        ///< Channel number of the AP
     uint8_t security_mode;                     ///< Security mode of the AP
-    uint8_t rssi_val;                          ///< Unsigned RSSI value of the AP (for example 76 means -76 dBm)
+    uint8_t rssi_val;                          ///< Unsigned RSSI value of the AP (for example, 76 means -76 dBm)
     uint8_t network_type;                      ///< AP network type
     uint8_t ssid[SL_WIFI_MAX_SSID_LENGTH];     ///< SSID of the AP
     uint8_t bssid[SL_WIFI_MAC_ADDRESS_LENGTH]; ///< BSSID of the AP
@@ -294,7 +294,7 @@ typedef struct {
 typedef struct {
   uint8_t rf_channel;                        ///< Channel number of the AP
   uint8_t security_mode;                     ///< Security mode of the AP
-  uint8_t rssi;                              ///< Unsigned RSSI value of the AP (for example 76 means -76 dBm)
+  uint8_t rssi;                              ///< Unsigned RSSI value of the AP (for example, 76 means -76 dBm)
   uint8_t network_type;                      ///< Network type of the AP
   uint8_t ssid[SL_WIFI_MAX_SSID_LENGTH];     ///< SSID of the AP
   uint8_t bssid[SL_WIFI_MAC_ADDRESS_LENGTH]; ///< BSSID of the AP
@@ -1493,7 +1493,7 @@ typedef struct {
  *
  * @note When this structure is passed to a transceiver callback, the pointer is valid only for the
  *       duration of the callback. Do not free it (the framework frees it after return); copy any
- *       fields (and payload, if needed) after return.
+ *       fields (and payload) needed after the callback returns.
  */
 typedef struct {
   /// Status code for the received RX packet.

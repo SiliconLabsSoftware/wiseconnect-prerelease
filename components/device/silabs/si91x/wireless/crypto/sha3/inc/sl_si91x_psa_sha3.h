@@ -43,15 +43,15 @@
  * this operation object.
  *
  * \p digest_size is the expected digest length for the selected SHA3 mode. On any intermediate
- * failure the implementation sets it to \c SL_SI91X_SHA3_LEN_INVALID so subsequent calls fail
+ * failure, the implementation sets it to \c SL_SI91X_SHA3_LEN_INVALID so subsequent calls fail
  * without relying on a stale TA session.
  *
  * The TA must still be given a concrete SHA3 mode (\c SL_SI91X_SHA3_*) on \c update and \c finish.
- * That value is derived from \p digest_size via a \c switch in the \c .c file.
+ * That value is derived from \p digest_size through a \c switch statement in the \c .c file.
  */
 typedef struct {
   size_t
-    digest_size; ///< Expected digest length for the active hash, or \c SL_SI91X_SHA3_LEN_INVALID if the operation is invalid / failed
+    digest_size; ///< Expected digest length for the active hash, or \c SL_SI91X_SHA3_LEN_INVALID if the operation is invalid or failed.
 } sli_si91x_crypto_sha3_operation_t;
 
 #include "psa/crypto.h"
@@ -62,9 +62,7 @@ typedef struct {
 /**
  * \brief Process a one-shot SHA3 hash operation.
  *
- * \note The signature of this function is that of a PSA driver
- *       hash_compute entry point as defined in the PSA driver interface
- *       specification for transparent drivers.
+ * \note This function's signature matches the signature of the PSA driver hash_compute entry point defined in the PSA driver interface specification for transparent drivers.
  */
 psa_status_t sli_si91x_crypto_sha3_hash_compute(psa_algorithm_t alg,
                                                 const uint8_t *input,
@@ -76,18 +74,16 @@ psa_status_t sli_si91x_crypto_sha3_hash_compute(psa_algorithm_t alg,
 /**
  * \brief Set up a multipart SHA3 hash operation.
  *
- * \note The signature of this function is that of a PSA driver
- *       hash_setup entry point as defined in the PSA driver interface
- *       specification for transparent drivers.
+ * \note This function's signature matches the signature of the PSA driver
+ *       hash_setup entry point defined in the PSA driver interface specification for transparent drivers.
  */
 psa_status_t sli_si91x_crypto_sha3_hash_setup(sli_si91x_crypto_sha3_operation_t *operation, psa_algorithm_t alg);
 
 /**
  * \brief Feed input data into an ongoing multipart SHA3 hash operation.
  *
- * \note The signature of this function is that of a PSA driver
- *       hash_update entry point as defined in the PSA driver interface
- *       specification for transparent drivers.
+ * \note This function's signature matches the signature of the PSA driver
+ *       hash_update entry point defined in the PSA driver interface specification for transparent drivers.
  */
 psa_status_t sli_si91x_crypto_sha3_hash_update(sli_si91x_crypto_sha3_operation_t *operation,
                                                const uint8_t *input,
@@ -96,9 +92,8 @@ psa_status_t sli_si91x_crypto_sha3_hash_update(sli_si91x_crypto_sha3_operation_t
 /**
  * \brief Finish a multipart SHA3 hash operation and produce the digest.
  *
- * \note The signature of this function is that of a PSA driver
- *       hash_finish entry point as defined in the PSA driver interface
- *       specification for transparent drivers.
+ * \note This function's signature matches the signature of the PSA driver
+ *       hash_finish entry point defined in the PSA driver interface specification for transparent drivers.
  */
 psa_status_t sli_si91x_crypto_sha3_hash_finish(sli_si91x_crypto_sha3_operation_t *operation,
                                                uint8_t *hash,
@@ -108,9 +103,8 @@ psa_status_t sli_si91x_crypto_sha3_hash_finish(sli_si91x_crypto_sha3_operation_t
 /**
  * \brief Abort a multipart SHA3 hash operation and release associated resources.
  *
- * \note The signature of this function is that of a PSA driver
- *       hash_abort entry point as defined in the PSA driver interface
- *       specification for transparent drivers.
+ * \note This function's signature matches the signature of the PSA driver
+ *       hash_abort entry point defined in the PSA driver interface specification for transparent drivers.
  */
 psa_status_t sli_si91x_crypto_sha3_hash_abort(sli_si91x_crypto_sha3_operation_t *operation);
 

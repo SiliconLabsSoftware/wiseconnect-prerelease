@@ -3,7 +3,7 @@ package: multi_protocol_siwx91x_app
 quality: production
 label: Wi-Fi Bluetooth LE - Host Throughput BLE Dual Role FreeRTOS (SPI)
 category: Example|Wi-Fi_BLE
-description: 'Demonstrates how to measure Wi-Fi and Bluetooth LE throughput alone or in combination using Wi-Fi and Bluetooth LE with an external host connected over SPI.
+description: 'Demonstrates how to measure Wi-Fi and Bluetooth LE throughput independently or concurrently using Wi-Fi and Bluetooth LE with an external host connected over SPI.
 
   '
 filter:

@@ -197,7 +197,7 @@ typedef enum { SLI_NONE, SLI_TKIP, SLI_CCMP } sli_si91x_encryption_mode_t;
 typedef struct {
   uint8_t rf_channel;              ///< channel number of the scanned AP
   uint8_t security_mode;           ///<  security mode of the scanned AP
-  uint8_t rssi_val;                ///< Unsigned RSSI value of the scanned AP (for example 76 means -76 dBm)
+  uint8_t rssi_val;                ///< Unsigned RSSI value of the scanned AP (for example, 76 means -76 dBm)
   uint8_t network_type;            ///< network type of the scanned AP
   uint8_t ssid[SLI_SSID_LEN];      ///< SSID of the scanned AP
   uint8_t bssid[SLI_MAC_ADDR_LEN]; ///< BSSID of the scanned AP

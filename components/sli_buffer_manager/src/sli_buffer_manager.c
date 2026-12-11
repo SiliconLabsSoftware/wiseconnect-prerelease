@@ -210,6 +210,7 @@ static bool sli_buffer_manager_are_all_pools_deallocated()
  * @param mempool_handler Memory pool handler.
  * @return true if buffer was successfully allocated, false otherwise.
  */
+SL_TPUT_CLASSIFIER
 static bool sli_buffer_manager_try_allocate_from_handler(sli_internal_buffer_t **buffer,
                                                          sli_buffer_manager_mempool_handler_t *mempool_handler)
 {
@@ -336,6 +337,7 @@ static sl_status_t sli_buffer_manager_allocate_buffer_from_dedicated_pool(
  * @param buffer Pointer to buffer pointer (output).
  * @return true if buffer was successfully allocated, false otherwise.
  */
+SL_TPUT_CLASSIFIER
 static bool sli_buffer_manager_try_allocate_from_common_pool(sli_internal_buffer_t **buffer)
 {
   CORE_irqState_t state = CORE_EnterAtomic();
@@ -519,6 +521,7 @@ static sl_status_t sli_buffer_manager_wait_on_dedicated_and_common_pool(sli_inte
   return (*buffer == NULL) ? SL_STATUS_ALLOCATION_FAILED : SL_STATUS_OK;
 }
 
+SL_TPUT_CLASSIFIER
 static sl_status_t sli_buffer_manager_allocate_buffer_from_hybrid_pool(sli_internal_buffer_t **buffer,
                                                                        uint32_t start_time_ticks,
                                                                        const uint32_t wait_duration_ms,
@@ -841,6 +844,7 @@ sl_status_t sli_buffer_manager_allocate_buffer(const sli_buffer_manager_pool_typ
   return SL_STATUS_OK;
 }
 
+SL_TPUT_CLASSIFIER
 sl_status_t sli_buffer_manager_free_buffer(sli_buffer_t buffer)
 {
   if (buffer == NULL) {

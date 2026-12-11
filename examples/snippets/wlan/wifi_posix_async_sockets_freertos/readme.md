@@ -2,7 +2,7 @@
 
 ## High-Level Overview
 
-Demonstrates how to use non-blocking POSIX sockets with select for TCP client and server flows using Wi-Fi.
+Demonstrates how to use non-blocking POSIX sockets with select for TCP and UDP client and server flows using Wi-Fi.
 
 ## Table of Contents
 
@@ -20,6 +20,7 @@ Demonstrates how to use non-blocking POSIX sockets with select for TCP client an
     - [TCP Client Mode](#tcp-client-mode)
     - [TCP Server Mode](#tcp-server-mode)
     - [UDP Server Mode](#udp-server-mode)
+    - [Additional POSIX patterns](#additional-posix-patterns)
   - [Troubleshooting](#troubleshooting)
   - [Resources](#resources)
   - [Report Bugs and Get Support](#report-bugs-and-get-support)
@@ -34,17 +35,24 @@ This application demonstrates POSIX-style asynchronous socket usage on the SiWx9
 | `APP_MODE_TCP_SERVER` | 1 | `bind`/`listen` → `select`+`accept` → `select` for data → `sl_si91x_socket_get_available_bytes_count` → `recv(MSG_PEEK)` + `recv`/`memcmp` (one chunk) → `select`+`recv` for remaining `DATA_TEST_DURATION_MS` → throughput summary |
 | `APP_MODE_UDP_SERVER` | 2 | `bind` → `select(readfds)` → `recvfrom` |
 
+Additional POSIX patterns (not separate `APP_MODE` values in this example; use the same APIs as above):
+
+| Pattern | Flow |
+|---------|------|
+| TCP client with `select()` before `connect()` | Create socket → optionally `select()` for local readiness → `connect` → if non-blocking, `select(writefds)` + `getsockopt(SO_ERROR)` → TCP send/recv |
+| UDP client | Create socket → optionally `select(writefds)` → `sendto` → `select(readfds)` → `recvfrom` |
+
 `SOCK_NONBLOCK` applies to **TCP client connect only**. TCP server listen and UDP do not require `SOCK_NONBLOCK`.
 
-### TCP server receive path
+### TCP Server Receive Path
 
 After accepting a client and waiting for data with `select(readfds)`:
 
-1. `sl_si91x_socket_get_available_bytes_count()` — query how many bytes the NWP has ready without consuming them. This is a Si91x API, not POSIX `ioctl`/`FIONREAD`. The example therefore requires the `sl_si91x_asynchronous_socket` component (already in the `.slcp` files).
-2. `recv(..., MSG_PEEK)` then `recv(..., 0)` — peek one chunk, consume the same length, and `memcmp` to verify peek and consume match.
-3. Continue receiving for `DATA_TEST_DURATION_MS` using `select()` with the remaining time each iteration (or until peer close / error), print a throughput summary, then close the client and wait for the next connection. Keep the peer streaming for that full interval (for example iPerf `-t 5`); if the peer stops early, `select()` times out and the summary still prints.
+1. `sl_si91x_socket_get_available_bytes_count()`: query how many bytes the NWP has ready without consuming them. This is a Si91x API, not POSIX `ioctl`/`FIONREAD`. The example therefore requires the `sl_si91x_asynchronous_socket` component (already in the `.slcp` files).
+2. `recv(..., MSG_PEEK)` then `recv(..., 0)`: peek one chunk, consume the same length, and `memcmp` to verify peek and consume match.
+3. Continue receiving for `DATA_TEST_DURATION_MS` using `select()` with the remaining time each iteration (or until peer close / error), print a throughput summary, and then close the client and wait for the next connection. Keep the peer streaming for full interval (for example, iPerf `-t 5`). If the peer stops early, `select()` times out and the summary still prints.
 
-`MSG_PEEK` requires the project/compile define `SL_SI91X_SOCKETS_ENABLE_RECV_FLAGS` set to `1` (configured in the `.slcp`). Defining it only in application sources is not sufficient; SDK socket sources must be rebuilt with the flag.
+`MSG_PEEK` requires the project/compile define `SL_SI91X_SOCKETS_ENABLE_RECV_FLAGS` set to `1` (configured in the `.slcp`) and build SDK socket sources again with the flag.
 
 ## Prerequisites/Setup Requirements
 
@@ -81,7 +89,7 @@ After accepting a client and waiting for data with `select(readfds)`:
 
 - Simplicity Studio
 - Windows PC (Remote PC) with a TCP/UDP peer tool such as [iPerf](https://sourceforge.net/projects/iperf2/files/iperf-2.0.8-win.zip/download)
-- Serial terminal (for example Docklight or Tera Term) to view device logs
+- Serial terminal to view device logs, For example, Docklight or Tera Term.
 
 ### Project Files
 
@@ -97,7 +105,7 @@ After accepting a client and waiting for data with `select(readfds)`:
 
 **NOTE**:
 
-- The Host MCU platform (EFR32MG21) and the SiWx91x interact with each other through the SPI interface.
+- The Host MCU platform (EFR32MG21) and the SiWx91x interact with each other through SPI interface.
 - Import `wifi_soc_posix_async_sockets_freertos.slcp` (SoC) or `wifi_host_posix_async_sockets_freertos_spi.slcp` (Host/SPI) in Simplicity Studio.
 
 ## Getting Started
@@ -114,7 +122,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 ## Application Build Environment
 
-The application can be configured to suit your requirements and development environment. Read through the following sections and make any changes needed.
+Configure the application as per your requirements and development environment. Read the following sections and make the required changes.
 
 - The application uses the default configurations as provided in the **default_wifi_client_profile** in ``sl_net_default_values.h``, and you can choose to configure these parameters as needed.
 - In the Project Explorer pane, expand the **config** folder and open the **sl_net_default_values.h** file. Configure the following parameters to enable your Silicon Labs Wi-Fi device to connect to your Wi-Fi network.
@@ -167,18 +175,18 @@ The application can be configured to suit your requirements and development envi
 
 - `SL_SI91X_SOCKETS_ENABLE_RECV_FLAGS` is set to `1` in the SoC and NCP `.slcp` files so SDK socket sources are rebuilt with `MSG_PEEK` support (required for TCP server mode). Without it, non-zero `recv` flags fail with `EOPNOTSUPP`.
 
-> **Note**: For recommended settings, please refer the [recommendations guide](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
+> **Note**: For recommended settings, refer to the [recommended settings](https://docs.silabs.com/wiseconnect/latest/wiseconnect-developers-guide-prog-recommended-settings/).
 
 ## Test the Application
 
-Refer to the instructions [here](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
+Refer to the instructions [Getting started](https://docs.silabs.com/wiseconnect/latest/wiseconnect-getting-started/) to:
 
-- Build the application
-- Flash, run, and debug the application
+1. Build the application.
+2. Flash the application.
+3. Before running the application, configure Wi-Fi credentials and the `APP_MODE` / peer settings described above.
+4. Run the application. 
 
-- Before running the application, configure Wi-Fi credentials and the `APP_MODE` / peer settings described above.
-- Run the application. After the program gets executed, the SiWx91x module connects to the AP and prints its IP address.
-- A `select()` return of 0 (timeout) while connect or accept is still pending is **expected**, not an error.
+After you run the application, the SiWx91x module connects to the AP and prints its IP address. A `select()` return of 0 (timeout). However, connect or accept is still pending is expected, not an error.
 
 ### TCP Client Mode
 
@@ -202,7 +210,7 @@ Example peer (iPerf TCP client):
 iperf.exe -c <Device_IP> -p 5001 -i 1 -t 5
 ```
 
-The device listens, accepts with `select()`, queries available bytes, verifies one chunk with `MSG_PEEK` vs a consuming `recv()`, then receives for `DATA_TEST_DURATION_MS` (each `recv` is preceded by `select()` with the remaining time so a quiet peer cannot hang the app) and prints a throughput summary. Stream from the peer for the same interval (`-t 5` below). It then closes the client and waits for the next connection.
+The device listens, accepts with `select()`, queries available bytes, verifies one chunk with `MSG_PEEK` vs a consuming `recv()`, then receives for `DATA_TEST_DURATION_MS` (each `recv` is preceded by `select()` with the remaining time, so a quiet peer cannot keep the app suspended) and prints a throughput summary. Stream from the peer for the same interval (`-t 5`). It then closes the client and waits for the next connection.
 
 ### UDP Server Mode
 
@@ -216,6 +224,36 @@ iperf.exe -u -c <Device_IP> -p 5001 -t 5 -b 1M
 
 The device binds a UDP socket, waits with `select(readfds)`, receives with `recvfrom()` for `DATA_TEST_DURATION_MS`, and prints a throughput summary.
 
+### Additional POSIX patterns
+
+These flows use the same POSIX APIs as the modes above. They are documented for Apps review completeness; this example’s shipped `APP_MODE` values remain TCP client, TCP server, and UDP server only.
+
+#### TCP client with `select()` before `connect()`
+
+Use this when the application should wait for local socket readiness before starting the connection attempt:
+
+1. Create the TCP socket (optionally with `SOCK_NONBLOCK`).
+2. Call `select()` on the socket as needed for local readiness.
+3. Call `connect()`.
+4. If the socket is non-blocking and `connect()` returns `EINPROGRESS`, wait with `select(writefds)`, then check `getsockopt(SO_ERROR)` before sending data.
+
+Peer setup matches [TCP Client Mode](#tcp-client-mode) (remote TCP server / iPerf `-s`).
+
+#### UDP client
+
+Use this when the SiWx91x should send UDP to a remote peer (instead of binding as a UDP server):
+
+1. Create a UDP socket.
+2. Optionally wait with `select(writefds)` before `sendto()`.
+3. Send datagrams with `sendto()` to the peer IP/`DEVICE_PORT`.
+4. Optionally wait with `select(readfds)` and receive replies with `recvfrom()`.
+
+Example peer (iPerf UDP server):
+
+```text
+iperf.exe -s -u -p 5001 -i 1
+```
+
 ## Troubleshooting
 
 If you encounter issues while running this example, check the following:
@@ -224,7 +262,7 @@ If you encounter issues while running this example, check the following:
 - For TCP client mode, confirm `SERVER_IP_ADDRESS` and that a peer TCP server is listening on `DEVICE_PORT`.
 - For TCP server / UDP server modes, confirm the peer targets the printed device IP and `DEVICE_PORT`.
 - If `recv(MSG_PEEK)` fails with `EOPNOTSUPP`, ensure `SL_SI91X_SOCKETS_ENABLE_RECV_FLAGS` is set to `1` in the `.slcp` and rebuild the project so SDK socket sources pick up the define.
-- `select()` timeouts while waiting for connect, accept, or datagrams are normal; the TCP client caps retries so a missing peer does not loop forever.
+- `select()` timeouts while waiting for connect, accept, or datagrams are normal. The TCP client caps retries so a missing peer does not loop forever.
 
 ## Resources
 
@@ -234,4 +272,4 @@ If you encounter issues while running this example, check the following:
 
 ## Report Bugs and Get Support
 
-You are always encouraged and welcome to report any issues you found to us via [Silicon Labs Community](https://www.silabs.com/community).
+You can report issues to us using [Silicon Labs Community](https://www.silabs.com/community).

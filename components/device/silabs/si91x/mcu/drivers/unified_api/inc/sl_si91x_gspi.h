@@ -240,7 +240,7 @@ sl_status_t sl_si91x_gspi_init(sl_gspi_instance_t instance, sl_gspi_handle_t *gs
 
 /***************************************************************************/
 /**
- * @brief Apply GSPI UC Pin Settings (PADCONFIG_P pad modes).
+ * @brief Apply GSPI Universal Configurator (UC) pin settings (PADCONFIG_P pad modes).
  *
  * @details Called from sl_driver_init via event_handler contribution (after
  *          GPIO driver init).
@@ -690,21 +690,21 @@ uint32_t sl_si91x_gspi_get_frame_length(void);
 
 /***************************************************************************/
 /**
- * @brief To clear the busy flag and update the tx count
+ * @brief To clear the busy flag and update the TX count
  * 
- * @details This API clears the busy flag, updates the tx count and calls the user callback function to notify the transfer completion.
+ * @details This API clears the busy flag, updates the TX count and calls the user callback function to notify the transfer completion.
  * 
- * @note This function internally calls the UDMA TX done callback since both have similar logic
+ * @note This function internally calls the UDMA TX done callback as both have similar logic
  */
 void sli_si91x_gspi_gpdma_tx_done_callback(void);
 
 /***************************************************************************/
 /**
- * @brief To clear the busy flag and update the rx count
+ * @brief To clear the busy flag and update the RX count
  * 
- * @details This API clears the busy flag, updates the rx count and calls the user callback function to notify the transfer completion.
+ * @details This API clears the busy flag, updates the RX count and calls the user callback function to notify the transfer completion.
  * 
- * @note This function internally calls the UDMA RX done callback since both have similar logic
+ * @note This function internally calls the UDMA RX done callback as both have similar logic
  */
 void sli_si91x_gspi_gpdma_rx_done_callback(void);
 #endif

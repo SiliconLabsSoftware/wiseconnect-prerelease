@@ -132,6 +132,7 @@ typedef struct {
 // @param timeout                 Timeout in RTOS ticks (osWaitForever for indefinite wait).
 // @return Bitmask of events that became active, or 0 on timeout / error.
 //------------------------------------------------------------------------------
+SL_TPUT_CLASSIFIER
 static uint32_t sli_command_engine_wait_for_event(osEventFlagsId_t command_engine_eventId,
                                                   uint32_t event_mask,
                                                   uint32_t timeout)
@@ -157,6 +158,7 @@ static uint32_t sli_command_engine_wait_for_event(osEventFlagsId_t command_engin
 // @param  command_engine_eventId  Event flags object handle.
 // @param  event_mask              Bit mask of flags to set.
 //------------------------------------------------------------------------------
+SL_TPUT_CLASSIFIER
 static void sli_command_engine_set_event(osEventFlagsId_t command_engine_eventId, uint32_t event_mask)
 {
   // No return value needed; errors (if any) are ignored intentionally.
@@ -281,6 +283,7 @@ static sl_command_engine_error_status_t sli_command_engine_get_tx_ack_error_stat
 
 // decrement the in-flight command counter if the counter is greater than 0
 //  and set the event if the packet queue is not empty
+SL_TPUT_CLASSIFIER
 static void sli_command_engine_decrement_in_flight_and_set_tx_event(sli_command_engine_t *instance,
                                                                     sli_command_engine_queue_info_t *queue_info)
 {
@@ -434,6 +437,7 @@ static void sli_command_engine_tx_ack_release_without_response(sli_command_engin
   return;
 }
 
+SL_TPUT_CLASSIFIER
 sl_status_t sli_command_engine_get_dynamic_packet_info(
   sli_command_engine_t *instance,
   uint16_t packet_type,
@@ -667,6 +671,7 @@ static void sli_command_engine_control_queue_flush_handler(const sli_queue_t *ha
 //  - Processes RX packets (routes to sync / async handlers)
 //  - Dequeues and transmits queued TX packets (dynamic packet types only)
 //  - Enforces per‑packet-type in‑flight command limits
+SL_TPUT_CLASSIFIER
 static void sli_command_engine_thread(void *args)
 {
   sli_command_engine_t *instance                                            = (sli_command_engine_t *)args;
@@ -1524,6 +1529,7 @@ sl_status_t sli_command_engine_send_packet(sli_command_engine_t *instance, sli_c
   return SL_STATUS_OK;
 }
 
+SL_TPUT_CLASSIFIER
 sl_status_t sli_command_engine_signal_dynamic_tx(sli_command_engine_t *instance)
 {
   if ((NULL == instance) || (NULL == instance->command_engine_eventId)) {
@@ -1558,6 +1564,7 @@ sl_status_t sli_command_engine_get_rx_queue_info_from_packet_type(
 }
 
 // Send a packet through the command engine
+SL_TPUT_CLASSIFIER
 sl_status_t sli_command_engine_receive_packet(sli_command_engine_t *instance, void *data)
 {
   sl_status_t status = SL_STATUS_OK;
@@ -1592,6 +1599,7 @@ sl_status_t sli_command_engine_receive_packet(sli_command_engine_t *instance, vo
 // @param  status       Result of the transmit operation
 // @param  context      Pointer to sli_command_engine_metadata_t provided at TX
 //------------------------------------------------------------------------------
+SL_TPUT_CLASSIFIER
 void sli_command_engine_send_packet_tx_status(uint16_t packet_type, sl_status_t status, void *context)
 {
   UNUSED_PARAMETER(packet_type); // Packet type not needed in this callback

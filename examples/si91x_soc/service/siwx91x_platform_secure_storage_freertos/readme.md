@@ -21,17 +21,17 @@
 
 This application demonstrates Secure Storage on Si91x: write predefined values to REG0–REG7, enable protection and lock, then read back and verify in a single run. The app uses per-register driver APIs through batch helpers and ends by halting (interrupts disabled) until the watchdog resets the system.
 
-After that reset, **firmware starts again from the beginning**, so **each boot** runs the same flow (init, write or skip-write, protect, read, verify, then halt for WDT again). That is how you repeatedly exercise read/verify over reset without depending on RAM-only application state. The **watchdog is only the demo’s way to end one run**; it is not part of the secure storage feature itself.
+After that reset, firmware starts again from the beginning, so each boot runs the same flow (init, write or skip-write, protect, read, verify, then halt for WDT again). That is how you repeatedly exercise read/verify across resets without depending on RAM-only application state. Only demo uses the watchdog to end a run, it is not part of the secure storage feature itself.
 
 ## Overview
 
-- **Secure Storage:** Read and write of 8 MCU secure storage registers (REG0–REG7) through the driver APIs. The app writes distinct 32-bit values to each register, then reads them back and verifies.
-- **Write key protection:** REG0–REG3 are write-protected by hardware; the driver enables the write key internally before each write and locks it after. REG4–REG7 do not use the write key. The app uses batch helpers that call the driver’s per-register APIs.
-- **Optional skip-write:** Before writing, the app reads current values; if they already match the desired values, it skips writing.
-- **Protection and lock:** After writing, the app optionally calls to enable MCU secure storage write protection through NWP handshake and lock REG0–REG3 (when ENABLE_SECURE_PROTECTION is 1).
-- **Single verify then halt:** The app reads all 8 registers once, verifies them against the expected values, then disables interrupts and spins so the watchdog eventually resets the system. There is no sleep/wakeup loop.
-- **Repeat on every boot:** Secure storage **retains** its contents across reset. On the **next** boot after a watchdog (or power) reset, the example runs the full sequence again, including **another** read/verify. The write step may print **“skipping write”** if registers still hold the expected values from the previous run.
-- **Wi-Fi and power save:** Wi-Fi client and network stack initialization; deep sleep with RAM retention is configured (for reference; the demo does not enter a sleep/wake loop).
+- **Secure Storage**: Read and write of 8 MCU secure storage registers (REG0–REG7) through the driver APIs. The app writes distinct 32-bit values to each register, then reads them back and verifies.
+- **Write key protection**: REG0–REG3 are write-protected by hardware; the driver enables the write key internally before each write and locks it after. REG4–REG7 do not use the write key. The app uses batch helpers that call the driver’s per-register APIs.
+- **Optional skip-write**: Before writing, the app reads current values; if they already match the desired values, it skips writing.
+- **Protection and lock**: After writing, the app optionally calls to enable MCU secure storage write protection through NWP handshake and lock REG0–REG3 (when ENABLE_SECURE_PROTECTION is 1).
+- **Single verify then halt**: The app reads all 8 registers once, verifies them against the expected values, then disables interrupts and spins so the watchdog eventually resets the system. There is no sleep/wakeup loop.
+- **Repeat on every boot**: Secure storage retains its contents across resets. On the next boot after a watchdog (or power) reset, the example runs the full sequence again, including another read/verify. The write step may print **skipping write** if registers still hold the expected values from the previous run.
+- **Wi-Fi and power save**: Wi-Fi client and network stack initialization; deep sleep with RAM retention is configured (for reference; the demo does not enter a sleep/wake loop).
 
 ## About Example Code
 
@@ -43,7 +43,7 @@ After that reset, **firmware starts again from the beginning**, so **each boot**
   - Reads all registers and verifies them against the expected values
   - Disables interrupts and spins until the watchdog resets the system
 
-> **Note:** The application may skip writing if current register values match the desired values. Secure storage registers retain values across power cycles and typical resets. REG0–REG3 are protected by the write key (handled inside the driver); REG4–REG7 have no write key. The intentional WDT reset at the end of each run causes a normal reboot, so you can observe read/verify runs again on the next boot. The WDT path is not required for real products using secure storage.
+> **Note**: The application might skip writing if current register values match the desired values. Secure storage registers retain values across power cycles and typical resets. REG0–REG3 are protected by the write key (handled inside the driver), REG4–REG7 have no write key. The intentional WDT reset at the end of each run causes a normal reboot, so you can observe read/verify runs again on the next boot. The WDT path is not required for real products using secure storage.
 
 ## Prerequisites/Setup Requirements
 
@@ -78,9 +78,9 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 ## Application Build Environment
 
-- **Project configurator:** In Project Explorer, double-click `siwx91x_platform_secure_storage_freertos.slcp`. Use the Software Component tab to add or configure components.
-- **Secure Storage config:** Open `config/sl_si91x_secure_storage_config.h` from Project Explorer -> config. Use the Configuration tab at the bottom of the editor for options (e.g. Secure Protection).
-- **App defines (in `app.c`):**
+- **Project configurator**: In Project Explorer, double-click `siwx91x_platform_secure_storage_freertos.slcp`. Use the Software Component tab to add or configure components.
+- **Secure Storage config**: Open `config/sl_si91x_secure_storage_config.h` from Project Explorer -> config. Use the Configuration tab at the bottom of the editor for options (e.g. Secure Protection).
+- **App defines (in `app.c`)**:
 
 - `APP_SLEEP_WAKE_SEM_TIMEOUT_MS`: Specifies the semaphore timeout (in milliseconds) used during the sleep/wake sequence. By default, it is set to `2 * 2000` (4000 ms).
 
@@ -105,13 +105,13 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 ## Expected Results
 
-- **Wi-Fi and network:** Wi-Fi client interface and network stack initialize successfully; firmware version is printed.
-- **Power save:** Deep sleep with RAM retention is configured.
-- **Secure storage write:** All 8 registers (REG0–REG7) are written (or write is skipped if current values already match); the driver handles write-enable for REG0–REG3 internally.
-- **Protection and lock:** When ENABLE_SECURE_PROTECTION is 1, MCU secure storage protection is enabled and secure storage write is disabled; otherwise a message indicates protection is disabled in config.
-- **Read and verify:** All 8 registers are read once and compared to expected values; console shows “All register values matched” or mismatch messages.
-- **Halt and reset:** The application disables interrupts and spins; the watchdog eventually resets the system (no sleep/wakeup loop). This exit method is **for the example only**; product code would not need a WDT-driven loop to use secure storage.
-- **Next boot:** The application runs again from the start; read/verify executes again. If protection and retained register data still match the expected pattern, you may see **skip-write** and another successful verify.
+- **Wi-Fi and network**: Wi-Fi client interface and network stack initialize successfully; firmware version is printed.
+- **Power save**: Deep sleep with RAM retention is configured.
+- **Secure storage write**: All 8 registers (REG0–REG7) are written (or write is skipped if current values already match); the driver handles write-enable for REG0–REG3 internally.
+- **Protection and lock**: When ENABLE_SECURE_PROTECTION is 1, MCU secure storage protection is enabled and secure storage write is disabled; otherwise a message indicates protection is disabled in config.
+- **Read and verify**: All 8 registers are read once and compared to expected values; console shows “All register values matched” or mismatch messages.
+- **Halt and reset**: The application disables interrupts and spins; the watchdog eventually resets the system (no sleep/wakeup loop). This exit method is for the example only. Product code would not need a WDT-driven loop to use secure storage.
+- **Next boot**: The application runs again from the start; read and verify runs again. If protection and retained register data still match the expected pattern, you mmight see **skip-write** and another successful verify.
 
 ### Debug Output Example
 
@@ -128,7 +128,7 @@ disabled interrupts so WDT is no longer kicked; WDT will reset the system.
 
 (If registers already contained the expected values you may see “Register Read and before write values matched, skipping write.” instead of “writing registers.”)
 
-> **Note:**
+> **Note**:
 >
 > - Secure storage registers retain values across power cycles. REG0–REG3 are protected by the write key (handled inside the driver); REG4–REG7 have no write key.
 > - Each time the device resets and the app starts, you get another read/compare pass; the WDT at the end of each run simply triggers the next cycle.

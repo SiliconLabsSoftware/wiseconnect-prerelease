@@ -3,7 +3,7 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - Host Bypass of BLE Stack Layer FreeRTOS (SPI)
 category: Example|BLE
-description: 'Demonstrates the HCI interface for transmitting HCI raw commands and receiving HCI events by bypassing the SiWx91x NWP BLE stack, using SiWx91x Bluetooth LE with an external host connected over SPI.
+description: 'Demonstrates HCI raw commands/events by bypassing the NWP BLE stack, with a Linux BLE host over UART and the host MCU linked to SiWx917 NCP over SPI.
 
   '
 filter:

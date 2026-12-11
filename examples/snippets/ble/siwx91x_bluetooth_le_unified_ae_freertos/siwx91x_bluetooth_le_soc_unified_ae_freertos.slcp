@@ -3,7 +3,9 @@ package: bluetooth_le_siwx91x_app
 quality: production
 label: SiWx91x Bluetooth LE - SoC Unified AE FreeRTOS
 category: Example|BLE
-description: "Demonstrates BLE Advertising Extensions (AE) in central and peripheral roles with a provision to connect to 1 central and 1 peripheral, using SiWx91x Bluetooth LE. \n"
+description: 'Demonstrates a unified modular framework for BLE Advertising Extensions (AE) in central and peripheral roles, supporting 1 central and 1 peripheral connection, using SiWx91x Bluetooth LE.
+
+  '
 filter:
 - name: Wireless Technology
   value:

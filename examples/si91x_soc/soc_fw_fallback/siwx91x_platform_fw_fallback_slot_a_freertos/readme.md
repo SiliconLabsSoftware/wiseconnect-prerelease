@@ -116,25 +116,25 @@ In the Project Explorer pane, expand the **config** folder and open the [`sl_net
 
 - Other STA instance configurations can be modified if required in `default_wifi_client_profile` configuration structure.
 
-- `SL_APP_TOGGLE_SLOT_INFO`: Controls firmware slot switching when a Wi-Fi connection fails. By default, it is set to 0, which keeps the device on the current slot; set it to 1 to enable automatic switching to the alternate firmware slot when Wi-Fi cannot connect.
+- `SL_APP_TOGGLE_SLOT_INFO`: Controls firmware slot switching when a Wi-Fi connection fails. By default, it is set to 0, which keeps the device on the current slot. Set it to 1 to enable automatic switching to the alternate firmware slot when Wi-Fi cannot connect.
 
   ```c
   #define SL_APP_TOGGLE_SLOT_INFO 0
   ```
 
-- `SL_APP_UPDATE_FIRMWARE_SLOT`: Controls whether the firmware slot information for M4 and NWP cores is updated after a successful firmware update. By default, it is set to 0 (disabled); set it to 1 to enable firmware slot updates.
+- `SL_APP_UPDATE_FIRMWARE_SLOT`: Controls whether the firmware slot information for M4 and NWP cores is updated after a successful firmware update. By default, it is set to 0 (disabled). Set it to 1 to enable firmware slot updates.
 
   ```c
   #define SL_APP_UPDATE_FIRMWARE_SLOT 0
   ```
 
-- `SL_APP_COMBINED_IMAGE_SUPPORT`: Enables or disables support for processing multiple firmware images in sequence (combined image update). By default, it is set to 0 (disabled); set it to 1 to process multiple images (e.g., M4 and NWP) in a single update session while maintaining the socket connection between images.
+- `SL_APP_COMBINED_IMAGE_SUPPORT`: Enables or disables support for processing multiple firmware images in sequence (combined image update). By default, it is set to 0 (disabled). Set it to 1 to process multiple images (e.g., M4 and NWP) in a single update session while maintaining the socket connection between images.
 
   ```c
   #define SL_APP_COMBINED_IMAGE_SUPPORT 0
   ```
 
-  - **Note:** When enabled, the socket connection remains open between images to allow downloading the second image. The socket is closed only after all images are processed.
+  - **Note**: When you turn on this option, the socket connection remains open until you download all images. The connection closes only after all images have been processed.
   - This is not the same as the general combined firmware update in the [Wi-Fi - NWP Or Combined (NWP & M4) Firmware Update via TCP](https://github.com/SiliconLabs/wiseconnect/blob/v4.2.0-content-for-docs/examples/featured/firmware_update/readme.md) example. Firmware fallback does not use a Commander-merged single combined `.rps`. It downloads two separate RPS files (M4 and NWP) in sequence. See [Combined Image Firmware Update](#combined-image-firmware-update).
 
 - `DISABLE_AB_DEBUG_LOGS`: Controls whether debug logs are enabled or disabled in the A/B Firmware Fallback module. By default, it is set to 1 (debug logs disabled). The macro is defined in [`components/device/silabs/si91x/mcu/drivers/service/firmware_fallback/src/sl_si91x_fw_fallback.c`](https://github.com/SiliconLabs/wiseconnect/blob/v4.2.0-content-for-docs/components/device/silabs/si91x/mcu/drivers/service/firmware_fallback/src/sl_si91x_fw_fallback.c).

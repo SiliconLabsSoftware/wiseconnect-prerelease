@@ -98,7 +98,7 @@ For details on the project folder structure, see the [WiSeConnect Examples](http
 
 The application can be configured to suit user requirements and development environment. Read through the following sections and make any changes if needed.
 
-- In the Project Explorer pane of the IDE, expand the **ble_testmodes** folder and open the **app.c** file. 
+- In the Project Explorer pane of the IDE, expand the project created from your selected `.slcp` (for example, **siwx91x_bluetooth_le_soc_test_modes_freertos**, **siwx91x_bluetooth_le_soc_test_modes_freertos_psram**, or **siwx91x_bluetooth_le_host_test_modes_freertos_spi**) and open the **app.c** file. 
 
    - **TX Testmodes configurations:** 
 

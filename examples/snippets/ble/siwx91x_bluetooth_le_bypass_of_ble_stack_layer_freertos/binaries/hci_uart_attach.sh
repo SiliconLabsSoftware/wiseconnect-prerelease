@@ -1,5 +1,5 @@
 #!/bin/sh
-# SiWx91x bt_stack_bypass - attach external HCI UART on modern Linux (kernel 5.10+ / 6.x).
+# SiWx91x Bluetooth LE - Bypass of BLE Stack Layer - attach external HCI UART on modern Linux (kernel 5.10+ / 6.x).
 #
 # Usage:
 #   sudo ./hci_uart_attach.sh /dev/ttyUSB0 115200
@@ -93,7 +93,7 @@ pkill hciattach 2>/dev/null || true
 stty -F "$DEVICE" "$BAUD" raw -echo -ixon -ixoff cs8 -cstopb -parenb -parodd crtscts
 
 echo "Attaching SiWx91x HCI UART on $DEVICE @ $BAUD (H4, no host setup)..."
-echo "Ensure bt_stack_bypass is running and Wi-Fi init completed before 'hciconfig hciX up'."
+echo "Ensure SiWx91x Bluetooth LE - Bypass of BLE Stack Layer is running and Wi-Fi init completed before 'hciconfig hciX up'."
 
 if [ "$DAEMON" -eq 1 ]; then
 	nohup btattach -B "$DEVICE" -S "$BAUD" -P h4 -N >/dev/null 2>&1 &

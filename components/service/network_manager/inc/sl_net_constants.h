@@ -212,7 +212,7 @@ typedef enum {
   ///< @note In case of `Basic Network Configuration Manager`, by default `default_wifi_ap_credential` from `sl_net_default_values.h` is used. User can choose to override this by setting the credential using @ref sl_net_set_credential.
   SL_NET_WIFI_AP_CREDENTIAL_ID_1       = 4, ///< Wi-Fi AP Credential Id 1.
   SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID = 5, ///< Wi-Fi EAP Client Credential Id (legacy).
-  ///< @note Use for EAP username/password, enterprise CA (@ref SL_NET_SIGNING_CERTIFICATE), and RSA private keys. Do not use for EC generate, EC client-certificate install, or EC delete — those require @ref SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID_KEY.
+  ///< @note Use this ID for the EAP username and password, the enterprise CA (@ref SL_NET_SIGNING_CERTIFICATE), and RSA private keys. Do not use it to generate an EC key, install an EC client certificate, or delete an EC key. Those operations require @ref SL_NET_WIFI_EAP_CLIENT_CREDENTIAL_ID_KEY.
   SL_NET_WIFI_EAP_SERVER_CREDENTIAL_ID = 6,        ///< Wi-Fi EAP Server Credential Id.
   SL_NET_USER_CREDENTIAL_ID            = 7,        ///< User Credential Id.
   SL_NET_TLS_CLIENT_CREDENTIAL_START   = (1 << 8), ///< TLS Client Credential Id.
@@ -264,7 +264,7 @@ typedef enum {
  * @ref SL_NET_GENERATE_EC_PRIVATE_KEY), EC client-certificate install
  * (@ref sl_net_set_credential with @ref SL_NET_CERTIFICATE), and EC private-key
  * delete (@ref sl_net_delete_credential with @ref SL_NET_DELETE_EC_PRIVATE_KEY)
- * MUST use this macro. Valid `key_id` for SiWx91x Phase-1 is 0 only
+ * must use this macro. The only valid `key_id` for SiWx91x in Phase-1 is 0
  * (SL_SI91X_EC_MAX_IDENTITIES is 1). `key_id` is not a SET_CERT
  * cert_index and does not select among identities. The client certificate
  * is stored in the existing EAP client certificate slot.

@@ -3,7 +3,7 @@ package: multi_protocol_siwx91x_app
 quality: production
 label: Wi-Fi Bluetooth LE - SoC Unified Coex App FreeRTOS (PSRAM)
 category: Example|BLE
-description: 'Demonstrates how to run Bluetooth LE multi-connection roles with Wi-Fi coexistence using Wi-Fi and Bluetooth LE with PSRAM.
+description: 'Demonstrates how to run Bluetooth LE multi-connection roles with data transfer across two central and eight peripheral connections in Wi-Fi coexistence mode, while running AWS MQTT using Wi-Fi and Bluetooth LE with PSRAM.
 
   '
 filter:
