@@ -81,7 +81,26 @@ The component and configuration list below is for the SoC project.
 1. In Simplicity Studio, create a **SiWx91x Platform - Empty C FreeRTOS** project for your board (or another minimal Wi-Fi SoC empty template if available).
 2. Open the project `.slcp` file, select the **Software Components** tab, and install the components below (search by label or component ID).
 3. Apply the listed configurations and preprocessor defines.
-4. Copy this example's `app.c` and `app.h` into the project (replace the empty-project sources).
+4. Copy this example's application sources into the project (replace the empty-project sources):
+   - `demo.c`
+   - `at_utility.c`
+   - `at_command_parser.c`
+   - `wifi_commands.c`
+   - `network_commands.c`
+   - `bsd_socket_commands.c`
+   - `at_m4_power_save.c`
+   - `mqtt_commands.c`
+   - `http_commands.c`
+   - `fs_commands.c`
+   - `ble_commands.c`
+   - `fwup_commands.c`
+   - `uart_commands.c`
+   - `at_command_data_mode.c`
+   - `app.h`
+   - `at_utility.h`
+   - `fs_commands.h`
+   - `ble_config.h`
+   - `at_command_data_mode.h`
 5. Configure credentials and application parameters as described in [Application Build Environment](#application-build-environment).
 6. Build, flash, and run.
 

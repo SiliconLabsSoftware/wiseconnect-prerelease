@@ -76,7 +76,58 @@ The component and configuration list below is for the SoC project.
 1. In Simplicity Studio, create a **SiWx91x Platform - Empty C FreeRTOS** project for your board (or another minimal Wi-Fi SoC empty template if available).
 2. Open the project `.slcp` file, select the **Software Components** tab, and install the components below (search by label or component ID).
 3. Apply the listed configurations and preprocessor defines.
-4. Copy this example's `app.c` and `app.h` into the project (replace the empty-project sources).
+4. Copy this example's application sources into the project (replace the empty-project sources):
+   - `demo.c`
+   - `xapi/xapi/xapi.c`
+   - `xapi/autogen/app_wifi_commander.c`
+   - `xapi/autogen/app_wifi_system_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_ap_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_net_intf_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_net_cred_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_net_profile_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_common_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_scan_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_ping_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_client_xapi_cmd_lut_handler.c`
+   - `xapi/autogen/app_wifi_mqtt_client_xapi_cmd_lut_handler.c`
+   - `xapi/xcommon/src/x_bit.c`
+   - `xapi/xcommon/src/x_compat.c`
+   - `xapi/ncp/app_ncp_freertos.c`
+   - `xapi/ncp/app_ncp.c`
+   - `xapi/ncp/app_simple_com_freertos.c`
+   - `xapi/ncp/app_simple_com_si91x.c`
+   - `xapi/app_xapi/app_xapi_system.c`
+   - `xapi/app_xapi/app_xapi_ap.c`
+   - `xapi/app_xapi/app_xapi_net_intf.c`
+   - `xapi/app_xapi/app_xapi_net_cred.c`
+   - `xapi/app_xapi/app_xapi_net_profile.c`
+   - `xapi/app_xapi/app_xapi_cmd_event.c`
+   - `xapi/app_xapi/app_xapi_global.c`
+   - `xapi/app_xapi/app_xapi_common.c`
+   - `xapi/app_xapi/app_xapi_scan.c`
+   - `xapi/app_xapi/app_xapi_ping.c`
+   - `xapi/app_xapi/app_xapi_client.c`
+   - `xapi/app_xapi/app_xapi_mqtt_client.c`
+   - `app.h`
+   - `xapi/autogen/app_wifi_class.h`
+   - `xapi/autogen/app_wifi_api.h`
+   - `xapi/autogen/app_wifi_xapi_cmd_rx_handler.h`
+   - `xapi/autogen/app_internal_wifi_api.h`
+   - `xapi/xapi/xapi.h`
+   - `xapi/xapi/app_xapi.h`
+   - `xapi/xcommon/include/x_bit.h`
+   - `xapi/xcommon/include/x_compat.h`
+   - `xapi/xcommon/include/x_config.h`
+   - `xapi/xcommon/include/x_types.h`
+   - `xapi/ncp/app_ncp.h`
+   - `xapi/ncp/app_simple_com.h`
+   - `xapi/ncp/app_simple_com_config.h`
+   - `xapi/ncp/app_simple_com_freertos_config.h`
+   - `xapi/ncp/config/app_ncp_config.h`
+   - `xapi/ncp/config/app_ncp_freertos_config.h`
+   - `xapi/app_xapi/app_xapi_global.h`
+   - `xapi/app_xapi/app_xapi_cmd_event.h`
+   - `xapi/app_xapi/app_xapi_ap.h`
 5. Configure credentials and application parameters as described in [Application Build Environment](#application-build-environment).
 6. Build, flash, and run.
 

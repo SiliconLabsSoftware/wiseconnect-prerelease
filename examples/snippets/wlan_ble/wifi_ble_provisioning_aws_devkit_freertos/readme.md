@@ -183,7 +183,18 @@ The component and configuration list below is for the SoC project.
 1. In Simplicity Studio, create a **SiWx91x Platform - Empty C FreeRTOS** project for your board (or another minimal Wi-Fi SoC empty template if available).
 2. Open the project `.slcp` file, select the **Software Components** tab, and install the components below (search by label or component ID).
 3. Apply the listed configurations and preprocessor defines.
-4. Copy this example's `app.c` and `app.h` into the project (replace the empty-project sources).
+4. Copy this example's application sources into the project (replace the empty-project sources):
+   - `app.c`
+   - `ble_app.c`
+   - `wifi_app.c`
+   - `sensor_app.c`
+   - `sensors/humidity_sensor.c`
+   - `sensors/light_sensor.c`
+   - `sensors/motion_sensor.c`
+   - `sensors/rgb_led.c`
+   - `app.h`
+   - `ble_config.h`
+   - `wifi_config.h`
 5. Configure credentials and application parameters as described in [Test the Application](#test-the-application).
 6. Build, flash, and run.
 

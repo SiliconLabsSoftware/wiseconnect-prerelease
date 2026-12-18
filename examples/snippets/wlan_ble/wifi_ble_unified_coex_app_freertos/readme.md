@@ -116,7 +116,38 @@ The component and configuration list below is for the SoC project.
 1. In Simplicity Studio, create a **SiWx91x Platform - Empty C FreeRTOS** project for your board (or another minimal Wi-Fi SoC empty template if available).
 2. Open the project `.slcp` file, select the **Software Components** tab, and install the components below (search by label or component ID).
 3. Apply the listed configurations.
-4. Copy this example's `app.c` and `app.h` into the project (replace the empty-project sources).
+4. Copy this example's application sources into the project (replace the empty-project sources):
+   - `app.c`
+   - `root_auto_gen.c`
+   - `btc_auto_gen.c`
+   - `ble/ble_cmd_hdlr_auto_gen.c`
+   - `ble/ble_event_hdlr_auto_gen.c`
+   - `ble/ble_ui_cmd_hdlr.c`
+   - `ble/ble_user_cmd.c`
+   - `ble/ble_user_event_hdlrs.c`
+   - `user_input/rsi_user_input_DEMO_x.c`
+   - `utils/command_parser.c`
+   - `utils/event_loop.c`
+   - `utils/rsi_common_utils.c`
+   - `wifi/wifi_app.c`
+   - `wifi/wifi_tcp_app.c`
+   - `btdm_logging_framework/debug_logs_event_hdlr_auto_gen.c`
+   - `btdm_logging_framework/debug_logs_task.c`
+   - `btdm_logging_framework/debug_logs_user_event_hdlrs.c`
+   - `app.h`
+   - `ble_config.h`
+   - `wifi/wifi_app_config.h`
+   - `wifi/wifi_tcp_app_config.h`
+   - `ble/ble_cmd_hdlr_auto_gen.h`
+   - `ble/ble_event_hdlr_auto_gen.h`
+   - `ble/ble_private.h`
+   - `inc/rsi_ble_config.h`
+   - `inc/rsi_common_app.h`
+   - `user_input/rsi_user_input_DEMO_x.h`
+   - `utils/generic_command_handling.h`
+   - `utils/rsi_common_utils.h`
+   - `utils/event_loop.h`
+   - `btdm_logging_framework/debug_logs_event_hdlr_auto_gen.h`
 5. Configure credentials and application parameters as described in [Application Build Environment](#application-build-environment).
 6. Build, flash, and run.
 

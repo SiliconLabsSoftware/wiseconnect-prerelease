@@ -140,7 +140,20 @@ The component and configuration list below is for the SoC project.
 1. In Simplicity Studio, create a **SiWx91x Platform - Empty C FreeRTOS** project for your board (or another minimal Wi-Fi SoC empty template if available).
 2. Open the project `.slcp` file, select the **Software Components** tab, and install the components below (search by label or component ID).
 3. Apply the listed configurations and preprocessor defines.
-4. Copy this example's `app.c` and `app.h` into the project (replace the empty-project sources).
+4. Copy this example's application sources into the project (replace the empty-project sources):
+   - `demo.c`
+   - `wifi_commands.c`
+   - `ble_commands.c`
+   - `device_commands.c`
+   - `network_commands.c`
+   - `bsd_socket_commands.c`
+   - `iot_socket_commands.c`
+   - `console_commands/src/console_argument_types.c`
+   - `console_commands/src/console_command_database.c`
+   - `console_commands/src/console_variable_database.c`
+   - `app.h`
+   - `config/ble_config.h`
+   - `console_commands/inc/console_argument_types.h`
 5. Configure credentials and application parameters as described in [Application Build Environment](#application-build-environment).
 6. Build, flash, and run.
 
@@ -190,6 +203,13 @@ In the `.slcp` **Defines**, add:
 - `SL_SI91X_CLI_CONSOLE_MAX_ARG_COUNT` = `30`
 - `SLI_SI91X_DBG_MIDDLEWARE_EN`
 - `SLI_SI91X_MCU_INTR_BASED_RX_ON_UART`
+
+### Toolchain settings
+
+In the `.slcp` **toolchain_settings**, add these linker options (not present in the empty SoC C project):
+
+- `gcc_linker_option` = `-Wl,--wrap=_write`
+- `llvm_linker_option` = `-Wl,--wrap=_write`
 
 ### Feature-specific notes
 

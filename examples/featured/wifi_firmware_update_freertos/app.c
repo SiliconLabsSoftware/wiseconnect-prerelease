@@ -48,6 +48,11 @@
 /******************************************************
  *                    Constants
  ******************************************************/
+#ifdef SLI_SI91X_MCU_INTERFACE
+//! Set 1 for combined image
+#define COMBINED_IMAGE 0
+#endif
+
 //! Server IP address.
 #define SERVER_IP_ADDRESS "192.168.0.213"
 
@@ -59,9 +64,6 @@
 
 #define FW_HEADER_SIZE 64
 #define CHUNK_SIZE     1024
-
-//! Settle time after sl_net_deinit() so NWP soft-reset completes before M4 NVIC reset.
-#define FWUP_POST_DEINIT_DELAY_MS 5000
 
 /******************************************************
  *               Global Variable
@@ -297,14 +299,13 @@ sl_status_t update_firmware()
         SL_DEBUG_LOG_V2(INFO, "FW update duration : %ld\r\n", finish - start);
 
 #ifdef SLI_SI91X_MCU_INTERFACE
-        // Soft-reset NWP via driver deinit before M4 NVIC reset.
-        // Continue to NVIC reset even if deinit fails so the new image still activates.
-        status = sl_net_deinit(SL_NET_WIFI_CLIENT_INTERFACE);
-        SL_DEBUG_LOG_V2(INFO, "Wi-Fi Deinit status : %lx\r\n", status);
-        osDelay(FWUP_POST_DEINIT_DELAY_MS);
+//! Perform SOC soft reset for combined Image
+#if COMBINED_IMAGE
         SL_DEBUG_LOG_V2(INFO, "SoC Soft Reset initiated!\r\n");
         sl_si91x_soc_nvic_reset();
-#else
+#endif
+#endif
+
         // De-initialize the client network interface
         status = sl_net_deinit(SL_NET_WIFI_CLIENT_INTERFACE);
         SL_DEBUG_LOG_V2(INFO, "Wi-Fi Deinit status : %lx\r\n", status);
@@ -332,7 +333,6 @@ sl_status_t update_firmware()
                version.patch_num,
                version.customer_id,
                version.build_num);
-#endif
         return SL_STATUS_OK;
       } else {
         SL_DEBUG_LOG_V2(ERROR, "Firmware update failed : %lx\r\n", status);
